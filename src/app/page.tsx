@@ -78,19 +78,19 @@ export default async function HomePage() {
               "radial-gradient(circle at 15% 20%, var(--color-sun) 0, transparent 35%), radial-gradient(circle at 85% 80%, var(--color-brand-500) 0, transparent 45%)",
           }}
         />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:py-16 lg:grid-cols-[1.35fr_1fr]">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-7 sm:py-12 lg:py-10 lg:grid-cols-[1.35fr_1fr]">
           <div>
             <p className="inline-flex rounded-full bg-white/10 px-3 py-1 text-xs font-semibold tracking-wide text-white uppercase">
               Location entre voisins · Guyane
             </p>
-            <h1 className="mt-4 max-w-2xl text-3xl leading-tight font-extrabold sm:text-5xl">
+            <h1 className="mt-3 max-w-2xl text-2xl leading-tight font-extrabold sm:mt-4 sm:text-5xl">
               Louez le matériel de vos voisins, sans payer pour poser une question.
             </h1>
-            <p className="mt-4 max-w-xl text-base text-white/90 sm:text-lg">
+            <p className="mt-3 max-w-xl text-sm text-white/90 sm:mt-4 sm:text-lg">
               Débroussailleuse, karcher, groupe électrogène, kayak… Écrivez gratuitement au propriétaire, réglez en main propre :
               zéro commission.
             </p>
-            <form action="/recherche" className="mt-8 grid max-w-2xl gap-2 rounded-2xl bg-white p-2 text-ink shadow-xl sm:grid-cols-[1fr_200px_auto]" role="search">
+            <form action="/recherche" className="mt-5 grid max-w-2xl gap-2 rounded-2xl sm:mt-8 bg-white p-2 text-ink shadow-xl sm:grid-cols-[1fr_200px_auto]" role="search">
               <label className="sr-only" htmlFor="hero-q">Quel outil cherchez-vous ?</label>
               <input id="hero-q" name="q" type="search" placeholder="Quel outil cherchez-vous ?" className="input border-0 bg-sand" />
               <label className="sr-only" htmlFor="hero-commune">Commune</label>
@@ -100,11 +100,11 @@ export default async function HomePage() {
               </select>
               <button type="submit" className="btn-sun py-3">Trouver</button>
             </form>
-            <p className="mt-4 text-sm text-white/80">
+            <p className="mt-3 text-sm text-white/80 sm:mt-4">
               {total > 0 ? `${total} annonce${total > 1 ? "s" : ""} en ligne en Guyane` : "Zouti démarre : soyez parmi les premiers à proposer votre matériel."}
             </p>
           </div>
-          <div className="mx-auto hidden w-64 overflow-hidden rounded-[2rem] border-8 border-ink/80 bg-white shadow-2xl lg:block">
+          <div className="mx-auto hidden w-56 overflow-hidden rounded-[2rem] border-8 border-ink/80 bg-white shadow-2xl lg:block">
             <Image
               src="/landing/reservation-mobile.webp"
               alt="Une réservation sur Zouti : statut confirmé, code de remise à 4 chiffres à montrer au propriétaire"
@@ -116,16 +116,37 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-12" aria-labelledby="probleme">
-        <h2 id="probleme" className="text-xl font-bold sm:text-2xl">Louer entre particuliers, ça devrait être simple</h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          {problems.map((p) => (
-            <div key={p.title} className="card p-5">
-              <h3 className="font-semibold">{p.title}</h3>
-              <p className="mt-1 text-sm text-muted">{p.text}</p>
-            </div>
-          ))}
+      <section className="mx-auto max-w-6xl px-4 pt-6 pb-8 sm:pt-10" aria-labelledby="annonces">
+        <div className="mb-4 flex items-end justify-between">
+          <h2 id="annonces" className="text-xl font-bold sm:text-2xl">Dernières annonces</h2>
+          <Link href="/recherche" className="text-sm font-semibold text-brand-600 underline hover:no-underline">Tout voir</Link>
         </div>
+        {latest.length > 0 ? (
+          <ListingGrid listings={latest} />
+        ) : (
+          <EmptyState icon={<Toolbox />} title="Aucune annonce pour l'instant" action={{ href: "/annonces/nouvelle", label: "Publier la première annonce" }}>
+            Zouti démarre : proposez votre matériel et lancez l&apos;entraide dans votre quartier.
+          </EmptyState>
+        )}
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-8">
+        <h2 className="text-xl font-bold sm:text-2xl">Parcourir par catégorie</h2>
+        <ul className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-7">
+          {CATEGORIES.filter((c) => c.slug !== "autre").map((c) => (
+            <li key={c.slug}>
+              <Link
+                href={`/location-outils/${c.slug}`}
+                className="card flex h-full flex-col items-center gap-1.5 px-2 py-4 text-center text-xs font-medium hover:border-brand-200 hover:bg-brand-50 sm:text-sm"
+              >
+                <span className="inline-flex size-11 items-center justify-center rounded-full bg-brand-50 text-brand-700">
+                  <CategoryIcon slug={c.slug} className="size-6" />
+                </span>
+                {c.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-4" aria-labelledby="comment">
@@ -145,6 +166,18 @@ export default async function HomePage() {
         </ol>
       </section>
 
+      <section className="mx-auto max-w-6xl px-4 pt-12" aria-labelledby="probleme">
+        <h2 id="probleme" className="text-xl font-bold sm:text-2xl">Louer entre particuliers, ça devrait être simple</h2>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          {problems.map((p) => (
+            <div key={p.title} className="card p-5">
+              <h3 className="font-semibold">{p.title}</h3>
+              <p className="mt-1 text-sm text-muted">{p.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <section className="mx-auto max-w-6xl px-4 py-12" aria-labelledby="atouts">
         <h2 id="atouts" className="text-xl font-bold sm:text-2xl">Ce que Zouti fait autrement</h2>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -158,39 +191,6 @@ export default async function HomePage() {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 py-4">
-        <h2 className="text-xl font-bold sm:text-2xl">Parcourir par catégorie</h2>
-        <ul className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-7">
-          {CATEGORIES.filter((c) => c.slug !== "autre").map((c) => (
-            <li key={c.slug}>
-              <Link
-                href={`/location-outils/${c.slug}`}
-                className="card flex h-full flex-col items-center gap-1.5 px-2 py-4 text-center text-xs font-medium hover:border-brand-200 hover:bg-brand-50 sm:text-sm"
-              >
-                <span className="inline-flex size-11 items-center justify-center rounded-full bg-brand-50 text-brand-700">
-                  <CategoryIcon slug={c.slug} className="size-6" />
-                </span>
-                {c.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 py-10">
-        <div className="mb-4 flex items-end justify-between">
-          <h2 className="text-xl font-bold sm:text-2xl">Dernières annonces</h2>
-          <Link href="/recherche" className="text-sm font-semibold text-brand-600 underline hover:no-underline">Tout voir</Link>
-        </div>
-        {latest.length > 0 ? (
-          <ListingGrid listings={latest} />
-        ) : (
-          <EmptyState icon={<Toolbox />} title="Aucune annonce pour l'instant" action={{ href: "/annonces/nouvelle", label: "Publier la première annonce" }}>
-            Zouti démarre : proposez votre matériel et lancez l&apos;entraide dans votre quartier.
-          </EmptyState>
-        )}
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-8" aria-labelledby="tarifs-titre" id="tarifs">
