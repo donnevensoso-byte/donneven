@@ -81,6 +81,8 @@ export type BookingRequest = {
   /** Heures souhaitées (HH:MM), facultatives. */
   pickupTime?: string;
   returnTime?: string;
+  /** Le locataire a coché « J'accepte le contrat de location » : l'heure est enregistrée. */
+  contractAccepted?: boolean;
 };
 
 function parseTime(value: string | undefined, label: string): string | null {
@@ -171,6 +173,7 @@ export async function requestBooking(renterId: string, req: BookingRequest): Pro
       expiresAt: ttl < startDeadline ? ttl : startDeadline,
       pickupTime,
       returnTime,
+      renterContractAcceptedAt: req.contractAccepted ? now : null,
     })
     .catch((err) => {
       // Deux onglets au même instant : la base tranche (contrainte d'exclusion).
@@ -418,6 +421,8 @@ export async function respondToBooking(
   bookingId: string,
   decision: "accept" | "decline",
   reason?: string,
+  /** Le propriétaire a coché « J'accepte le contrat de location » en acceptant. */
+  contractAccepted = false,
 ): Promise<void> {
   await expireStaleBookings();
   const autoDeclined: Booking[] = [];
@@ -462,6 +467,7 @@ export async function respondToBooking(
         respondedAt: now,
         updatedAt: now,
         handoverCode: newHandoverCode(),
+        ownerContractAcceptedAt: contractAccepted ? now : null,
         ...(online ? { paymentStatus: "paid" as const, paidAt: now } : {}),
       })
       .where(eq(bookings.id, bookingId));
@@ -576,7 +582,7 @@ export function newHandoverCode(): string {
  * Le propriétaire confirme la remise en saisissant le code du locataire :
  * la remise n'est validée que si le locataire était bien présent.
  */
-export async function confirmHandover(ownerId: string, bookingId: string, code: string): Promise<void> {
+export async function confirmHandover(ownerId: string, bookingId: string, code: string, accessories?: string): Promise<void> {
   const { booking, listingTitle } = await loadBooking(db, bookingId);
   if (booking.ownerId !== ownerId) throw new UserError("Réservation introuvable.");
   if (booking.status !== "accepted") throw new UserError("Cette réservation n'est pas en attente de remise.");
@@ -597,7 +603,12 @@ export async function confirmHandover(ownerId: string, bookingId: string, code: 
   }
   const [updated] = await db
     .update(bookings)
-    .set({ status: "ongoing", handedOverAt: new Date(), updatedAt: new Date() })
+    .set({
+      status: "ongoing",
+      handedOverAt: new Date(),
+      updatedAt: new Date(),
+      handoverAccessories: accessories?.trim().slice(0, 500) || null,
+    })
     .where(and(eq(bookings.id, bookingId), eq(bookings.status, "accepted")))
     .returning({ id: bookings.id });
   if (!updated) throw new UserError("La réservation a changé entre-temps. Rechargez la page.");

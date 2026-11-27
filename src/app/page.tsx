@@ -43,7 +43,7 @@ const features = [
 const faq = [
   {
     q: "Et si le matériel revient abîmé ?",
-    a: "Vous faites l'état des lieux en photos ensemble à la remise et au retour, la caution est convenue à l'avance, et le contrat est prêt à imprimer. Si vous ne vous entendez pas, signalez le problème depuis la réservation : l'équipe Zouti s'appuie sur les photos, le contrat et la conversation. Zouti n'est pas une assurance : vérifiez aussi votre responsabilité civile.",
+    a: "Vous faites l'état des lieux en photos ensemble à la remise et au retour, la caution est convenue à l'avance, et le contrat de location est accepté en ligne par vous deux. Si vous ne vous entendez pas, signalez le problème depuis la réservation : l'équipe Zouti s'appuie sur les photos, le contrat et la conversation. Zouti n'est pas une assurance : vérifiez aussi votre responsabilité civile.",
   },
   {
     q: "Dois-je payer en ligne ?",
@@ -265,7 +265,7 @@ export default async function HomePage() {
           <ul className="space-y-3 text-sm font-medium">
             <li className="flex items-center gap-3 rounded-2xl bg-white/80 p-4"><CircleCheck className="size-5 text-brand-700" aria-hidden /> Annonce gratuite, sans engagement</li>
             <li className="flex items-center gap-3 rounded-2xl bg-white/80 p-4"><Camera className="size-5 text-brand-700" aria-hidden /> Photos datées à la remise et au retour</li>
-            <li className="flex items-center gap-3 rounded-2xl bg-white/80 p-4"><FileText className="size-5 text-brand-700" aria-hidden /> Contrat de location prêt à imprimer</li>
+            <li className="flex items-center gap-3 rounded-2xl bg-white/80 p-4"><FileText className="size-5 text-brand-700" aria-hidden /> Contrat de location accepté en ligne</li>
           </ul>
         </div>
       </section>

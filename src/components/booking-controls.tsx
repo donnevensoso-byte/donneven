@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useTransition } from "react";
 import { Check, Handshake, Star } from "lucide-react";
 import {
@@ -33,14 +34,24 @@ export function RespondForm({ bookingId }: { bookingId: string }) {
           </div>
         </>
       ) : (
-        <div className="flex flex-wrap gap-2">
-          <SubmitButton className="btn-primary flex-1 py-3" name="decision" value="accept" pendingLabel="Validation…">
-            <Check className="size-4" aria-hidden /> Accepter la demande
-          </SubmitButton>
-          <button type="button" className="btn-secondary flex-1 py-3" onClick={() => setDeclining(true)}>
-            Refuser
-          </button>
-        </div>
+        <>
+          <label className="flex items-start gap-2 text-sm">
+            <input type="checkbox" name="contract" className="mt-0.5 size-4 accent-brand-600" required />
+            <span>
+              J&apos;accepte le{" "}
+              <Link href="/contrat-de-location" target="_blank" className="font-medium text-brand-600 underline">contrat de location</Link>{" "}
+              avec ce locataire.
+            </span>
+          </label>
+          <div className="flex flex-wrap gap-2">
+            <SubmitButton className="btn-primary flex-1 py-3" name="decision" value="accept" pendingLabel="Validation…">
+              <Check className="size-4" aria-hidden /> Accepter la demande
+            </SubmitButton>
+            <button type="button" className="btn-secondary flex-1 py-3" onClick={() => setDeclining(true)}>
+              Refuser
+            </button>
+          </div>
+        </>
       )}
     </ActionForm>
   );
@@ -131,6 +142,18 @@ export function HandoverForm({ bookingId, onsite }: { bookingId: string; onsite:
           Le locataire le trouve sur sa réservation. Saisissez-le une fois le matériel vérifié et photographié ensemble
           {onsite ? ", la location et la caution réglées" : ""}.
         </p>
+      </div>
+      <div>
+        <label className="label" htmlFor="handover-accessories">
+          Accessoires remis <span className="font-normal text-muted">(facultatif, repris dans le contrat)</span>
+        </label>
+        <input
+          className="input"
+          id="handover-accessories"
+          name="accessories"
+          maxLength={500}
+          placeholder="Ex. harnais, lunettes, bidon de mélange"
+        />
       </div>
       <FormMessage state={form.state} />
       <SubmitButton className="btn-primary w-full py-3" pendingLabel="Vérification…">

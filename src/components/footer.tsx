@@ -26,6 +26,7 @@ export function Footer() {
           <ul className="mt-3 space-y-2 text-sm text-muted">
             <li><Link href="/faq" className="hover:text-ink">Questions fréquentes</Link></li>
             <li><Link href="/confiance" className="hover:text-ink">Confiance & sécurité</Link></li>
+            <li><Link href="/contrat-de-location" className="hover:text-ink">Contrat de location</Link></li>
             <li><a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-ink">Nous contacter</a></li>
           </ul>
         </div>

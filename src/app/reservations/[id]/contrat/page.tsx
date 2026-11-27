@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ContractCommitments } from "@/components/contract-terms";
 import { PrintButton } from "@/components/print-button";
 import { requireUser } from "@/lib/auth";
 import { imageUrl } from "@/components/ui";
@@ -40,15 +41,23 @@ function PhotoStrip({ photos }: { photos: BookingPhoto[] }) {
   );
 }
 
+function Acceptance({ who, name, at }: { who: string; name: string; at: Date | null }) {
+  return (
+    <div className="rounded-lg border border-line p-3">
+      <p className="text-xs font-semibold text-muted uppercase">{who}</p>
+      <p className="mt-1 font-semibold">{name}</p>
+      <p>{at ? `Contrat accepté en ligne le ${formatDateTime(at)}` : "Acceptation non enregistrée"}</p>
+    </div>
+  );
+}
+
 function Party({ title, person }: { title: string; person: { name: string; phone: string | null; email: string; commune?: string } }) {
   return (
     <div className="rounded-lg border border-line p-3">
       <p className="text-xs font-semibold text-muted uppercase">{title}</p>
       <p className="mt-1 font-semibold">{person.name}</p>
-      <p>Tél. : {person.phone ?? "………………………"}</p>
+      <p>Tél. : {person.phone ?? "non renseigné"}</p>
       <p>E-mail : {person.email}</p>
-      <p>Adresse : ……………………………………………</p>
-      <p>Pièce d&apos;identité n° : …………………………</p>
     </div>
   );
 }
@@ -64,17 +73,22 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
   const renter = role === "renter" ? { ...self, commune: undefined } : other;
   const total = booking.rentalAmount + booking.serviceFee;
   const photos = await listBookingPhotos(booking.id);
+  // Réservations conclues en ligne : les deux membres ont coché le contrat. Les plus anciennes gardent
+  // le contrat papier (lignes à remplir et signatures).
+  const online = Boolean(booking.renterContractAcceptedAt);
+  const handedOver = Boolean(booking.handedOverAt);
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-6 print:max-w-none print:p-0">
       <div className="mb-4 flex items-center justify-between print:hidden">
         <Link href={`/reservations/${id}`} className="text-sm text-brand-600 hover:underline">← Retour à la réservation</Link>
-        <PrintButton />
+        <PrintButton label={online ? "Enregistrer en PDF" : undefined} />
       </div>
       <article className="space-y-5 bg-white p-6 text-sm leading-relaxed shadow-card print:shadow-none sm:p-10">
         <header className="text-center">
           <h1 className="text-xl font-bold">Contrat de location de matériel entre particuliers</h1>
           <p className="text-muted">Réservation Zouti n° {booking.id}</p>
+          {online && <p className="mt-2 inline-flex rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">Accepté en ligne : rien à imprimer ni à signer</p>}
         </header>
 
         <section className="grid gap-3 sm:grid-cols-2 print:grid-cols-2">
@@ -89,7 +103,11 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
             {listing.brand ? ` – ${listing.brand}` : ""} · état déclaré : {conditionLabel(listing.condition)}.
             Retrait à {communeName(listing.commune)}{listing.neighborhood ? ` (${listing.neighborhood})` : ""}.
           </p>
-          <p>Accessoires remis : ………………………………………………………………………………………</p>
+          <p>
+            Accessoires remis :{" "}
+            {booking.handoverAccessories ??
+              (online ? (handedOver ? "aucun noté à la remise" : "notés par le propriétaire à la remise") : "………………………………………………………………………………………")}
+          </p>
         </section>
 
         <section>
@@ -110,20 +128,13 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
           </p>
           <p>
             Caution : <strong>{booking.deposit > 0 ? formatEuros(booking.deposit) : "aucune"}</strong>
-            {booking.deposit > 0 && " remise au propriétaire lors de la remise (chèque non encaissé ou espèces) et restituée au retour du matériel en bon état, déduction faite des éventuels dommages constatés contradictoirement."}
+            {booking.deposit > 0 && ", remise au propriétaire lors de la remise (chèque non encaissé ou espèces)."}
           </p>
         </section>
 
         <section>
           <h2 className="font-semibold">4. Engagements</h2>
-          <ul className="list-disc space-y-1 pl-5">
-            <li>Le propriétaire certifie être propriétaire du matériel, qu&apos;il est en bon état de fonctionnement et conforme à la réglementation, et fournit les consignes d&apos;utilisation et de sécurité.</li>
-            <li>Le locataire utilise le matériel en « bon père de famille », conformément à sa destination et aux consignes reçues, avec les équipements de protection adaptés. Il ne le prête ni ne le sous-loue.</li>
-            <li>Le locataire est responsable du matériel pendant toute la durée de la location (vol, perte, casse hors usure normale). Il vérifie auprès de son assureur (responsabilité civile / multirisque habitation) la couverture des biens loués.</li>
-            <li>Le matériel est rendu propre, à la date et à l&apos;heure convenues, avec le plein de carburant le cas échéant. Tout retard non convenu peut être facturé au tarif journalier.</li>
-            <li>En cas de panne, le locataire prévient immédiatement le propriétaire et n&apos;entreprend aucune réparation sans son accord.</li>
-            <li>Zouti met en relation les membres et n&apos;est pas partie au présent contrat.</li>
-          </ul>
+          <ContractCommitments />
         </section>
 
         <section>
@@ -138,11 +149,11 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
             <tbody>
               <tr>
                 <td className="h-28 border border-line p-2 align-top text-muted">
-                  État, défauts constatés, niveau de carburant / batterie :
+                  {online ? "Photos datées prises à la remise :" : "État, défauts constatés, niveau de carburant / batterie :"}
                   <PhotoStrip photos={photos.filter((p) => p.stage === "handover")} />
                 </td>
                 <td className="h-28 border border-line p-2 align-top text-muted">
-                  État, dommages éventuels, montant retenu sur la caution :
+                  {online ? "Photos datées prises au retour :" : "État, dommages éventuels, montant retenu sur la caution :"}
                   <PhotoStrip photos={photos.filter((p) => p.stage === "return")} />
                 </td>
               </tr>
@@ -150,18 +161,33 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
           </table>
         </section>
 
-        <section className="grid gap-6 pt-4 sm:grid-cols-2 print:grid-cols-2">
-          <div>
-            <p>Fait à ……………………, le ……………………</p>
-            <p className="mt-2 font-semibold">Signature du propriétaire</p>
-            <div className="mt-2 h-20 border-b border-line" />
-          </div>
-          <div>
-            <p>&nbsp;</p>
-            <p className="mt-2 font-semibold">Signature du locataire</p>
-            <div className="mt-2 h-20 border-b border-line" />
-          </div>
-        </section>
+        {online ? (
+          <section>
+            <h2 className="font-semibold">6. Acceptation</h2>
+            <div className="mt-2 grid gap-3 sm:grid-cols-2 print:grid-cols-2">
+              <Acceptance who="Le propriétaire" name={owner.name} at={booking.ownerContractAcceptedAt} />
+              <Acceptance who="Le locataire" name={renter.name} at={booking.renterContractAcceptedAt} />
+            </div>
+            <p className="mt-2 text-xs text-muted">
+              Chaque membre a accepté ce contrat en ligne depuis son compte Zouti
+              {booking.handedOverAt ? `. Remise confirmée avec le code du locataire le ${formatDateTime(booking.handedOverAt)}` : ""}
+              {booking.returnedAt ? `, retour confirmé le ${formatDateTime(booking.returnedAt)}` : ""}.
+            </p>
+          </section>
+        ) : (
+          <section className="grid gap-6 pt-4 sm:grid-cols-2 print:grid-cols-2">
+            <div>
+              <p>Fait à ……………………, le ……………………</p>
+              <p className="mt-2 font-semibold">Signature du propriétaire</p>
+              <div className="mt-2 h-20 border-b border-line" />
+            </div>
+            <div>
+              <p>&nbsp;</p>
+              <p className="mt-2 font-semibold">Signature du locataire</p>
+              <div className="mt-2 h-20 border-b border-line" />
+            </div>
+          </section>
+        )}
       </article>
     </div>
   );

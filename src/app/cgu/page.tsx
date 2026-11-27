@@ -45,7 +45,7 @@ export default function TermsPage() {
       <ul>
         <li>Le Locataire envoie une demande pour des dates données ; le prix total est affiché avant l&apos;envoi.</li>
         <li>Le Propriétaire dispose de {REQUEST_TTL_HOURS} heures pour accepter ou refuser ; sans réponse, la demande expire.</li>
-        <li>L&apos;acceptation forme le contrat de location entre les membres. Un modèle de contrat avec état des lieux est mis à disposition.</li>
+        <li>L&apos;acceptation forme le contrat de location entre les membres. Le Locataire accepte le <Link href="/contrat-de-location">contrat de location</Link> en envoyant sa demande, le Propriétaire en l&apos;acceptant : chaque acceptation en ligne est enregistrée avec sa date et son heure. Les photos datées prises à la remise et au retour constituent l&apos;état des lieux.</li>
         <li>Le Locataire peut annuler sans frais jusqu&apos;à la veille du début de la location. Le Propriétaire peut annuler tant que le matériel n&apos;a pas été remis.</li>
       </ul>
 

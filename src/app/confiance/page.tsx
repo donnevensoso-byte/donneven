@@ -15,7 +15,7 @@ export default function TrustPage() {
       <h2>Le jour de la remise</h2>
       <ul>
         <li>Retrouvez-vous dans un lieu sûr et en journée. Vérifiez la pièce d&apos;identité du locataire.</li>
-        <li>Imprimez ou complétez ensemble le <strong>contrat de location</strong> disponible sur chaque réservation confirmée.</li>
+        <li>Le <strong>contrat de location</strong> est accepté en ligne par vous deux, à la demande puis à l&apos;acceptation : retrouvez-le sur la réservation, rien à imprimer.</li>
         <li>Faites un état des lieux avec photos datées (carrosserie, lames, niveau de carburant, accessoires).</li>
         <li>Le propriétaire explique le fonctionnement et les consignes de sécurité. Le locataire teste le matériel sur place.</li>
         <li>La caution est remise en main propre : chèque non encaissé ou espèces contre reçu.</li>

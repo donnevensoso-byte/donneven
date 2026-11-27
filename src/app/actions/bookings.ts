@@ -18,9 +18,12 @@ import { readImageFiles } from "@/lib/services/images";
 import { openDispute } from "@/lib/services/moderation";
 import { createReview } from "@/lib/services/reviews";
 
+const CONTRACT_REQUIRED = "Cochez la case pour accepter le contrat de location.";
+
 export async function requestBookingAction(listingId: string, _prev: ActionState | undefined, formData: FormData): Promise<ActionState> {
   const user = await requireUser(`/annonces/${listingId}`);
   if (!isVerified(user)) return { error: "Confirmez d'abord votre adresse e-mail (lien envoyé à l'inscription)." };
+  if (formData.get("contract") !== "on") return { error: CONTRACT_REQUIRED };
   let bookingId: string;
   try {
     bookingId = await requestBooking(user.id, {
@@ -30,6 +33,7 @@ export async function requestBookingAction(listingId: string, _prev: ActionState
       message: String(formData.get("message") ?? ""),
       pickupTime: String(formData.get("pickupTime") ?? ""),
       returnTime: String(formData.get("returnTime") ?? ""),
+      contractAccepted: true,
     });
   } catch (err) {
     return toActionError(err);
@@ -74,9 +78,10 @@ async function run(bookingId: string, fn: () => Promise<void>, message?: string)
 export async function respondBookingAction(bookingId: string, _prev: ActionState | undefined, formData: FormData): Promise<ActionState> {
   const user = await requireUser(`/reservations/${bookingId}`);
   const decision = formData.get("decision") === "accept" ? "accept" : "decline";
+  if (decision === "accept" && formData.get("contract") !== "on") return { error: CONTRACT_REQUIRED };
   return run(
     bookingId,
-    () => respondToBooking(user.id, bookingId, decision, String(formData.get("reason") ?? "")),
+    () => respondToBooking(user.id, bookingId, decision, String(formData.get("reason") ?? ""), decision === "accept"),
     decision === "accept" ? "Réservation acceptée." : "Demande refusée.",
   );
 }
@@ -89,7 +94,8 @@ export async function cancelBookingAction(bookingId: string, _prev: ActionState 
 export async function handoverAction(bookingId: string, _prev: ActionState | undefined, formData: FormData): Promise<ActionState> {
   const user = await requireUser(`/reservations/${bookingId}`);
   const code = String(formData.get("code") ?? "");
-  return run(bookingId, () => confirmHandover(user.id, bookingId, code), "Remise confirmée.");
+  const accessories = String(formData.get("accessories") ?? "");
+  return run(bookingId, () => confirmHandover(user.id, bookingId, code, accessories), "Remise confirmée.");
 }
 
 export async function returnAction(bookingId: string): Promise<ActionState> {

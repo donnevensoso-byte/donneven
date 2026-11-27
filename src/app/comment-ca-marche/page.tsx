@@ -8,7 +8,7 @@ const renter = [
   ["Cherchez", "Tapez l'outil dont vous avez besoin et choisissez votre commune. Filtrez par dates, prix ou livraison."],
   ["Demandez", "Choisissez vos dates : le prix total s'affiche. Envoyez votre demande avec un petit mot. Vous ne payez rien à ce stade."],
   ["Organisez", "Le propriétaire accepte sous 48 h. Ses coordonnées s'affichent : convenez du lieu et de l'heure par message ou WhatsApp."],
-  ["Récupérez", "Vérifiez le matériel ensemble, remplissez le contrat, réglez la location et laissez la caution."],
+  ["Récupérez", "Vérifiez le matériel ensemble, prenez les photos de l'état des lieux, réglez la location et laissez la caution."],
   ["Rendez", "Rapportez le matériel propre à la date prévue, récupérez votre caution et laissez un avis."],
 ];
 const owner = [

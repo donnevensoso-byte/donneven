@@ -262,7 +262,7 @@ export default async function ListingPage({ params, searchParams }: Props) {
             </p>
             <ul className="mt-1 list-disc space-y-0.5 pl-4">
               <li>Échangez uniquement via la messagerie Zouti avant la réservation.</li>
-              <li>Vérifiez le matériel ensemble et imprimez le contrat de location.</li>
+              <li>Vérifiez le matériel ensemble et prenez les photos de l&apos;état des lieux.</li>
               <li>Ne versez jamais d&apos;argent avant d&apos;avoir vu le matériel.</li>
             </ul>
             <Link href="/confiance" className="mt-2 inline-block font-semibold underline">Nos conseils</Link>

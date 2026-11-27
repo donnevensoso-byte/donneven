@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { addDays, todayInGuyane } from "../../src/lib/dates";
+import { expectAccessible } from "./fixtures";
 
 // Petite image PNG valide (4×3 px verte) pour la photo de l'annonce.
 const PNG = Buffer.from(
@@ -70,6 +71,7 @@ test("parcours complet d'une location entre particuliers", async ({ page, browse
   await page.goto("/reservations?vue=recues");
   await page.getByTestId("booking-row").first().click();
   await expect(page).toHaveURL(bookingUrl);
+  await page.getByLabel(/J'accepte le contrat de location/).check();
   await page.getByRole("button", { name: /Accepter la demande/ }).click();
   await expect(page.getByLabel("Code de remise du locataire")).toBeVisible();
   await page.goto("/messages");
@@ -99,10 +101,19 @@ test("parcours complet d'une location entre particuliers", async ({ page, browse
   await page.getByRole("button", { name: /Confirmer la remise/ }).click();
   await expect(page.getByText(/Code incorrect/)).toBeVisible();
   await page.getByLabel("Code de remise du locataire").fill(code);
+  await page.getByLabel(/Accessoires remis/).fill("Rallonge et rotabuse");
   await page.getByRole("button", { name: /Confirmer la remise/ }).click();
   await expect(page.getByText("En cours", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: /Le matériel m'a été rendu/ }).click();
   await expect(page.getByText("Terminée", { exact: true })).toBeVisible();
+
+  // Le contrat a été accepté en ligne des deux côtés : rien à imprimer ni à signer
+  await page.goto(`${bookingUrl}/contrat`);
+  await expect(page.getByText("Accepté en ligne : rien à imprimer ni à signer")).toBeVisible();
+  await expect(page.getByText(/Contrat accepté en ligne le/)).toHaveCount(2);
+  await expect(page.getByText(/Accessoires remis : Rallonge et rotabuse/)).toBeVisible();
+  await expect(page.getByText(/Pièce d'identité/)).toHaveCount(0);
+  await expectAccessible(page);
   await page.locator("label[title='5 étoiles']").click();
   await page.getByLabel("Votre avis").fill("Locataire ponctuel, matériel rendu propre. Merci !");
   await page.getByRole("button", { name: "Publier mon avis" }).click();
@@ -129,7 +140,7 @@ test("parcours complet d'une location entre particuliers", async ({ page, browse
 });
 
 test("les pages publiques et légales répondent", async ({ page }) => {
-  for (const path of ["/", "/recherche", "/comment-ca-marche", "/faq", "/confiance", "/cgu", "/confidentialite", "/mentions-legales"]) {
+  for (const path of ["/", "/recherche", "/comment-ca-marche", "/faq", "/confiance", "/contrat-de-location", "/cgu", "/confidentialite", "/mentions-legales"]) {
     const res = await page.goto(path);
     expect(res?.status(), path).toBe(200);
   }

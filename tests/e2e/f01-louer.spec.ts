@@ -39,6 +39,7 @@ test("F01-E3 deux onglets envoient la même demande : une seule réservation", a
   for (const p of [page, other.page]) {
     await p.goto(`/annonces/${listingId}`);
     await fillDates(p, day(3), day(4));
+    await p.getByLabel(/J'accepte le contrat de location/).check();
   }
   await Promise.all([
     page.getByRole("button", { name: "Demander à réserver" }).click(),
@@ -59,6 +60,7 @@ test("F01-E4 double clic sur « Demander à réserver » : une seule réservatio
   await signIn(context, renter);
   await page.goto(`/annonces/${listingId}`);
   await fillDates(page, day(3), day(4));
+  await page.getByLabel(/J'accepte le contrat de location/).check();
   await page.getByRole("button", { name: "Demander à réserver" }).dblclick();
   await expect(page.getByText("Demande envoyée")).toBeVisible();
   const rows = await db.select({ id: bookings.id }).from(bookings).where(eq(bookings.listingId, listingId));
@@ -75,6 +77,7 @@ test("F01-E5 dates déjà réservées : refus clair, pas de demande", async ({ p
   await signIn(context, renter);
   await page.goto(`/annonces/${listingId}`);
   await fillDates(page, day(6), day(7));
+  await page.getByLabel(/J'accepte le contrat de location/).check();
   await page.getByRole("button", { name: "Demander à réserver" }).click();
   await expect(page.getByText(/pas disponible à ces dates/)).toBeVisible();
   const rows = await db.select({ id: bookings.id }).from(bookings).where(eq(bookings.renterId, renter.id));
@@ -90,6 +93,7 @@ test("F01-E6 message long avec accents et emoji conservé tel quel", async ({ pa
   await page.goto(`/annonces/${listingId}`);
   await fillDates(page, day(3), day(3));
   await page.getByLabel("Message au propriétaire").fill(message);
+  await page.getByLabel(/J'accepte le contrat de location/).check();
   await page.getByRole("button", { name: "Demander à réserver" }).click();
   await expect(page.getByText("Demande envoyée")).toBeVisible();
   await page.goto("/messages");
@@ -141,6 +145,10 @@ test("F01-E9 au clavier seulement : choisir les dates et envoyer", async ({ page
   await page.goto(`/annonces/${listingId}`);
   await page.getByLabel("Début").focus();
   await fillDates(page, day(3), day(4));
+  const contract = page.getByLabel(/J'accepte le contrat de location/);
+  for (let i = 0; i < 15 && !(await contract.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press("Tab");
+  await page.keyboard.press("Space");
+  await expect(contract).toBeChecked();
   const button = page.getByRole("button", { name: "Demander à réserver" });
   for (let i = 0; i < 15 && !(await button.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press("Tab");
   await expect(button).toBeFocused();
@@ -179,6 +187,7 @@ test("F01-N3 date de début passée refusée par le serveur", async ({ page, con
   await page.getByLabel("Début").evaluate((el: HTMLInputElement) => el.removeAttribute("min"));
   await page.getByLabel("Fin (incluse)").evaluate((el: HTMLInputElement) => el.removeAttribute("min"));
   await fillDates(page, day(-2), day(-1));
+  await page.getByLabel(/J'accepte le contrat de location/).check();
   await page.getByRole("button", { name: "Demander à réserver" }).click();
   await expect(page.getByText(/déjà passée/)).toBeVisible();
 });
@@ -215,6 +224,7 @@ test("F01-E15 délai de prévenance, heures souhaitées et rayon de recherche", 
   await fillDates(page, day(3), day(4));
   await page.getByLabel(/Heure de remise/).fill("07:30");
   await page.getByLabel(/Heure de retour/).fill("17:45");
+  await page.getByLabel(/J'accepte le contrat de location/).check();
   await page.getByRole("button", { name: "Demander à réserver" }).click();
   await expect(page.getByText("Demande envoyée")).toBeVisible();
   await expect(page.getByText("remise 07:30 · retour 17:45")).toBeVisible();

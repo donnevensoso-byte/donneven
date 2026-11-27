@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: `${base}/`, changeFrequency: "daily", priority: 1 },
     { url: `${base}/recherche`, changeFrequency: "daily" },
-    ...["comment-ca-marche", "faq", "confiance", "cgu", "confidentialite", "mentions-legales"].map((p) => ({ url: `${base}/${p}` })),
+    ...["comment-ca-marche", "faq", "confiance", "contrat-de-location", "cgu", "confidentialite", "mentions-legales"].map((p) => ({ url: `${base}/${p}` })),
     { url: `${base}/location-outils`, changeFrequency: "weekly" },
     // Pages locales qui ont au moins une annonce (les autres sont en noindex).
     ...CATEGORIES.filter((c) => has((x) => x.category === c.slug)).map((c) => ({ url: `${base}/location-outils/${c.slug}` })),

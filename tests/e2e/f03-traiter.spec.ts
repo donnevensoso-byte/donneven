@@ -37,6 +37,7 @@ test("F03-E1 deux demandes sur les mêmes dates : accepter l'une refuse l'autre"
   const idB = await requestBooking(b.id, { listingId, startDate: day(5), endDate: day(7) });
   await signIn(context, owner);
   await page.goto(`/reservations/${idA}`);
+  await page.getByLabel(/J'accepte le contrat de location/).check();
   await page.getByRole("button", { name: /Accepter la demande/ }).click();
   // « Confirmée » est aussi une étape de la frise : on attend un texte propre à l'état accepté.
   await expect(page.getByText(/saisissez le code à 4 chiffres du locataire/)).toBeVisible();
@@ -55,6 +56,7 @@ test("F03-E2 deux onglets : accepter puis refuser depuis un onglet périmé", as
   const stale = await openAs(browser, owner);
   await stale.page.goto(`/reservations/${id}`);
   await page.goto(`/reservations/${id}`);
+  await page.getByLabel(/J'accepte le contrat de location/).check();
   await page.getByRole("button", { name: /Accepter la demande/ }).click();
   // « Confirmée » est aussi une étape de la frise : on attend un texte propre à l'état accepté.
   await expect(page.getByText(/saisissez le code à 4 chiffres du locataire/)).toBeVisible();

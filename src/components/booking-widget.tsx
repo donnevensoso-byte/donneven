@@ -150,6 +150,17 @@ export function BookingWidget(props: Props) {
         />
       </div>
 
+      {props.loggedIn && (
+        <label className="flex items-start gap-2 text-sm">
+          <input type="checkbox" name="contract" className="mt-0.5 size-4 accent-brand-600" required />
+          <span>
+            J&apos;accepte le{" "}
+            <Link href="/contrat-de-location" target="_blank" className="font-medium text-brand-600 underline">contrat de location</Link>{" "}
+            (accepté en ligne, rien à imprimer).
+          </span>
+        </label>
+      )}
+
       <FormMessage state={state} />
 
       {props.loggedIn ? (

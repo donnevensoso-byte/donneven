@@ -267,3 +267,41 @@ describe("recherche", () => {
     expect(near.items[0].distanceKm).toBeLessThan(2);
   });
 });
+
+describe("contrat accepté en ligne", () => {
+  it("enregistre l'heure d'acceptation du locataire, du propriétaire, et les accessoires remis", async () => {
+    const owner = await makeUser("Marie Désiré");
+    const renter = await makeUser("Kévin Ho");
+    const listingId = await makeListing(owner);
+    const start = addDays(today, 1);
+    const before = Date.now();
+
+    const bookingId = await requestBooking(renter, { listingId, startDate: start, endDate: start, contractAccepted: true });
+    let [b] = await db.select().from(bookings).where(eq(bookings.id, bookingId));
+    expect(b.renterContractAcceptedAt?.getTime()).toBeGreaterThanOrEqual(before);
+    expect(b.ownerContractAcceptedAt).toBeNull();
+
+    await respondToBooking(owner, bookingId, "accept", undefined, true);
+    [b] = await db.select().from(bookings).where(eq(bookings.id, bookingId));
+    expect(b.ownerContractAcceptedAt?.getTime()).toBeGreaterThanOrEqual(b.renterContractAcceptedAt!.getTime());
+
+    await confirmHandover(owner, bookingId, b.handoverCode!, "  Harnais et lunettes  ");
+    [b] = await db.select().from(bookings).where(eq(bookings.id, bookingId));
+    expect(b.handoverAccessories).toBe("Harnais et lunettes");
+  });
+
+  it("une demande sans case cochée reste au contrat papier (anciennes réservations)", async () => {
+    const owner = await makeUser("Marie Désiré");
+    const renter = await makeUser("Kévin Ho");
+    const listingId = await makeListing(owner);
+    const start = addDays(today, 1);
+    const bookingId = await requestBooking(renter, { listingId, startDate: start, endDate: start });
+    await respondToBooking(owner, bookingId, "accept");
+    const [b] = await db.select().from(bookings).where(eq(bookings.id, bookingId));
+    expect(b.renterContractAcceptedAt).toBeNull();
+    expect(b.ownerContractAcceptedAt).toBeNull();
+    await confirmHandover(owner, bookingId, b.handoverCode!, "   ");
+    const [after] = await db.select().from(bookings).where(eq(bookings.id, bookingId));
+    expect(after.handoverAccessories).toBeNull();
+  });
+});

@@ -203,6 +203,12 @@ export const bookings = pgTable(
     reminderSentAt: timestamp("reminder_sent_at", { withTimezone: true }),
     pickupTime: time("pickup_time"),
     returnTime: time("return_time"),
+    // Contrat accepté en ligne : le locataire en envoyant sa demande, le propriétaire en l'acceptant.
+    // Vides pour les réservations antérieures, qui gardent le contrat à signer sur papier.
+    renterContractAcceptedAt: timestamp("renter_contract_accepted_at", { withTimezone: true }),
+    ownerContractAcceptedAt: timestamp("owner_contract_accepted_at", { withTimezone: true }),
+    // Accessoires remis avec le matériel, notés par le propriétaire à la remise.
+    handoverAccessories: text("handover_accessories"),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [

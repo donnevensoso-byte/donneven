@@ -43,6 +43,13 @@
       "when": 1793381833066,
       "tag": "0005_dispute_booking",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795748628998,
+      "tag": "0006_online_contract",
+      "breakpoints": true
     }
   ]
 }
