@@ -62,6 +62,7 @@ test("parcours complet d'une location entre particuliers", async ({ page, browse
   await page.getByLabel("Fin (incluse)").fill(end);
   await expect(page.getByTestId("price-breakdown")).toContainText("60");
   await page.getByLabel("Message au propriétaire").fill("Bonjour, c'est pour nettoyer ma terrasse à Cayenne !");
+  await page.getByLabel(/J'accepte le contrat de location/).check();
   await page.getByRole("button", { name: "Demander à réserver" }).click();
   await expect(page.getByText("Demande envoyée")).toBeVisible();
   const bookingUrl = page.url().split("?")[0];
@@ -114,6 +115,7 @@ test("parcours complet d'une location entre particuliers", async ({ page, browse
   await expect(page.getByText(/Accessoires remis : Rallonge et rotabuse/)).toBeVisible();
   await expect(page.getByText(/Pièce d'identité/)).toHaveCount(0);
   await expectAccessible(page);
+  await page.goto(bookingUrl);
   await page.locator("label[title='5 étoiles']").click();
   await page.getByLabel("Votre avis").fill("Locataire ponctuel, matériel rendu propre. Merci !");
   await page.getByRole("button", { name: "Publier mon avis" }).click();
@@ -126,7 +128,7 @@ test("parcours complet d'une location entre particuliers", async ({ page, browse
   await expect(page.getByTestId("thread")).toContainText("Rendez-vous demain 17 h");
   await page.goto(`${bookingUrl}/contrat`);
   await expect(page.getByRole("heading", { name: /Contrat de location/ })).toBeVisible();
-  await expect(page.getByText(owner.name, { exact: true })).toBeVisible();
+  await expect(page.getByText(owner.name, { exact: true }).first()).toBeVisible();
   await page.goto(bookingUrl);
   await expect(page.getByText(/vous a laissé 5 étoiles/)).toBeVisible();
   await page.locator("label[title='4 étoiles']").click();
