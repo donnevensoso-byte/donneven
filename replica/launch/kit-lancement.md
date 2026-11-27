@@ -81,7 +81,7 @@ Objet : Un Guyanais lance Zouti, la location de matériel entre voisins contre l
 >
 > Le site est en ligne depuis le [date]. Je suis disponible pour une interview ou une démonstration.
 >
-> [prénom nom], [téléphone], bonjour@zouti97.fr
+> [prénom nom], [téléphone], contact@zouti97.fr
 
 N'envoie ce message qu'**après les 20 premières annonces** : un journaliste qui ouvre un site vide n'écrit pas d'article.
 
