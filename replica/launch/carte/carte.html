@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Carte Zouti à déposer</title>
+<style>
+:root{--g:#0b6e4f;--gs:#08583f;--gl:#e9f6f0;--m:#ff8f5a;--ms:#ffe9dc;--bg:#f6f5f0;--tx:#1c1c1a;--mu:#5c5b54}
+*{box-sizing:border-box;margin:0;padding:0}
+@page{size:A4;margin:0}
+body{font-family:Inter,sans-serif;color:var(--tx);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* Une carte : 85 x 55 mm (+ fond perdu de 3 mm dans la version imprimeur) */
+.card{width:85mm;height:55mm;position:relative;overflow:hidden}
+.recto{background:var(--g);color:#fff;padding:5mm 5mm 4.5mm 5.5mm;display:grid;grid-template-columns:1fr 23mm;gap:3mm}
+.recto::before{content:"";position:absolute;right:-22mm;top:-26mm;width:60mm;height:60mm;border-radius:50%;background:radial-gradient(circle,rgba(255,143,90,.5),transparent 65%)}
+.recto>*{position:relative}
+.brand{display:flex;align-items:center;gap:2mm;font-size:5.2mm;font-weight:800;letter-spacing:-.15mm}
+.brand svg{width:6.5mm;height:6.5mm}
+.recto h1{font-size:4.6mm;line-height:1.08;font-weight:800;letter-spacing:-.15mm;margin-top:3.2mm}
+.recto h1 em{font-style:normal;color:var(--m)}
+.recto .sub{font-size:2.5mm;margin-top:1.8mm;color:rgba(255,255,255,.88);line-height:1.35}
+.recto .url{position:absolute;left:0;bottom:0;font-size:3.6mm;font-weight:800}
+.left{position:relative;height:100%}
+.qrbox{align-self:end;background:#fff;border-radius:2mm;padding:1.4mm;text-align:center}
+.qrbox img{width:100%;display:block}
+.qrbox span{display:block;font-size:1.9mm;font-weight:700;color:var(--gs);margin-top:.6mm}
+.verso{background:var(--bg);padding:4.6mm 5.5mm 4.2mm}
+.verso h2{font-size:3.7mm;font-weight:800;letter-spacing:-.1mm;line-height:1.15}
+.verso h2 em{font-style:normal;color:var(--g)}
+.verso ul{list-style:none;margin-top:2.2mm;display:grid;gap:1.1mm}
+.verso li{display:flex;align-items:center;gap:1.6mm;font-size:2.55mm;font-weight:600}
+.verso li i{width:3.4mm;height:3.4mm;border-radius:1mm;background:var(--gl);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.verso li i svg{width:2.3mm;height:2.3mm}
+.owner{position:absolute;left:5.5mm;right:5.5mm;bottom:4.2mm;background:var(--ms);border-radius:1.6mm;padding:1.6mm 2.2mm;display:flex;justify-content:space-between;align-items:center;gap:2mm}
+.owner b{font-size:2.6mm;color:#7a2f08;line-height:1.2}
+.owner span{font-size:2.3mm;font-weight:700;color:var(--gs);white-space:nowrap}
+
+/* Planche A4 : 2 x 5 cartes, traits de coupe dans les marges */
+.sheet{width:210mm;height:297mm;position:relative;page-break-after:always;background:#fff}
+.grid{position:absolute;left:20mm;top:11mm;display:grid;grid-template-columns:repeat(2,85mm);grid-template-rows:repeat(5,55mm)}
+.mark{position:absolute;background:#999}
+.label{position:absolute;left:20mm;bottom:3.5mm;font-size:2.6mm;color:#888}
+/* Version imprimeur : une carte avec 3 mm de fond perdu */
+.bleed{width:91mm;height:61mm;page-break-after:always;overflow:hidden}
+.bleed .card{width:91mm;height:61mm}
+.bleed .recto{padding:8mm 8mm 7.5mm 8.5mm}
+.bleed .verso{padding:7.6mm 8.5mm 7.2mm}
+.bleed .owner{left:8.5mm;right:8.5mm;bottom:7.2mm}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="logo-w" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#fff"/><path d="M17 19h30L23 45h24" fill="none" stroke="#0b6e4f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47" cy="19" r="4" fill="#ff8f5a"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#0b6e4f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<template id="recto"><div class="card recto">
+  <div class="left">
+    <div class="brand"><svg><use href="#logo-w"/></svg>Zouti</div>
+    <h1>Louez le matériel <em>de vos voisins</em></h1>
+    <p class="sub">Débroussailleuse, karcher, groupe, barnum… partout en Guyane.</p>
+    <div class="url">zouti97.fr</div>
+  </div>
+  <div class="qrbox"><img src="qr.svg" alt=""><span>Scannez-moi</span></div>
+</div></template>
+<template id="verso"><div class="card verso">
+  <h2>Besoin d'un outil ?<br><em>Pas besoin de l'acheter.</em></h2>
+  <ul>
+    <li><i><svg><use href="#ok"/></svg></i>Question au propriétaire gratuite</li>
+    <li><i><svg><use href="#ok"/></svg></i>0 % de commission en main propre</li>
+    <li><i><svg><use href="#ok"/></svg></i>État des lieux en photos datées</li>
+  </ul>
+  <div class="owner"><b>Votre matériel dort ?<br>Publiez-le gratuitement.</b><span>@zoutiguyane</span></div>
+</div></template>
+<div id="out"></div>
+<script>
+const mode = new URLSearchParams(location.search).get('mode') || 'planche';
+const out = document.getElementById('out');
+const tpl = (id) => document.getElementById(id).content.firstElementChild.cloneNode(true);
+function mark(sheet, left, top, width, height) {
+  const m = document.createElement('div'); m.className = 'mark';
+  Object.assign(m.style, { left: left + 'mm', top: top + 'mm', width: width + 'mm', height: height + 'mm' });
+  sheet.appendChild(m);
+}
+function sheet(face, label) {
+  const s = document.createElement('div'); s.className = 'sheet';
+  const g = document.createElement('div'); g.className = 'grid';
+  for (let i = 0; i < 10; i++) g.appendChild(tpl(face));
+  s.appendChild(g);
+  // traits de coupe : verticaux (x = 20, 105, 190 mm), horizontaux (y = 11 + 55 k)
+  for (const x of [20, 105, 190]) { mark(s, x - 0.1, 3, 0.2, 6); mark(s, x - 0.1, 288, 0.2, 6); }
+  for (let k = 0; k <= 5; k++) { const y = 11 + 55 * k - 0.1; mark(s, 10, y, 8, 0.2); mark(s, 192, y, 8, 0.2); }
+  const l = document.createElement('div'); l.className = 'label'; l.textContent = label; s.appendChild(l);
+  out.appendChild(s);
+}
+if (mode === 'planche') {
+  sheet('recto', 'Zouti · cartes 85 x 55 mm · page 1 : recto. Imprimer en recto verso (bord long), à 100 %, sans « ajuster à la page », sur papier 250 à 350 g.');
+  sheet('verso', 'Zouti · cartes 85 x 55 mm · page 2 : verso. Couper le long des traits gris.');
+} else {
+  document.querySelector('style').insertAdjacentHTML('beforeend', '@page{size:91mm 61mm;margin:0}');
+  for (const face of ['recto', 'verso']) { const b = document.createElement('div'); b.className = 'bleed'; b.appendChild(tpl(face)); out.appendChild(b); }
+}
+</script>
+</body></html>
