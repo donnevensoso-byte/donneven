@@ -167,7 +167,7 @@ export default async function HomePage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pt-12" aria-labelledby="probleme">
-        <h2 id="probleme" className="text-xl font-bold sm:text-2xl">Louer entre particuliers, ça devrait être simple</h2>
+        <h2 id="probleme" className="text-xl font-bold sm:text-2xl">Louer du matériel, ça devrait être simple</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {problems.map((p) => (
             <div key={p.title} className="card p-5">
