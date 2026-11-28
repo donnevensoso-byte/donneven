@@ -1,4 +1,4 @@
-import { Star } from "lucide-react";
+import { Briefcase, Star } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -70,6 +70,18 @@ const tones = {
 
 export function Badge({ children, tone = "neutral" }: { children: ReactNode; tone?: keyof typeof tones }) {
   return <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold [&>svg]:size-3.5 ${tones[tone]}`}>{children}</span>;
+}
+
+/** Badge des membres professionnels (entreprise avec SIRET). */
+export function ProBadge({ className = "" }: { className?: string }) {
+  return (
+    <span
+      className={`inline-flex items-center gap-1 rounded-full bg-ink px-2 py-0.5 text-[11px] font-bold tracking-wide text-white ${className}`}
+      title="Professionnel : entreprise avec un numéro SIRET"
+    >
+      <Briefcase className="size-3" aria-hidden /> PRO
+    </span>
+  );
 }
 
 export function EmptyState({

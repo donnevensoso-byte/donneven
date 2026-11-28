@@ -39,6 +39,10 @@ export const users = pgTable(
     bannedAt: timestamp("banned_at", { withTimezone: true }),
     stripeAccountId: text("stripe_account_id"),
     stripeOnboarded: boolean("stripe_onboarded").notNull().default(false),
+    // Membre professionnel (loueur de matériel, artisan…) : nom de l'entreprise et SIRET obligatoires
+    isPro: boolean("is_pro").notNull().default(false),
+    companyName: text("company_name"),
+    siret: text("siret"),
     createdAt: createdAt(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },

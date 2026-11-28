@@ -15,6 +15,9 @@ export async function updateProfileAction(_prev: ActionState | undefined, formDa
     commune: formData.get("commune") ?? "",
     phone: formData.get("phone") ?? "",
     bio: formData.get("bio") ?? "",
+    isPro: formData.get("isPro"),
+    companyName: formData.get("companyName"),
+    siret: formData.get("siret"),
   });
   if (!parsed.success) {
     const fieldErrors: Record<string, string> = {};

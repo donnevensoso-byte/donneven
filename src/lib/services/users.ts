@@ -4,27 +4,48 @@ import { db } from "../db";
 import { bookings, images, listings, reports, users } from "../db/schema";
 import { UserError } from "../errors";
 import { COMMUNES } from "../guyane";
+import { isValidSiret, normalizeSiret } from "../siret";
 import { saveImage } from "./images";
 import { ratingSummary } from "./reviews";
 
 const communeSlugs = COMMUNES.map((c) => c.slug) as [string, ...string[]];
 
-export const profileSchema = z.object({
-  name: z.string().trim().min(2, "Indiquez votre prénom et nom").max(60),
-  commune: z.enum(communeSlugs, { message: "Choisissez votre commune" }),
-  phone: z
-    .string()
-    .trim()
-    .max(20)
-    .transform((v) => v.replace(/[^\d+]/g, ""))
-    .refine((v) => v === "" || /^(\+\d{8,15}|0\d{9})$/.test(v), "Numéro invalide (ex. 0694 12 34 56)")
-    .transform((v) => (v === "" ? null : v)),
-  bio: z
-    .string()
-    .trim()
-    .max(500, "500 caractères maximum")
-    .transform((v) => (v === "" ? null : v)),
-});
+export const profileSchema = z
+  .object({
+    name: z.string().trim().min(2, "Indiquez votre prénom et nom").max(60),
+    commune: z.enum(communeSlugs, { message: "Choisissez votre commune" }),
+    phone: z
+      .string()
+      .trim()
+      .max(20)
+      .transform((v) => v.replace(/[^\d+]/g, ""))
+      .refine((v) => v === "" || /^(\+\d{8,15}|0\d{9})$/.test(v), "Numéro invalide (ex. 0694 12 34 56)")
+      .transform((v) => (v === "" ? null : v)),
+    bio: z
+      .string()
+      .trim()
+      .max(500, "500 caractères maximum")
+      .transform((v) => (v === "" ? null : v)),
+    isPro: z.preprocess((v) => v === "on" || v === "true" || v === true, z.boolean()),
+    companyName: z.string().trim().max(80, "80 caractères maximum").nullish(),
+    siret: z.string().trim().max(30).nullish(),
+  })
+  .superRefine((v, ctx) => {
+    if (!v.isPro) return;
+    if (!v.companyName || v.companyName.length < 2) {
+      ctx.addIssue({ code: "custom", path: ["companyName"], message: "Indiquez le nom de votre entreprise" });
+    }
+    if (!isValidSiret(v.siret ?? "")) {
+      ctx.addIssue({ code: "custom", path: ["siret"], message: "SIRET invalide : vérifiez les 14 chiffres sur annuaire-entreprises.data.gouv.fr" });
+    }
+  })
+  // Un particulier n'a ni entreprise ni SIRET : on efface ce qui aurait été saisi avant
+  .transform(({ isPro, companyName, siret, ...rest }) => ({
+    ...rest,
+    isPro,
+    companyName: isPro ? companyName! : null,
+    siret: isPro ? normalizeSiret(siret!) : null,
+  }));
 
 export async function updateProfile(userId: string, input: z.output<typeof profileSchema>, avatar?: Buffer) {
   let avatarImageId: string | undefined;
@@ -51,6 +72,9 @@ export async function getPublicProfile(userId: string) {
       bannedAt: users.bannedAt,
       emailVerifiedAt: users.emailVerifiedAt,
       phone: users.phone,
+      isPro: users.isPro,
+      companyName: users.companyName,
+      siret: users.siret,
     })
     .from(users)
     .where(eq(users.id, userId))

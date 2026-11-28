@@ -10,6 +10,7 @@ import { communeName, conditionLabel } from "@/lib/guyane";
 import { formatEuros } from "@/lib/money";
 import { listBookingPhotos, type BookingPhoto } from "@/lib/services/booking-photos";
 import { getBookingForAdmin, getBookingForUser } from "@/lib/services/bookings";
+import { formatSiret } from "@/lib/siret";
 
 export const metadata: Metadata = { title: "Contrat de location", robots: { index: false } };
 
@@ -51,11 +52,21 @@ function Acceptance({ who, name, at }: { who: string; name: string; at: Date | n
   );
 }
 
-function Party({ title, person }: { title: string; person: { name: string; phone: string | null; email: string; commune?: string } }) {
+type PartyPerson = { name: string; phone: string | null; email: string; isPro: boolean; companyName: string | null; siret: string | null };
+
+function Party({ title, person }: { title: string; person: PartyPerson }) {
   return (
     <div className="rounded-lg border border-line p-3">
       <p className="text-xs font-semibold text-muted uppercase">{title}</p>
-      <p className="mt-1 font-semibold">{person.name}</p>
+      {person.isPro && person.companyName ? (
+        <>
+          <p className="mt-1 font-semibold">{person.companyName}</p>
+          <p>SIRET : {person.siret ? formatSiret(person.siret) : "non renseigné"}</p>
+          <p>Représentée par {person.name}</p>
+        </>
+      ) : (
+        <p className="mt-1 font-semibold">{person.name}</p>
+      )}
       <p>Tél. : {person.phone ?? "non renseigné"}</p>
       <p>E-mail : {person.email}</p>
     </div>
@@ -69,8 +80,8 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
   const data = (await getBookingForUser(user.id, id)) ?? (user.role === "admin" ? await getBookingForAdmin(id) : null);
   if (!data || !["accepted", "ongoing", "completed"].includes(data.booking.status)) notFound();
   const { booking, listing, role, other, self } = data;
-  const owner = role === "owner" ? { ...self, commune: undefined } : other;
-  const renter = role === "renter" ? { ...self, commune: undefined } : other;
+  const owner = role === "owner" ? self : other;
+  const renter = role === "renter" ? self : other;
   const total = booking.rentalAmount + booking.serviceFee;
   const photos = await listBookingPhotos(booking.id);
   // Réservations conclues en ligne : les deux membres ont coché le contrat. Les plus anciennes gardent
@@ -86,7 +97,9 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
       </div>
       <article className="space-y-5 bg-white p-6 text-sm leading-relaxed shadow-card print:shadow-none sm:p-10">
         <header className="text-center">
-          <h1 className="text-xl font-bold">Contrat de location de matériel entre particuliers</h1>
+          <h1 className="text-xl font-bold">
+            Contrat de location de matériel{owner.isPro ? "" : " entre particuliers"}
+          </h1>
           <p className="text-muted">Réservation Zouti n° {booking.id}</p>
           {online && <p className="mt-2 inline-flex rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">Accepté en ligne : rien à imprimer ni à signer</p>}
         </header>

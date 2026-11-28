@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Conditions générales d'utilisation
 export default function TermsPage() {
   const id = legalIdentity();
   return (
-    <ContentPage title="Conditions générales d'utilisation" updated="31 octobre 2026">
+    <ContentPage title="Conditions générales d'utilisation" updated="27 novembre 2026">
       <p>
         Les présentes conditions encadrent l&apos;utilisation du service Zouti (le « Service »), édité par {id.publisher ?? <ToFill>Prénom Nom EI</ToFill>}{" "}
         (voir les <Link href="/mentions-legales">mentions légales</Link>). En créant un compte, vous les acceptez.
@@ -17,14 +17,24 @@ export default function TermsPage() {
 
       <h2>1. Objet du Service</h2>
       <p>
-        Zouti est une plateforme de mise en relation entre particuliers résidant en Guyane, permettant à des membres (« Propriétaires ») de
+        Zouti est une plateforme de mise en relation entre particuliers et professionnels de Guyane, permettant à des membres (« Propriétaires ») de
         proposer à la location du matériel leur appartenant, et à d&apos;autres membres (« Locataires ») de le louer. Zouti n&apos;est ni propriétaire,
         ni loueur, ni dépositaire du matériel : le contrat de location est conclu directement entre le Propriétaire et le Locataire.
+      </p>
+      <p>
+        Chaque annonce indique si elle est proposée par un particulier ou par un professionnel. Lorsque le Propriétaire est un particulier, le
+        Locataire ne bénéficie pas des droits issus du droit de la consommation, qui ne s&apos;appliquent qu&apos;aux contrats conclus avec un
+        professionnel.
       </p>
 
       <h2>2. Inscription</h2>
       <ul>
-        <li>L&apos;inscription est gratuite et réservée aux personnes physiques majeures agissant à titre non professionnel.</li>
+        <li>L&apos;inscription est gratuite et réservée aux personnes physiques majeures.</li>
+        <li>
+          Un membre qui propose du matériel dans le cadre de son activité professionnelle (entreprise de location, artisan, commerçant…) doit le
+          déclarer dans son profil en indiquant le nom de son entreprise et son numéro SIRET. Ses annonces et son profil portent alors un badge
+          « Pro ». Se présenter comme particulier en louant à titre professionnel est interdit et peut entraîner la suspension du compte.
+        </li>
         <li>Vous vous engagez à fournir des informations exactes et à garder votre mot de passe confidentiel.</li>
         <li>Un seul compte par personne. Zouti peut suspendre un compte en cas de manquement aux présentes conditions.</li>
       </ul>
@@ -60,6 +70,11 @@ export default function TermsPage() {
       <ul>
         <li>Le Locataire utilise le matériel conformément à sa destination et aux consignes reçues, avec les équipements de protection adaptés, et le restitue en bon état. Il est responsable de sa perte, de son vol ou de sa détérioration pendant la location.</li>
         <li>Le Propriétaire est responsable de la conformité et de la sécurité du matériel remis.</li>
+        <li>
+          Le Propriétaire professionnel respecte les obligations qui s&apos;imposent à lui envers ses clients, notamment l&apos;information sur les prix
+          et les conditions de la location, la remise d&apos;une facture, les garanties légales et l&apos;ensemble des règles du droit de la
+          consommation. Il en reste seul responsable : Zouti n&apos;intervient pas dans la relation commerciale.
+        </li>
         <li>Zouti, simple intermédiaire, n&apos;est pas partie au contrat de location et ne garantit ni le matériel, ni la solvabilité ou le comportement des membres. Zouti met en œuvre des moyens raisonnables pour assurer la disponibilité du Service.</li>
         <li>Les membres sont invités à vérifier leur couverture d&apos;assurance (responsabilité civile, biens loués).</li>
       </ul>

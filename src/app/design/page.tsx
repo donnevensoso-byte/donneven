@@ -130,14 +130,14 @@ export default function DesignPage() {
             listing={{
               id: "demo", title: "Débroussailleuse thermique Stihl FS 131", category: "jardin", dayPrice: 2500, weekPrice: 12000,
               deposit: 20000, commune: "matoury", neighborhood: "Balata", lat: 4.85, lng: -52.33, delivery: true, status: "active",
-              createdAt: new Date(), coverImageId: null, rating: 4.9, reviewCount: 7, ownerName: "Marie-Laure Désiré", distanceKm: 6,
+              createdAt: new Date(), coverImageId: null, rating: 4.9, reviewCount: 7, ownerName: "Marie-Laure Désiré", ownerIsPro: false, distanceKm: 6,
             }}
           />
           <ListingCard
             listing={{
               id: "demo2", title: "Kayak biplace", category: "fleuve", dayPrice: 3000, weekPrice: null, deposit: 0, commune: "saint-laurent-du-maroni",
               neighborhood: null, lat: 5.5, lng: -54, delivery: false, status: "active", createdAt: new Date(), coverImageId: null,
-              rating: null, reviewCount: 0, ownerName: "Sandra Pinas",
+              rating: null, reviewCount: 0, ownerName: "Sandra Pinas", ownerIsPro: true,
             }}
           />
         </div>

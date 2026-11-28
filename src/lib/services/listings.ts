@@ -287,6 +287,7 @@ export const listingCardFields = {
   rating: listingRating,
   reviewCount: listingReviewCount,
   ownerName: users.name,
+  ownerIsPro: users.isPro,
 };
 
 export type ListingCard = {
@@ -307,6 +308,7 @@ export type ListingCard = {
   rating: number | null;
   reviewCount: number;
   ownerName: string;
+  ownerIsPro: boolean;
   distanceKm?: number | null;
 };
 
@@ -425,6 +427,9 @@ export async function getListingDetail(listingId: string, viewerId?: string | nu
         createdAt: users.createdAt,
         bannedAt: users.bannedAt,
         stripeOnboarded: users.stripeOnboarded,
+        isPro: users.isPro,
+        companyName: users.companyName,
+        siret: users.siret,
       },
     })
     .from(listings)

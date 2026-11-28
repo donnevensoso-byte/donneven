@@ -18,7 +18,16 @@ export default async function ProfileEditPage() {
         subtitle={<Link href="/compte" className="text-brand-600 hover:underline">← Mon compte</Link>}
       />
       <ProfileForm
-        profile={{ name: account.name, commune: account.commune, phone: account.phone, bio: account.bio, avatarImageId: account.avatarImageId }}
+        profile={{
+          name: account.name,
+          commune: account.commune,
+          phone: account.phone,
+          bio: account.bio,
+          avatarImageId: account.avatarImageId,
+          isPro: account.isPro,
+          companyName: account.companyName,
+          siret: account.siret,
+        }}
         communeOptions={<CommuneOptions />}
       />
       <p className="mt-4 text-sm text-muted">

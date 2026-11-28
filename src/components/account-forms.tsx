@@ -8,12 +8,22 @@ import type { ActionState } from "@/lib/errors";
 import { ActionForm, FieldError, FormMessage, SubmitButton, useActionForm } from "./form";
 import { Avatar } from "./ui";
 
-type Profile = { name: string; commune: string; phone: string | null; bio: string | null; avatarImageId: string | null };
+type Profile = {
+  name: string;
+  commune: string;
+  phone: string | null;
+  bio: string | null;
+  avatarImageId: string | null;
+  isPro: boolean;
+  companyName: string | null;
+  siret: string | null;
+};
 
 export function ProfileForm({ profile, communeOptions }: { profile: Profile; communeOptions: React.ReactNode }) {
   const form = useActionForm(updateProfileAction);
   const { state } = form;
   const [preview, setPreview] = useState<string>();
+  const [isPro, setIsPro] = useState(profile.isPro);
   return (
     <ActionForm form={form} className="card space-y-4 p-5 sm:p-6">
       <FormMessage state={state} />
@@ -63,6 +73,38 @@ export function ProfileForm({ profile, communeOptions }: { profile: Profile; com
         <textarea className="input min-h-24" id="bio" name="bio" defaultValue={profile.bio ?? ""} maxLength={500} placeholder="Bricoleur du dimanche à Rémire, je prête volontiers mon matériel…" />
         <FieldError state={state} name="bio" />
       </div>
+      <fieldset className="space-y-4 rounded-card border border-line p-4">
+        <label className="flex cursor-pointer items-start gap-3">
+          <input
+            type="checkbox"
+            name="isPro"
+            className="mt-1 size-4 accent-brand-600"
+            checked={isPro}
+            onChange={(e) => setIsPro(e.target.checked)}
+          />
+          <span>
+            <span className="font-semibold">Je loue en tant que professionnel</span>
+            <span className="hint block">
+              Entreprise de location, artisan, commerçant… Un badge « Pro » apparaît sur vos annonces et votre profil.
+            </span>
+          </span>
+        </label>
+        {isPro && (
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label className="label" htmlFor="companyName">Nom de l&apos;entreprise</label>
+              <input className="input" id="companyName" name="companyName" defaultValue={profile.companyName ?? ""} maxLength={80} autoComplete="organization" />
+              <FieldError state={state} name="companyName" />
+            </div>
+            <div>
+              <label className="label" htmlFor="siret">Numéro SIRET</label>
+              <input className="input" id="siret" name="siret" defaultValue={profile.siret ?? ""} inputMode="numeric" placeholder="14 chiffres" maxLength={20} />
+              <p className="hint">Affiché sur votre profil public.</p>
+              <FieldError state={state} name="siret" />
+            </div>
+          </div>
+        )}
+      </fieldset>
       <SubmitButton>Enregistrer</SubmitButton>
     </ActionForm>
   );

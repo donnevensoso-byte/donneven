@@ -3,7 +3,7 @@ import { Truck } from "lucide-react";
 import { communeName, getCategory } from "@/lib/guyane";
 import { formatEuros } from "@/lib/money";
 import type { ListingCard as Card } from "@/lib/services/listings";
-import { imageUrl, Stars } from "./ui";
+import { imageUrl, ProBadge, Stars } from "./ui";
 import { CategoryArt } from "./category-art";
 
 export function ListingCard({ listing, priority = false }: { listing: Card; priority?: boolean }) {
@@ -29,6 +29,7 @@ export function ListingCard({ listing, priority = false }: { listing: Card; prio
             <Truck className="size-3.5 text-brand-700" aria-hidden /> Livraison possible
           </span>
         )}
+        {listing.ownerIsPro && <ProBadge className="absolute top-2 right-2" />}
       </div>
       <div className="mt-2 px-0.5">
         <div className="flex items-start justify-between gap-2">

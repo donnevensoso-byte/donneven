@@ -3,13 +3,14 @@ import { notFound } from "next/navigation";
 import { Check, MapPin } from "lucide-react";
 import { ListingGrid } from "@/components/listing-card";
 import { ReportButton } from "@/components/listing-actions";
-import { Avatar, Badge, RatingStars, Stars } from "@/components/ui";
+import { Avatar, Badge, ProBadge, RatingStars, Stars } from "@/components/ui";
 import { getCurrentUser } from "@/lib/auth";
 import { formatMonthYear } from "@/lib/dates";
 import { communeName } from "@/lib/guyane";
 import { listingsByOwner } from "@/lib/services/listings";
 import { reviewsForUser } from "@/lib/services/reviews";
 import { getPublicProfile } from "@/lib/services/users";
+import { formatSiret } from "@/lib/siret";
 import { publicName, responseTimeLabel } from "@/lib/text";
 
 type Props = { params: Promise<{ id: string }> };
@@ -17,7 +18,8 @@ type Props = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const profile = await getPublicProfile(id);
-  return { title: profile ? `${publicName(profile.name)} – profil` : "Profil introuvable" };
+  const displayName = profile?.isPro && profile.companyName ? profile.companyName : profile ? publicName(profile.name) : "";
+  return { title: profile ? `${displayName} – profil` : "Profil introuvable" };
 }
 
 export default async function PublicProfilePage({ params }: Props) {
@@ -31,7 +33,15 @@ export default async function PublicProfilePage({ params }: Props) {
       <div className="card flex flex-col gap-5 p-6 sm:flex-row sm:items-center">
         <Avatar name={profile.name} imageId={profile.avatarImageId} size={96} />
         <div className="flex-1">
-          <h1 className="text-2xl font-bold">{publicName(profile.name)}</h1>
+          <h1 className="flex flex-wrap items-center gap-2 text-2xl font-bold">
+            {profile.isPro && profile.companyName ? profile.companyName : publicName(profile.name)}
+            {profile.isPro && <ProBadge />}
+          </h1>
+          {profile.isPro && (
+            <p className="text-sm text-muted">
+              Professionnel{profile.siret ? ` · SIRET ${formatSiret(profile.siret)}` : ""} · représenté par {publicName(profile.name)}
+            </p>
+          )}
           <p className="inline-flex items-center gap-1 text-muted">
             <MapPin className="size-4" aria-hidden /> {communeName(profile.commune)} · membre depuis {formatMonthYear(profile.createdAt)}
           </p>

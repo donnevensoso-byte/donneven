@@ -6,7 +6,7 @@ import { BookingWidget } from "@/components/booking-widget";
 import { ListingGrid } from "@/components/listing-card";
 import { ContactButton, FavoriteButton, OwnerListingControls, ReportButton } from "@/components/listing-actions";
 import { AreaMap } from "@/components/map";
-import { Alert, Avatar, Badge, imageUrl, RatingStars, Stars } from "@/components/ui";
+import { Alert, Avatar, Badge, imageUrl, ProBadge, RatingStars, Stars } from "@/components/ui";
 import { getCurrentUser } from "@/lib/auth";
 import { MAX_RENTAL_DAYS, serviceFeePercent, stripeEnabled } from "@/lib/config";
 import { formatMonthYear, todayInGuyane } from "@/lib/dates";
@@ -17,6 +17,7 @@ import { getListingDetail, incrementViews, listingsByOwner } from "@/lib/service
 import { ratingSummary, reviewsForListing } from "@/lib/services/reviews";
 import { publicName, responseTimeLabel, truncate } from "@/lib/text";
 import { getPublicProfile } from "@/lib/services/users";
+import { formatSiret } from "@/lib/siret";
 import { CategoryIcon } from "@/components/category-icon";
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ publiee?: string; modifiee?: string }> };
@@ -234,7 +235,10 @@ export default async function ListingPage({ params, searchParams }: Props) {
             <Link href={`/profil/${owner.id}`} className="flex items-center gap-3 hover:opacity-90">
               <Avatar name={owner.name} imageId={owner.avatarImageId} size={52} />
               <div>
-                <p className="font-semibold">{publicName(owner.name)}</p>
+                <p className="flex flex-wrap items-center gap-2 font-semibold">
+                  {owner.isPro && owner.companyName ? owner.companyName : publicName(owner.name)}
+                  {owner.isPro && <ProBadge />}
+                </p>
                 <p className="text-sm text-muted">{communeName(owner.commune)} · membre depuis {formatMonthYear(owner.createdAt)}</p>
                 <Stars value={ownerRating.average} count={ownerRating.count} />
                 {responseTime && (
@@ -244,6 +248,20 @@ export default async function ListingPage({ params, searchParams }: Props) {
                 )}
               </div>
             </Link>
+            <p className="mt-3 border-t border-line pt-3 text-xs text-muted">
+              {owner.isPro ? (
+                <>
+                  Annonce d&apos;un <strong className="text-ink">professionnel</strong>
+                  {owner.companyName ? ` : ${owner.companyName}` : ""}
+                  {owner.siret ? `, SIRET ${formatSiret(owner.siret)}` : ""}.
+                </>
+              ) : (
+                <>
+                  Annonce d&apos;un <strong className="text-ink">particulier</strong> : le droit de la consommation ne s&apos;applique pas à
+                  cette location.
+                </>
+              )}
+            </p>
             {!isOwner && (
               <div className="mt-4">
                 {user ? (
@@ -273,7 +291,7 @@ export default async function ListingPage({ params, searchParams }: Props) {
 
       {otherListings.filter((l) => l.id !== listing.id).length > 0 && (
         <section className="mt-12">
-          <h2 className="mb-4 text-lg font-semibold">Autres annonces de {publicName(owner.name)}</h2>
+          <h2 className="mb-4 text-lg font-semibold">Autres annonces de {owner.isPro && owner.companyName ? owner.companyName : publicName(owner.name)}</h2>
           <ListingGrid listings={otherListings.filter((l) => l.id !== listing.id).slice(0, 4)} />
         </section>
       )}

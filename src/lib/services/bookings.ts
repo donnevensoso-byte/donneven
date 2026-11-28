@@ -775,11 +775,25 @@ export async function getBookingForUser(userId: string, bookingId: string) {
   const otherId = role === "renter" ? row.booking.ownerId : row.booking.renterId;
   const [[other], [self], bookingReviews] = await Promise.all([
     db
-      .select({ id: users.id, name: users.name, phone: users.phone, email: users.email, commune: users.commune, avatarImageId: users.avatarImageId })
+      .select({
+        id: users.id,
+        name: users.name,
+        phone: users.phone,
+        email: users.email,
+        commune: users.commune,
+        avatarImageId: users.avatarImageId,
+        isPro: users.isPro,
+        companyName: users.companyName,
+        siret: users.siret,
+      })
       .from(users)
       .where(eq(users.id, otherId))
       .limit(1),
-    db.select({ id: users.id, name: users.name, phone: users.phone, email: users.email }).from(users).where(eq(users.id, userId)).limit(1),
+    db
+      .select({ id: users.id, name: users.name, phone: users.phone, email: users.email, isPro: users.isPro, companyName: users.companyName, siret: users.siret })
+      .from(users)
+      .where(eq(users.id, userId))
+      .limit(1),
     db.select().from(reviews).where(eq(reviews.bookingId, bookingId)),
   ]);
   const conversationId = await conversationFor(row.booking);
