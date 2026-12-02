@@ -87,7 +87,7 @@ export default async function ProviderPage({ params }: { params: Promise<{ id: s
                   </div>
                   <div className="text-right">
                     <p className="font-bold">{euros(sk.hourlyRate)}/h</p>
-                    {p.sapDeclared && c?.sap && <p className="text-xs text-soleil-600">soit {euros(sk.hourlyRate / 2)}/h après crédit d&apos;impôt</p>}
+                    {p.sapDeclared && c?.sap && <p className="text-xs text-emerald-700">soit {euros(sk.hourlyRate / 2)}/h après crédit d&apos;impôt</p>}
                   </div>
                   <Link href={`/demande/nouvelle?categorie=${sk.category}&prestataire=${p.id}`} className="btn-primary hidden sm:inline-flex">Demander</Link>
                 </div>
@@ -130,9 +130,9 @@ export default async function ProviderPage({ params }: { params: Promise<{ id: s
           <p className="text-center text-xs text-slate-500">Gratuit · paiement seulement à la réservation</p>
         </div>
         <div className="card space-y-3 p-5 text-sm">
-          <p className="flex gap-2"><MapPin className="h-4 w-4 text-foret-600" />{p.commune}{p.radiusKm ? ` et ${p.radiusKm} km autour` : ""}{extra.length ? `, ${extra.join(", ")}` : ""}</p>
-          <p className="flex gap-2"><Languages className="h-4 w-4 text-foret-600" />{splitList(p.languages).map(languageLabel).join(", ")}</p>
-          <p className="flex gap-2"><CalendarCheck className="h-4 w-4 text-foret-600" />Disponible le {splitList(p.availableDays).map((d) => DAYS[Number(d)]).join(", ")}</p>
+          <p className="flex gap-2"><MapPin className="h-4 w-4 text-brand-600" />{p.commune}{p.radiusKm ? ` et ${p.radiusKm} km autour` : ""}{extra.length ? `, ${extra.join(", ")}` : ""}</p>
+          <p className="flex gap-2"><Languages className="h-4 w-4 text-brand-600" />{splitList(p.languages).map(languageLabel).join(", ")}</p>
+          <p className="flex gap-2"><CalendarCheck className="h-4 w-4 text-brand-600" />Disponible le {splitList(p.availableDays).map((d) => DAYS[Number(d)]).join(", ")}</p>
           <p className="text-xs text-slate-500">Membre depuis {formatShort(p.createdAt)}</p>
         </div>
         <div className="card p-5">

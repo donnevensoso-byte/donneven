@@ -8,6 +8,7 @@ import { endSession, startSession } from "@/lib/auth";
 import { COMMUNE_NAMES } from "@/lib/guyane";
 import type { FormState } from "@/components/FormMessage";
 import { firstError, formObject, safeNext } from "./_utils";
+import { APP_NAME } from "@/lib/constants";
 
 const registerSchema = z.object({
   firstName: z.string().min(1, "Le prénom est requis.").max(60),
@@ -42,7 +43,7 @@ export async function register(_: FormState, fd: FormData): Promise<FormState> {
   await prisma.notification.create({
     data: {
       userId: user.id,
-      title: "Byenvini sou Koudmen !",
+      title: `Bienvenue sur ${APP_NAME}`,
       body:
         d.role === "prestataire"
           ? "Ajoutez vos services, vos tarifs et votre pièce d'identité pour commencer à recevoir des missions."

@@ -18,6 +18,7 @@ import { CategoryBadge } from "@/components/CategoryIcon";
 import { PriceBreakdown } from "@/components/PriceBreakdown";
 import { SubmitButton } from "@/components/SubmitButton";
 import { CancelForm, DisputeForm, DisputeResponseForm, ReviewForm } from "@/components/forms/BookingForms";
+import { APP_NAME } from "@/lib/constants";
 
 export const metadata: Metadata = { title: "Réservation" };
 
@@ -62,9 +63,9 @@ export default async function BookingPage({ params, searchParams }: { params: Pr
     <div className="container-app grid gap-8 py-8 lg:grid-cols-[1fr_380px]">
       <div className="min-w-0 space-y-6">
         {paiement === "ok" && (
-          <div className="rounded-2xl bg-foret-600 p-4 text-white">
-            <p className="font-semibold">Paiement reçu ✅</p>
-            <p className="text-sm text-foret-100">Votre argent est en séquestre : {b.provider.firstName} ne sera payé qu&apos;après votre validation.</p>
+          <div className="rounded-2xl bg-brand-600 p-4 text-white">
+            <p className="font-semibold">Paiement reçu</p>
+            <p className="text-sm text-brand-100">Votre argent est en séquestre : {b.provider.firstName} ne sera payé qu&apos;après votre validation.</p>
           </div>
         )}
         <div className="flex items-start gap-4">
@@ -80,7 +81,7 @@ export default async function BookingPage({ params, searchParams }: { params: Pr
           <ol className="grid grid-cols-4 gap-2">
             {steps.map((s) => (
               <li key={s.label} className="text-center">
-                <span className={`mx-auto flex h-8 w-8 items-center justify-center rounded-full ${s.done ? "bg-foret-600 text-white" : "bg-slate-200 text-slate-500"}`}>
+                <span className={`mx-auto flex h-8 w-8 items-center justify-center rounded-full ${s.done ? "bg-brand-600 text-white" : "bg-slate-200 text-slate-500"}`}>
                   <Check className="h-4 w-4" />
                 </span>
                 <span className="mt-1 block text-[11px] leading-tight text-slate-600">{s.label}</span>
@@ -90,10 +91,10 @@ export default async function BookingPage({ params, searchParams }: { params: Pr
         )}
 
         <div className="card grid gap-3 p-4 text-sm sm:grid-cols-2">
-          <p className="flex gap-2"><CalendarDays className="h-4 w-4 text-foret-600" />{formatDateTime(b.startAt)}</p>
-          <p className="flex gap-2"><Clock className="h-4 w-4 text-foret-600" />{formatDuration(b.minutes)}</p>
+          <p className="flex gap-2"><CalendarDays className="h-4 w-4 text-brand-600" />{formatDateTime(b.startAt)}</p>
+          <p className="flex gap-2"><Clock className="h-4 w-4 text-brand-600" />{formatDuration(b.minutes)}</p>
           <p className="flex gap-2 sm:col-span-2">
-            <MapPin className="h-4 w-4 shrink-0 text-foret-600" />
+            <MapPin className="h-4 w-4 shrink-0 text-brand-600" />
             {isClient || paid ? b.job.address : <span className="inline-flex items-center gap-1 text-slate-500"><Lock className="h-3.5 w-3.5" />{b.job.commune} · adresse visible après paiement</span>}
           </p>
         </div>
@@ -139,7 +140,7 @@ export default async function BookingPage({ params, searchParams }: { params: Pr
         {b.status === "DISPUTED" && b.dispute && (
           <div className="card space-y-3 border-red-200 p-4">
             <h2 className="flex items-center gap-2 font-semibold text-red-700"><Scale className="h-5 w-5" />Litige en cours : {REASONS[b.dispute.reason]}</h2>
-            <p className="text-sm text-slate-600">Paiement gelé. Décision de l&apos;équipe Koudmen au plus tard le <strong>{formatDateTime(b.dispute.deadlineAt)}</strong> ({DISPUTE_SLA_HOURS} h).</p>
+            <p className="text-sm text-slate-600">Paiement gelé. Décision de l&apos;équipe {APP_NAME} au plus tard le <strong>{formatDateTime(b.dispute.deadlineAt)}</strong> ({DISPUTE_SLA_HOURS} h).</p>
             <blockquote className="rounded-xl bg-slate-50 p-3 text-sm"><span className="font-semibold">Client :</span> {b.dispute.description}</blockquote>
             {b.dispute.providerResponse && <blockquote className="rounded-xl bg-slate-50 p-3 text-sm"><span className="font-semibold">Prestataire :</span> {b.dispute.providerResponse}</blockquote>}
             {isProvider && !b.dispute.providerResponse && <DisputeResponseForm bookingId={b.id} />}
@@ -228,7 +229,7 @@ export default async function BookingPage({ params, searchParams }: { params: Pr
             ))}
             {isClient && paid && ["CONFIRMED", "DONE_BY_PROVIDER"].includes(b.status) && (
               <form action={sharePhone.bind(null, b.id)}>
-                <button className="w-full text-left text-xs text-foret-700 underline">
+                <button className="w-full text-left text-xs text-brand-700 underline">
                   {b.phoneShared ? "Ne plus partager mon numéro" : "Partager mon numéro avec le prestataire pour cette mission"}
                 </button>
               </form>
@@ -238,7 +239,7 @@ export default async function BookingPage({ params, searchParams }: { params: Pr
         <div className="card p-4">
           <h2 className="mb-3 font-semibold">Détail du prix</h2>
           <PriceBreakdown q={b} view={isClient ? "client" : "provider"} serenity={isClient && b.clientFee === 0} />
-          {isProvider && b.payoutAt && <p className="mt-3 rounded-lg bg-foret-50 p-2 text-sm text-foret-800">Versé le {formatShort(b.payoutAt)} sur votre compte bancaire.</p>}
+          {isProvider && b.payoutAt && <p className="mt-3 rounded-lg bg-brand-50 p-2 text-sm text-brand-800">Versé le {formatShort(b.payoutAt)} sur votre compte bancaire.</p>}
         </div>
       </aside>
     </div>

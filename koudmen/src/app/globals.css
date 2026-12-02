@@ -1,36 +1,39 @@
 @import "tailwindcss";
 
 @theme {
-  /* Forêt amazonienne */
-  --color-foret-50: #effbf3;
-  --color-foret-100: #d8f5e1;
-  --color-foret-200: #b3e9c6;
-  --color-foret-300: #7fd6a2;
-  --color-foret-400: #47bb78;
-  --color-foret-500: #239f5a;
-  --color-foret-600: #157f47;
-  --color-foret-700: #13653b;
-  --color-foret-800: #135031;
-  --color-foret-900: #11422a;
-  /* Soleil */
-  --color-soleil-50: #fffbea;
-  --color-soleil-100: #fff3c4;
-  --color-soleil-300: #ffd84d;
-  --color-soleil-400: #ffc81f;
-  --color-soleil-500: #f5ad00;
-  --color-soleil-600: #d98500;
-  /* Latérite */
-  --color-laterite-50: #fff4ef;
-  --color-laterite-100: #ffe4d6;
-  --color-laterite-500: #e0592a;
-  --color-laterite-600: #c4441a;
-  --color-laterite-700: #9f3515;
+  /* Bleu de marque (actions principales) */
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #1d4ed8;
+  --color-brand-700: #1e40af;
+  --color-brand-800: #1e3a8a;
+  --color-brand-900: #172554;
+  /* Bleu ciel (accents sur fond sombre) */
+  --color-ciel-50: #f0f9ff;
+  --color-ciel-100: #e0f2fe;
+  --color-ciel-200: #bae6fd;
+  --color-ciel-300: #7dd3fc;
+  --color-ciel-400: #38bdf8;
+  --color-ciel-500: #0ea5e9;
+  --color-ciel-700: #0369a1;
+  /* Alerte (pastilles, signalements) */
+  --color-alerte-50: #fef2f2;
+  --color-alerte-100: #fee2e2;
+  --color-alerte-500: #dc2626;
+  --color-alerte-600: #b91c1c;
+  --color-alerte-700: #991b1b;
 
-  --color-creme: #fbfaf5;
-  --color-encre: #142218;
+  --color-marine: #0b1f3a;
+  --color-marine-soft: #132c4f;
+  --color-fond: #f8fafc;
+  --color-encre: #0b1f3a;
 
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
@@ -38,22 +41,22 @@
 }
 
 body {
-  background: var(--color-creme);
+  background: var(--color-fond);
   color: var(--color-encre);
   -webkit-tap-highlight-color: transparent;
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
 }
 @utility btn-primary {
-  @apply btn bg-foret-600 text-white shadow-sm hover:bg-foret-700;
+  @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700;
 }
 @utility btn-accent {
-  @apply btn bg-soleil-400 text-encre shadow-sm hover:bg-soleil-500;
+  @apply btn bg-marine text-white shadow-sm hover:bg-marine-soft;
 }
 @utility btn-outline {
-  @apply btn border border-slate-300 bg-white text-encre hover:border-foret-500 hover:text-foret-700;
+  @apply btn border border-slate-300 bg-white text-encre hover:border-brand-500 hover:text-brand-700;
 }
 @utility btn-ghost {
   @apply btn text-slate-600 hover:bg-slate-100;
@@ -62,13 +65,13 @@ body {
   @apply btn border border-red-200 bg-white text-red-600 hover:bg-red-50;
 }
 @utility input {
-  @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-encre outline-none transition placeholder:text-slate-400 focus:border-foret-500 focus:ring-2 focus:ring-foret-100;
+  @apply w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-encre outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100;
 }
 @utility label {
   @apply mb-1.5 block text-sm font-medium text-slate-700;
 }
 @utility card {
-  @apply rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(20,34,24,0.04)];
+  @apply rounded-xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(11,31,58,0.05)];
 }
 @utility chip {
   @apply inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700;
@@ -77,5 +80,5 @@ body {
   @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
 }
 @utility heading {
-  @apply font-display font-bold tracking-tight text-encre;
+  @apply font-display font-semibold tracking-tight text-encre;
 }

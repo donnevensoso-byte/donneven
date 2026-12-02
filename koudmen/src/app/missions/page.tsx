@@ -60,13 +60,13 @@ export default async function MissionsPage({ searchParams }: { searchParams: Pro
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-sm text-slate-500">Espace prestataire</p>
-          <h1 className="heading text-3xl">Bonjou {user.firstName} 👋</h1>
+          <h1 className="heading text-3xl">Bonjour {user.firstName}</h1>
         </div>
         <Link href="/compte/prestataire" className="btn-outline">Mes services et tarifs</Link>
       </div>
 
       {(user.idStatus !== "VERIFIED" || user.bankStatus !== "VERIFIED") && (
-        <Link href="/compte" className="flex items-start gap-3 rounded-2xl bg-soleil-50 p-4 text-sm text-soleil-600">
+        <Link href="/compte" className="flex items-start gap-3 rounded-2xl bg-amber-50 p-4 text-sm text-amber-800">
           <AlertTriangle className="h-5 w-5 shrink-0" />
           <span>
             {user.idStatus === "NONE" ? "Ajoutez votre pièce d'identité pour pouvoir faire des offres." : user.bankStatus !== "VERIFIED" ? "Ajoutez votre IBAN pour recevoir vos paiements." : "Vérification en cours."} Les profils vérifiés reçoivent 3 fois plus de réponses.
@@ -85,9 +85,9 @@ export default async function MissionsPage({ searchParams }: { searchParams: Pro
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h2 className="heading text-xl">Missions près de chez vous ({nearby.length})</h2>
           <div className="flex flex-wrap gap-1.5">
-            <Link href="/missions" className={`chip ${!categorie ? "bg-foret-600 text-white" : ""}`}>Toutes</Link>
+            <Link href="/missions" className={`chip ${!categorie ? "bg-brand-600 text-white" : ""}`}>Toutes</Link>
             {skillCats.map((c) => (
-              <Link key={c} href={`/missions?categorie=${c}`} className={`chip ${categorie === c ? "bg-foret-600 text-white" : ""}`}>{getCategory(c)?.name}</Link>
+              <Link key={c} href={`/missions?categorie=${c}`} className={`chip ${categorie === c ? "bg-brand-600 text-white" : ""}`}>{getCategory(c)?.name}</Link>
             ))}
           </div>
         </div>
@@ -95,7 +95,7 @@ export default async function MissionsPage({ searchParams }: { searchParams: Pro
           {nearby.length === 0 && <p className="card p-6 text-center text-sm text-slate-500">Aucune nouvelle mission dans votre zone pour le moment. Élargissez votre rayon ou ajoutez des services.</p>}
           {nearby.map(({ job, distance }) => (
             <div key={job.id} className="relative">
-              {job.invitedProviderId === user.id && <span className="chip absolute -top-2 right-3 z-10 bg-laterite-500 text-white">Demande directe</span>}
+              {job.invitedProviderId === user.id && <span className="chip absolute -top-2 right-3 z-10 bg-alerte-500 text-white">Demande directe</span>}
               <JobCard job={job} distance={distance} />
             </div>
           ))}
@@ -117,7 +117,7 @@ export default async function MissionsPage({ searchParams }: { searchParams: Pro
                   </div>
                   <div className="text-right">
                     <StatusBadge status={b.status} />
-                    <p className="mt-1 text-sm font-semibold text-foret-700">{euros(b.providerPayout)}</p>
+                    <p className="mt-1 text-sm font-semibold text-brand-700">{euros(b.providerPayout)}</p>
                   </div>
                 </Link>
               </li>
@@ -148,7 +148,7 @@ export default async function MissionsPage({ searchParams }: { searchParams: Pro
                   <li key={b.id}>
                     <Link href={`/reservations/${b.id}`} className="flex justify-between gap-3 px-4 py-2.5 hover:bg-slate-50">
                       <span className="truncate">{b.job.title}</span>
-                      <span className={b.status === "COMPLETED" ? "font-semibold text-foret-700" : "text-slate-400"}>{b.status === "COMPLETED" ? euros(b.providerPayout) : "Annulée"}</span>
+                      <span className={b.status === "COMPLETED" ? "font-semibold text-brand-700" : "text-slate-400"}>{b.status === "COMPLETED" ? euros(b.providerPayout) : "Annulée"}</span>
                     </Link>
                   </li>
                 ))}

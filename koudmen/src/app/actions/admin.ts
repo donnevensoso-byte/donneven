@@ -16,7 +16,7 @@ export async function setVerification(userId: string, field: keyof typeof FIELDS
   await requireAdmin();
   await prisma.user.update({ where: { id: userId }, data: { [FIELDS[field]]: status } });
   const label = { id: "Pièce d'identité", address: "Justificatif de domicile", bank: "IBAN" }[field];
-  await notify(userId, status === "VERIFIED" ? `${label} vérifié ✅` : `${label} refusé`, status === "VERIFIED" ? "Merci ! Votre profil gagne en confiance." : "Le document est illisible ou non conforme : merci d'en envoyer un nouveau.", "/compte");
+  await notify(userId, status === "VERIFIED" ? `${label} vérifié` : `${label} refusé`, status === "VERIFIED" ? "Merci ! Votre profil gagne en confiance." : "Le document est illisible ou non conforme : merci d'en envoyer un nouveau.", "/compte");
   revalidatePath("/admin");
 }
 

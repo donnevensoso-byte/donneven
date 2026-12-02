@@ -28,7 +28,7 @@ export default async function ProvidersPage({ searchParams }: { searchParams: Pr
           {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.label}</option>)}
         </select>
         <label className="flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 text-sm">
-          <input type="checkbox" name="sap" value="1" defaultChecked={sp.sap === "1"} className="accent-foret-600" />Crédit d&apos;impôt
+          <input type="checkbox" name="sap" value="1" defaultChecked={sp.sap === "1"} className="accent-brand-600" />Crédit d&apos;impôt
         </label>
         <button className="btn-primary">Filtrer</button>
       </form>

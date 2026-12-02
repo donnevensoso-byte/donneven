@@ -1,7 +1,7 @@
 import { Star } from "lucide-react";
 
 export function Stars({ value, count, size = "sm" }: { value: number; count?: number; size?: "sm" | "md" }) {
-  if (count === 0) return <span className="text-xs font-semibold text-foret-700">Nouveau</span>;
+  if (count === 0) return <span className="text-xs font-semibold text-brand-700">Nouveau</span>;
   return (
     <span className={`inline-flex items-center gap-1 ${size === "md" ? "text-base" : "text-sm"}`}>
       <Star className={size === "md" ? "h-5 w-5" : "h-4 w-4"} fill="#f5ad00" stroke="#f5ad00" aria-hidden />

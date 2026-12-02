@@ -699,7 +699,7 @@ async function main() {
       },
     });
     await prisma.message.create({
-      data: { offerId: upcoming.offer.id, senderId: users.mickael.id, body: "Je serai là vers 14 h avec la housse de lavage. Prévoyez un accès à l'eau 👍", createdAt: new Date(now.getTime() - 2 * HOUR) },
+      data: { offerId: upcoming.offer.id, senderId: users.mickael.id, body: "Je serai là vers 14 h avec la housse de lavage. Prévoyez un accès à l'eau", createdAt: new Date(now.getTime() - 2 * HOUR) },
     });
   }
 

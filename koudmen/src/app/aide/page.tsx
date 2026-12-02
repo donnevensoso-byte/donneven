@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import { SUPPORT_EMAIL } from "@/lib/constants";
+import { APP_NAME } from "@/lib/constants";
 
 export const metadata: Metadata = { title: "Aide" };
 
 const FAQ: [string, string][] = [
-  ["Combien coûte Koudmen ?", "Publier une demande est gratuit. Si vous réservez, vous payez le prix du prestataire plus 8 % de frais de service (2 € minimum, 25 € maximum), offerts avec le Pass Sérénité."],
+  [`Combien coûte ${APP_NAME} ?`, "Publier une demande est gratuit. Si vous réservez, vous payez le prix du prestataire plus 8 % de frais de service (2 € minimum, 25 € maximum), offerts avec le Pass Sérénité."],
   ["Quand suis-je débité ?", "Au moment où vous acceptez une offre. L'argent est conservé en séquestre et versé au prestataire après votre validation."],
-  ["Comment fonctionne le crédit d'impôt ?", "Pour les services à la personne (ménage, jardinage, petit bricolage, garde d'enfants, soutien scolaire, aide aux seniors, assistance informatique) réalisés par un prestataire déclaré SAP, 50 % des sommes versées sont déductibles de vos impôts ou remboursées si vous n'êtes pas imposable. Koudmen affiche le coût réel après crédit d'impôt ; le prestataire déclaré vous remet l'attestation fiscale annuelle."],
+  ["Comment fonctionne le crédit d'impôt ?", "Pour les services à la personne (ménage, jardinage, petit bricolage, garde d'enfants, soutien scolaire, aide aux seniors, assistance informatique) réalisés par un prestataire déclaré SAP, 50 % des sommes versées sont déductibles de vos impôts ou remboursées si vous n'êtes pas imposable. La plateforme affiche le coût réel après crédit d'impôt ; le prestataire déclaré vous remet l'attestation fiscale annuelle."],
   ["Et si le prestataire ne vient pas ?", "Signalez-le depuis la réservation : le paiement est gelé et, une fois l'absence confirmée, vous êtes remboursé à 100 %, frais compris. Votre demande peut être remise en ligne immédiatement."],
   ["J'habite sur le fleuve ou dans une commune isolée", "Vous pouvez publier une demande à Maripasoula, Grand-Santi, Papaïchton, Saül, Camopi ou Ouanary : elle est envoyée aux prestataires qui y habitent ou qui s'y rendent. Le déplacement éventuel (pirogue, avion) est indiqué dans l'offre."],
   ["Je parle portugais, sranan tongo, créole…", "Les prestataires indiquent les langues qu'ils parlent et vous pouvez filtrer par langue dans l'annuaire."],
-  ["Puis-je installer l'application ?", "Oui : depuis votre navigateur, choisissez « Ajouter à l'écran d'accueil ». Koudmen s'ouvre alors comme une application."],
+  ["Puis-je installer l'application ?", `Oui : depuis votre navigateur, choisissez « Ajouter à l'écran d'accueil ». ${APP_NAME} s'ouvre alors comme une application.`],
 ];
 
 export default function HelpPage() {
@@ -25,7 +26,7 @@ export default function HelpPage() {
           </details>
         ))}
       </div>
-      <p className="mt-8 text-sm text-slate-600">Une autre question ? Écrivez-nous : <a href={`mailto:${SUPPORT_EMAIL}`} className="text-foret-700 underline">{SUPPORT_EMAIL}</a></p>
+      <p className="mt-8 text-sm text-slate-600">Une autre question ? Écrivez-nous : <a href={`mailto:${SUPPORT_EMAIL}`} className="text-brand-700 underline">{SUPPORT_EMAIL}</a></p>
     </div>
   );
 }

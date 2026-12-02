@@ -39,7 +39,7 @@ export function ProviderCard({ p, category }: { p: P; category?: string }) {
         <div className="mt-2 flex flex-wrap gap-1.5">
           <VerifiedBadge user={p} />
           <ReliabilityChip value={p.stats.reliability} />
-          {p.sapDeclared && getCategory(skill?.category)?.sap && <span className="chip bg-soleil-50 text-soleil-600">−50 % crédit d&apos;impôt</span>}
+          {p.sapDeclared && getCategory(skill?.category)?.sap && <span className="chip bg-emerald-50 text-emerald-800">−50 % crédit d&apos;impôt</span>}
           <span className="chip"><MapPin className="h-3 w-3" />{p.commune}</span>
           {splitList(p.languages).filter((l) => l !== "fr").slice(0, 2).map((l) => (
             <span key={l} className="chip">{languageLabel(l)}</span>

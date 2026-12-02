@@ -1,4 +1,4 @@
-// Tarification Koudmen : tout est affiché des deux côtés, sans frais cachés.
+// Tarification de la plateforme : tout est affiché des deux côtés, sans frais cachés.
 //  - Client : frais de service de 8 % (2 € minimum, 25 € maximum), 0 € avec le Pass Sérénité.
 //  - Prestataire : commission de 12 % prélevée sur la main-d'œuvre uniquement
 //    (jamais sur les frais de déplacement ni sur les fournitures).

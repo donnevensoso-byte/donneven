@@ -42,7 +42,7 @@ export default async function MessagesPage() {
                   <p className="flex items-center gap-1 text-xs text-slate-500"><CategoryIcon category={o.job.category} className="h-3.5 w-3.5" />{o.job.title}</p>
                   <p className={`truncate text-sm ${o._count.messages ? "font-semibold text-encre" : "text-slate-600"}`}>{last.senderId === user.id ? "Vous : " : ""}{last.body}</p>
                 </div>
-                {o._count.messages > 0 && <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-laterite-500 px-1.5 text-xs font-bold text-white">{o._count.messages}</span>}
+                {o._count.messages > 0 && <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-alerte-500 px-1.5 text-xs font-bold text-white">{o._count.messages}</span>}
               </Link>
             </li>
           );

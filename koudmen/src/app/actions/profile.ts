@@ -156,7 +156,7 @@ export async function activateSerenity() {
   const base = user.serenityUntil && user.serenityUntil > new Date() ? user.serenityUntil : new Date();
   // Démo : 30 jours offerts. En production : abonnement Stripe (mode subscription).
   await prisma.user.update({ where: { id: user.id }, data: { serenityUntil: new Date(base.getTime() + 30 * DAY) } });
-  await notify(user.id, "Pass Sérénité activé ✨", "Vos frais de service sont offerts sur toutes vos réservations.", "/compte");
+  await notify(user.id, "Pass Sérénité activé", "Vos frais de service sont offerts sur toutes vos réservations.", "/compte");
   revalidatePath("/pass-serenite");
   revalidatePath("/compte");
 }

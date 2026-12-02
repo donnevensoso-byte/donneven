@@ -8,6 +8,7 @@ import { euros } from "@/lib/format";
 import { setSuspended, setVerification } from "@/app/actions/admin";
 import { Avatar } from "@/components/Avatar";
 import { ResolveDisputeForm } from "@/components/forms/ResolveDisputeForm";
+import { APP_NAME } from "@/lib/constants";
 
 export const metadata: Metadata = { title: "Administration" };
 
@@ -37,13 +38,13 @@ export default async function AdminPage() {
         <Kpi label="Demandes en ligne" value={String(openJobs)} />
         <Kpi label="Volume d'affaires" value={euros(completed._sum.total ?? 0)} sub={`${completed._count} missions`} />
         <Kpi label="En séquestre" value={euros(escrow._sum.total ?? 0)} />
-        <Kpi label="Revenu Koudmen" value={euros(revenue)} sub="frais + commissions" />
+        <Kpi label={`Revenu ${APP_NAME}`} value={euros(revenue)} sub="frais + commissions" />
       </div>
 
       <section>
         <h2 className="heading mb-3 text-xl">Litiges à trancher ({disputes.length})</h2>
         <div className="space-y-3">
-          {disputes.length === 0 && <p className="card p-6 text-center text-sm text-slate-500">Aucun litige ouvert. 🎉</p>}
+          {disputes.length === 0 && <p className="card p-6 text-center text-sm text-slate-500">Aucun litige ouvert.</p>}
           {disputes.map((d) => {
             const late = d.deadlineAt < new Date();
             return (
@@ -57,7 +58,7 @@ export default async function AdminPage() {
                   </div>
                   <div className="flex gap-2">
                     <span className="chip bg-red-50 text-red-700">{REASONS[d.reason]}</span>
-                    <span className={`chip ${late ? "bg-red-600 text-white" : "bg-soleil-100 text-soleil-600"}`}>Échéance {formatDateTime(d.deadlineAt)}</span>
+                    <span className={`chip ${late ? "bg-red-600 text-white" : "bg-amber-100 text-amber-800"}`}>Échéance {formatDateTime(d.deadlineAt)}</span>
                   </div>
                 </div>
                 <p className="rounded-xl bg-slate-50 p-3 text-sm"><strong>Client :</strong> {d.description}</p>
@@ -87,7 +88,7 @@ export default async function AdminPage() {
                 return (
                   <div key={f} className="flex items-center gap-1 rounded-full bg-slate-50 py-1 pl-3 pr-1 text-sm">
                     {f === "id" && u.idFileUrl ? <a href={u.idFileUrl} target="_blank" className="underline">{label}</a> : label}
-                    <form action={setVerification.bind(null, u.id, f, "VERIFIED")}><button className="rounded-full bg-foret-600 px-2 py-0.5 text-xs text-white">Valider</button></form>
+                    <form action={setVerification.bind(null, u.id, f, "VERIFIED")}><button className="rounded-full bg-brand-600 px-2 py-0.5 text-xs text-white">Valider</button></form>
                     <form action={setVerification.bind(null, u.id, f, "REJECTED")}><button className="rounded-full bg-white px-2 py-0.5 text-xs text-red-600">Refuser</button></form>
                   </div>
                 );
@@ -114,7 +115,7 @@ export default async function AdminPage() {
                   <td className="p-3 text-right">
                     {u.role !== "ADMIN" && (
                       <form action={setSuspended.bind(null, u.id, !u.suspended)}>
-                        <button className={`text-xs ${u.suspended ? "text-foret-700" : "text-red-600"} hover:underline`}>{u.suspended ? "Réactiver" : "Suspendre"}</button>
+                        <button className={`text-xs ${u.suspended ? "text-brand-700" : "text-red-600"} hover:underline`}>{u.suspended ? "Réactiver" : "Suspendre"}</button>
                       </form>
                     )}
                   </td>

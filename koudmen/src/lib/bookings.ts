@@ -73,7 +73,7 @@ export async function markBookingPaid(bookingId: string, paymentRef: string) {
   ]);
   await notify(
     booking.providerId,
-    "Mission confirmée 🎉",
+    "Mission confirmée",
     `${booking.client.firstName} a payé « ${booking.job.title} » le ${formatDateTime(booking.startAt)}. L'adresse est maintenant visible.`,
     `/reservations/${bookingId}`,
   );
@@ -113,7 +113,7 @@ export async function completeBooking(bookingId: string, auto = false) {
   ]);
   await notify(
     b.providerId,
-    "Paiement versé 💸",
+    "Paiement versé",
     `${euros(b.providerPayout)} pour « ${b.job.title} » ${auto ? "(validation automatique après 72 h)" : "validés par le client"}. Laissez un avis !`,
     `/reservations/${bookingId}`,
   );

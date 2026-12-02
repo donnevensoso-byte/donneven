@@ -1,8 +1,8 @@
-# Koudmen 🌿
+# Koudmen
 
 **Les services à domicile en Guyane** : ménage, jardinage et débroussaillage, bricolage, entretien de climatiseurs, nettoyage haute pression, déménagement, garde d'enfants, cours particuliers, aide aux seniors, garde d'animaux et informatique.
 
-> *Koudmen* : le coup de main, l'entraide, en créole.
+> Le nom de la marque se change en une ligne dans `src/lib/constants.ts` (`APP_NAME`).
 
 L'application reprend le principe de Yoojo : demande guidée, offres de prestataires vérifiés, réservation au prix fixé d'avance et Pass Sérénité. Elle corrige les défauts relevés dans les avis et l'adapte à la Guyane. L'analyse complète se trouve dans [`docs/ANALYSE-YOOJO.md`](docs/ANALYSE-YOOJO.md).
 
@@ -14,7 +14,7 @@ C'est une application web **mobile-first et installable (PWA)** : barre de navig
 | --- | --- | --- | --- |
 | ![](docs/captures/01-accueil.png) | ![](docs/captures/02-demande-estimation.png) | ![](docs/captures/03-comparer-offres.png) | ![](docs/captures/04-messagerie-protegee.png) |
 
-Autres captures : [garanties](docs/captures/05-garanties.png), [espace prestataire](docs/captures/06-espace-prestataire.png), [administration](docs/captures/07-administration.png).
+Autres captures : [accueil sur ordinateur](docs/captures/08-ordi-accueil.png), [garanties](docs/captures/05-garanties.png), [espace prestataire](docs/captures/06-espace-prestataire.png), [administration](docs/captures/07-administration.png).
 
 ## Fonctionnalités
 
@@ -79,7 +79,7 @@ Les données de démo comprennent 18 prestataires répartis sur la Guyane (Saint
 
 - **Next.js 16** (App Router, Server Components, Server Actions), **React 19** et **TypeScript**
 - **Prisma 6** : SQLite en local. Passez `provider` à `postgresql` dans `prisma/schema.prisma` pour la production.
-- **Tailwind CSS 4** (palette « forêt », « soleil », « latérite ») et icônes **Lucide**
+- **Tailwind CSS 4** (palette bleu marine : `marine` #0B1F3A, `brand` #1D4ED8, `ciel` #7DD3FC, fond #F8FAFC), police **Inter**, icônes **Lucide**
 - Authentification maison : mots de passe hachés avec bcrypt, session JWT dans un cookie `httpOnly`
 - **Stripe Checkout** et webhook `/api/stripe/webhook`, activés dès que `STRIPE_SECRET_KEY` est défini
 

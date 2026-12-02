@@ -8,6 +8,7 @@ import { notify } from "@/lib/notifications";
 import { maskContacts } from "@/lib/rules";
 import type { FormState } from "@/components/FormMessage";
 import { firstError, formObject } from "./_utils";
+import { APP_NAME } from "@/lib/constants";
 
 const schema = z.object({ offerId: z.string(), body: z.string().min(1, "Message vide.").max(2000) });
 
@@ -24,6 +25,6 @@ export async function sendMessage(_: FormState, fd: FormData): Promise<FormState
   await notify(recipient, `Message de ${user.firstName}`, text.slice(0, 120), `/messages/${offer.id}`);
   revalidatePath(`/messages/${offer.id}`);
   return masked
-    ? { success: "Envoyé. Les coordonnées ont été masquées : restez sur Koudmen pour être protégé en cas de problème." }
+    ? { success: `Envoyé. Les coordonnées ont été masquées : restez sur ${APP_NAME} pour être protégé en cas de problème.` }
     : null;
 }

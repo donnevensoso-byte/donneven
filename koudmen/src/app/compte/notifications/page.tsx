@@ -15,14 +15,14 @@ export default async function NotificationsPage() {
       <div className="flex items-center justify-between">
         <h1 className="heading text-3xl">Notifications</h1>
         {items.some((n) => !n.readAt) && (
-          <form action={markNotificationsRead}><button className="text-sm text-foret-700 hover:underline">Tout marquer comme lu</button></form>
+          <form action={markNotificationsRead}><button className="text-sm text-brand-700 hover:underline">Tout marquer comme lu</button></form>
         )}
       </div>
       <ul className="mt-6 space-y-2">
         {items.length === 0 && <li className="card p-6 text-center text-sm text-slate-500">Rien de neuf.</li>}
         {items.map((n) => {
           const body = (
-            <div className={`card p-4 ${n.readAt ? "" : "border-foret-300 bg-foret-50/60"}`}>
+            <div className={`card p-4 ${n.readAt ? "" : "border-brand-300 bg-brand-50/60"}`}>
               <div className="flex justify-between gap-2">
                 <p className="font-semibold">{n.title}</p>
                 <span className="shrink-0 text-xs text-slate-500">{timeAgo(n.createdAt)}</span>

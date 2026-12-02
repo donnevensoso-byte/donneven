@@ -21,6 +21,7 @@ import { ReliabilityChip, VerifiedBadge } from "@/components/Badges";
 import { PriceBreakdown } from "@/components/PriceBreakdown";
 import { OfferForm } from "@/components/forms/OfferForm";
 import { SubmitButton } from "@/components/SubmitButton";
+import { APP_NAME } from "@/lib/constants";
 
 export const metadata: Metadata = { title: "Demande" };
 
@@ -60,9 +61,9 @@ export default async function JobPage({ params, searchParams }: { params: Promis
     <div className="container-app grid gap-8 py-8 lg:grid-cols-[1fr_400px]">
       <div className="min-w-0 space-y-6">
         {publiee && (
-          <div className="rounded-2xl bg-foret-600 p-4 text-white">
-            <p className="font-semibold">Demande publiée ✅</p>
-            <p className="text-sm text-foret-100">Les prestataires de votre secteur sont prévenus. Vous recevrez une notification à chaque offre.</p>
+          <div className="rounded-2xl bg-brand-600 p-4 text-white">
+            <p className="font-semibold">Demande publiée</p>
+            <p className="text-sm text-brand-100">Les prestataires de votre secteur sont prévenus. Vous recevrez une notification à chaque offre.</p>
           </div>
         )}
         <div className="flex items-start gap-4">
@@ -146,12 +147,12 @@ export default async function JobPage({ params, searchParams }: { params: Promis
                     <div className="text-right">
                       <p className="font-display text-2xl font-bold">{euros(q.total)}</p>
                       <p className="text-xs text-slate-500">tout compris</p>
-                      {q.taxCredit > 0 && <p className="text-xs font-semibold text-soleil-600">{euros(q.netCost)} après crédit d&apos;impôt</p>}
+                      {q.taxCredit > 0 && <p className="text-xs font-semibold text-emerald-700">{euros(q.netCost)} après crédit d&apos;impôt</p>}
                     </div>
                   </div>
                   <p className="mt-3 rounded-xl bg-slate-50 p-3 text-sm text-slate-700">{o.message}</p>
                   <details className="mt-2 text-sm">
-                    <summary className="cursor-pointer text-foret-700">Détail du prix</summary>
+                    <summary className="cursor-pointer text-brand-700">Détail du prix</summary>
                     <div className="mt-2"><PriceBreakdown q={{ ...q, hourlyRate: o.hourlyRate, minutes: o.minutes }} view="client" serenity={serenity} /></div>
                   </details>
                   {job.status === "OPEN" && o.status === "PENDING" && (
@@ -202,7 +203,7 @@ export default async function JobPage({ params, searchParams }: { params: Promis
               </>
             ) : activeBooking?.providerId === user.id ? (
               <>
-                <h2 className="font-semibold">Mission confiée ✅</h2>
+                <h2 className="font-semibold">Mission confiée</h2>
                 <Link href={`/reservations/${activeBooking.id}`} className="btn-primary mt-3 w-full">Voir la réservation</Link>
               </>
             ) : job.status !== "OPEN" ? (
@@ -237,8 +238,8 @@ export default async function JobPage({ params, searchParams }: { params: Promis
             )}
           </div>
         )}
-        <div className="rounded-2xl bg-foret-50 p-4 text-sm text-foret-900">
-          <p className="font-semibold">Protégé par Koudmen</p>
+        <div className="rounded-2xl bg-brand-50 p-4 text-sm text-brand-900">
+          <p className="font-semibold">Protégé par {APP_NAME}</p>
           <ul className="mt-2 list-disc space-y-1 pl-4">
             <li>Paiement en séquestre jusqu&apos;à validation</li>
             <li>Coordonnées masquées dans la messagerie</li>
@@ -253,7 +254,7 @@ export default async function JobPage({ params, searchParams }: { params: Promis
 function Info({ Icon, label, value }: { Icon: typeof MapPin; label: string; value: string }) {
   return (
     <div className="flex gap-2">
-      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-foret-600" />
+      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
       <div>
         <p className="text-xs text-slate-500">{label}</p>
         <p className="font-medium">{value}</p>

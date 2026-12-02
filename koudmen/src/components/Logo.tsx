@@ -1,16 +1,22 @@
 import Link from "next/link";
+import { APP_NAME } from "@/lib/constants";
+
+/** Monogramme : une maison stylisée avec une coche, la promesse d'un travail validé. */
+export function LogoMark({ className = "h-9 w-9" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 40 40" className={className} aria-hidden>
+      <rect width="40" height="40" rx="10" fill="#1d4ed8" />
+      <path d="M20 9.5 9 18.2V30a1.5 1.5 0 0 0 1.5 1.5h19A1.5 1.5 0 0 0 31 30V18.2L20 9.5Z" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinejoin="round" />
+      <path d="m15.2 22.6 3.4 3.4 6.4-6.6" fill="none" stroke="#7dd3fc" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-2" aria-label="Koudmen, accueil">
-      <svg viewBox="0 0 64 64" className="h-9 w-9" aria-hidden>
-        <rect width="64" height="64" rx="16" fill="#157f47" />
-        <path d="M18 36c0-3 2-5 5-5h6l7-7c1.5-1.5 4-1.5 5.5 0s1.5 4 0 5.5L37 34h6c2.8 0 5 2.2 5 5v1c0 5-4 9-9 9H27c-5 0-9-4-9-9v-4z" fill="#ffc81f" />
-        <circle cx="46" cy="18" r="5" fill="#e0592a" />
-      </svg>
-      <span className={`font-display text-xl font-extrabold tracking-tight ${light ? "text-white" : "text-encre"}`}>
-        Koudmen<span className="text-soleil-500">.</span>
-      </span>
+    <Link href="/" className="flex items-center gap-2.5" aria-label={`${APP_NAME}, accueil`}>
+      <LogoMark />
+      <span className={`text-lg font-semibold tracking-tight ${light ? "text-white" : "text-encre"}`}>{APP_NAME}</span>
     </Link>
   );
 }

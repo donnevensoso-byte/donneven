@@ -12,6 +12,7 @@ import { clientFee } from "@/lib/pricing";
 import { CategoryBadge } from "../CategoryIcon";
 import { FormMessage } from "../FormMessage";
 import { SubmitButton } from "../SubmitButton";
+import { APP_NAME } from "@/lib/constants";
 
 const STEPS = ["Service", "Détails", "Date et lieu", "Description", "Récapitulatif"];
 
@@ -64,14 +65,14 @@ export function RequestWizard(props: {
       <ol className="flex gap-1.5" aria-label="Étapes">
         {STEPS.map((s, i) => (
           <li key={s} className="flex-1">
-            <div className={`h-1.5 rounded-full ${i <= step ? "bg-foret-500" : "bg-slate-200"}`} />
-            <span className={`mt-1 hidden text-[11px] sm:block ${i === step ? "font-semibold text-foret-700" : "text-slate-500"}`}>{s}</span>
+            <div className={`h-1.5 rounded-full ${i <= step ? "bg-brand-500" : "bg-slate-200"}`} />
+            <span className={`mt-1 hidden text-[11px] sm:block ${i === step ? "font-semibold text-brand-700" : "text-slate-500"}`}>{s}</span>
           </li>
         ))}
       </ol>
 
       {props.invited && (
-        <p className="rounded-xl bg-foret-50 px-4 py-3 text-sm text-foret-900">
+        <p className="rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-900">
           Demande envoyée en priorité à <strong>{props.invited.name}</strong>. D&apos;autres prestataires pourront aussi vous faire une offre.
         </p>
       )}
@@ -85,7 +86,7 @@ export function RequestWizard(props: {
               type="button"
               key={c.id}
               onClick={() => pickCategory(c.id)}
-              className={`card flex items-center gap-3 p-3 text-left text-sm font-semibold transition hover:border-foret-400 ${c.id === categoryId ? "border-foret-500 ring-2 ring-foret-100" : ""}`}
+              className={`card flex items-center gap-3 p-3 text-left text-sm font-semibold transition hover:border-brand-400 ${c.id === categoryId ? "border-brand-500 ring-2 ring-brand-100" : ""}`}
             >
               <CategoryBadge category={c.id} size={36} />
               {c.name}
@@ -100,7 +101,7 @@ export function RequestWizard(props: {
           <CategoryBadge category={categoryId} />
           <div>
             <h2 className="heading text-2xl">{category.name}</h2>
-            <button type="button" onClick={() => setStep(0)} className="text-sm text-foret-700 underline">Changer de service</button>
+            <button type="button" onClick={() => setStep(0)} className="text-sm text-brand-700 underline">Changer de service</button>
           </div>
         </div>
         <fieldset>
@@ -111,7 +112,7 @@ export function RequestWizard(props: {
                 type="button"
                 key={s.id}
                 onClick={() => setSub(s.id)}
-                className={`rounded-full border px-3.5 py-1.5 text-sm ${s.id === sub ? "border-foret-600 bg-foret-600 text-white" : "border-slate-300 bg-white"}`}
+                className={`rounded-full border px-3.5 py-1.5 text-sm ${s.id === sub ? "border-brand-600 bg-brand-600 text-white" : "border-slate-300 bg-white"}`}
               >
                 {s.name}
               </button>
@@ -123,7 +124,7 @@ export function RequestWizard(props: {
             <div key={q.id}>
               {q.type === "checkbox" ? (
                 <label className="flex h-full items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm">
-                  <input type="checkbox" className="accent-foret-600" checked={answers[q.id] === true} onChange={(e) => setAnswers({ ...answers, [q.id]: e.target.checked })} />
+                  <input type="checkbox" className="accent-brand-600" checked={answers[q.id] === true} onChange={(e) => setAnswers({ ...answers, [q.id]: e.target.checked })} />
                   {q.label}
                 </label>
               ) : q.type === "select" ? (
@@ -176,7 +177,7 @@ export function RequestWizard(props: {
               {RECURRENCES.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
             </select>
             {recurrence !== "NONE" && !props.serenity && (
-              <span className="mt-1 block text-xs text-soleil-600">Avec le Pass Sérénité, les prochaines missions sont planifiées et payées automatiquement, sans frais.</span>
+              <span className="mt-1 block text-xs text-brand-700">Avec le Pass Sérénité, les prochaines missions sont planifiées et payées automatiquement, sans frais.</span>
             )}
           </label>
           <label>
@@ -187,7 +188,7 @@ export function RequestWizard(props: {
           </label>
         </div>
         {roadless && (
-          <p className="rounded-xl bg-soleil-50 p-3 text-sm text-soleil-600">
+          <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-800">
             {commune} n&apos;est pas reliée par la route : seuls les prestataires présents sur place recevront votre demande.
           </p>
         )}
@@ -236,13 +237,13 @@ export function RequestWizard(props: {
         <EstimateBox minutes={est.minutes} helpers={est.helpers} low={low} high={high} sap={category.sap} serenity={props.serenity} />
         <ul className="space-y-1.5 text-sm text-slate-600">
           {["Publier est gratuit et sans engagement.", "Vous ne payez qu'en acceptant une offre, et le prestataire n'est payé qu'après votre validation.", "Votre numéro et votre adresse restent privés."].map((t) => (
-            <li key={t} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-foret-600" />{t}</li>
+            <li key={t} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />{t}</li>
           ))}
         </ul>
         <FormMessage state={state} />
       </section>
 
-      <div className="sticky bottom-16 z-10 flex gap-3 bg-creme/95 py-3 md:bottom-0">
+      <div className="sticky bottom-16 z-10 flex gap-3 bg-fond/95 py-3 md:bottom-0">
         {step > 0 && (
           <button type="button" className="btn-outline" onClick={() => setStep(step - 1)}>
             <ChevronLeft className="h-4 w-4" /> Retour
@@ -263,20 +264,20 @@ export function RequestWizard(props: {
 function EstimateBox(p: { minutes: number; helpers: number; low: number; high: number; note?: string; sap: boolean; serenity?: boolean }) {
   const feeHigh = clientFee(p.high, p.serenity);
   return (
-    <div className="rounded-2xl bg-foret-800 p-4 text-white">
-      <p className="text-xs font-semibold uppercase tracking-wide text-foret-200">Estimation Koudmen</p>
+    <div className="rounded-2xl bg-marine p-4 text-white">
+      <p className="text-xs font-semibold uppercase tracking-wide text-brand-200">Estimation {APP_NAME}</p>
       <div className="mt-2 flex flex-wrap items-end gap-x-6 gap-y-2">
         <div>
           <p className="font-display text-3xl font-bold">{formatDuration(p.minutes)}</p>
-          <p className="text-xs text-foret-200">{p.helpers > 1 ? `${p.helpers} personnes conseillées` : "durée estimée"}</p>
+          <p className="text-xs text-brand-200">{p.helpers > 1 ? `${p.helpers} personnes conseillées` : "durée estimée"}</p>
         </div>
         <div>
-          <p className="font-display text-3xl font-bold text-soleil-400">{euros(p.low)} – {euros(p.high)}</p>
-          <p className="text-xs text-foret-200">main-d&apos;œuvre, hors déplacement · frais de service {p.serenity ? "offerts (Pass)" : `max. ${euros(feeHigh)}`}</p>
+          <p className="font-display text-3xl font-bold text-ciel-300">{euros(p.low)} – {euros(p.high)}</p>
+          <p className="text-xs text-brand-200">main-d&apos;œuvre, hors déplacement · frais de service {p.serenity ? "offerts (Pass)" : `max. ${euros(feeHigh)}`}</p>
         </div>
       </div>
-      {p.sap && <p className="mt-2 text-xs text-soleil-300">Éligible au crédit d&apos;impôt de 50 % avec un prestataire déclaré.</p>}
-      {p.note && <p className="mt-2 text-xs text-foret-100">{p.note}</p>}
+      {p.sap && <p className="mt-2 text-xs text-ciel-200">Éligible au crédit d&apos;impôt de 50 % avec un prestataire déclaré.</p>}
+      {p.note && <p className="mt-2 text-xs text-brand-100">{p.note}</p>}
     </div>
   );
 }

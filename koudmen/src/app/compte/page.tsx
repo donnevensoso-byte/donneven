@@ -20,7 +20,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   return (
     <div className="container-app grid max-w-5xl gap-8 py-8 lg:grid-cols-[1fr_340px]">
       <div className="min-w-0 space-y-6">
-        {bienvenue && <p className="rounded-2xl bg-foret-600 p-4 text-white">Byenvini {user.firstName} ! Complétez votre profil, puis publiez votre première demande.</p>}
+        {bienvenue && <p className="rounded-2xl bg-brand-600 p-4 text-white">Bienvenue {user.firstName}. Complétez votre profil, puis publiez votre première demande.</p>}
         <div className="flex items-center gap-4">
           <Avatar user={user} size={64} />
           <div>
@@ -34,12 +34,12 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         </section>
       </div>
       <aside className="space-y-4">
-        <div className={`rounded-2xl p-5 ${serenity ? "bg-soleil-400" : "bg-white card"}`}>
+        <div className={`rounded-2xl p-5 ${serenity ? "bg-marine text-white" : "bg-white card"}`}>
           <p className="flex items-center gap-2 font-semibold"><Crown className="h-5 w-5" />Pass Sérénité</p>
           {serenity ? (
             <>
               <p className="mt-1 text-sm">Actif jusqu&apos;au {formatShort(user.serenityUntil!)} : frais de service offerts.</p>
-              <form action={cancelSerenity}><button className="mt-2 text-xs underline">Résilier</button></form>
+              <form action={cancelSerenity}><button className="mt-2 text-xs text-brand-200 underline">Résilier</button></form>
             </>
           ) : (
             <>
@@ -61,10 +61,10 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         <div className="card p-5 text-sm">
           <h2 className="font-semibold">Raccourcis</h2>
           <ul className="mt-2 space-y-1.5">
-            <li><Link href="/compte/demandes" className="text-foret-700 hover:underline">Mes demandes et réservations</Link></li>
-            <li><Link href="/compte/favoris" className="text-foret-700 hover:underline">Mes prestataires favoris</Link></li>
-            <li><Link href="/compte/notifications" className="text-foret-700 hover:underline">Notifications</Link></li>
-            <li><Link href="/compte/prestataire" className="text-foret-700 hover:underline">{user.isProvider ? "Mes services et tarifs" : "Proposer mes services"}</Link></li>
+            <li><Link href="/compte/demandes" className="text-brand-700 hover:underline">Mes demandes et réservations</Link></li>
+            <li><Link href="/compte/favoris" className="text-brand-700 hover:underline">Mes prestataires favoris</Link></li>
+            <li><Link href="/compte/notifications" className="text-brand-700 hover:underline">Notifications</Link></li>
+            <li><Link href="/compte/prestataire" className="text-brand-700 hover:underline">{user.isProvider ? "Mes services et tarifs" : "Proposer mes services"}</Link></li>
           </ul>
         </div>
       </aside>

@@ -15,7 +15,7 @@ export function LanguagePicker({ value }: { value: string }) {
       <legend className="label">Langues parlées</legend>
       <div className="flex flex-wrap gap-2">
         {LANGUAGES.map((l) => (
-          <label key={l.code} className="cursor-pointer rounded-full border border-slate-300 bg-white px-3 py-1.5 text-sm has-[:checked]:border-foret-600 has-[:checked]:bg-foret-50 has-[:checked]:font-semibold">
+          <label key={l.code} className="cursor-pointer rounded-full border border-slate-300 bg-white px-3 py-1.5 text-sm has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50 has-[:checked]:font-semibold">
             <input type="checkbox" name="languages" value={l.code} defaultChecked={selected.includes(l.code)} className="sr-only" />
             {l.label}
           </label>

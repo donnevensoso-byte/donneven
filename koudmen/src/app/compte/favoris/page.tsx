@@ -18,7 +18,7 @@ export default async function FavoritesPage() {
       <div className="mt-6 space-y-2">
         {favs.length === 0 && (
           <p className="card p-6 text-center text-sm text-slate-500">
-            Aucun favori. <Link href="/prestataires" className="text-foret-700 underline">Parcourir les prestataires</Link>
+            Aucun favori. <Link href="/prestataires" className="text-brand-700 underline">Parcourir les prestataires</Link>
           </p>
         )}
         {favs.map((f) => <ProviderCard key={f.providerId} p={{ ...f.provider, stats: stats.get(f.providerId)! }} />)}

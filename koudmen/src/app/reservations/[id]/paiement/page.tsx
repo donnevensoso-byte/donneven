@@ -10,6 +10,7 @@ import { payBooking } from "@/app/actions/bookings";
 import { PriceBreakdown } from "@/components/PriceBreakdown";
 import { Avatar } from "@/components/Avatar";
 import { SubmitButton } from "@/components/SubmitButton";
+import { APP_NAME } from "@/lib/constants";
 
 export const metadata: Metadata = { title: "Paiement" };
 
@@ -36,9 +37,9 @@ export default async function PaymentPage({ params }: { params: Promise<{ id: st
         </div>
       </div>
       <ul className="mt-4 space-y-2 text-sm text-slate-700">
-        <li className="flex gap-2"><Lock className="h-4 w-4 shrink-0 text-foret-600" />Argent bloqué en séquestre, versé seulement après votre validation (ou 72 h sans signalement).</li>
-        <li className="flex gap-2"><Undo2 className="h-4 w-4 shrink-0 text-foret-600" />Annulation gratuite jusqu&apos;à 24 h avant, frais de service compris. Prestataire absent : remboursement intégral.</li>
-        <li className="flex gap-2"><ShieldCheck className="h-4 w-4 shrink-0 text-foret-600" />Litige tranché sous 48 h par l&apos;équipe Koudmen.</li>
+        <li className="flex gap-2"><Lock className="h-4 w-4 shrink-0 text-brand-600" />Argent bloqué en séquestre, versé seulement après votre validation (ou 72 h sans signalement).</li>
+        <li className="flex gap-2"><Undo2 className="h-4 w-4 shrink-0 text-brand-600" />Annulation gratuite jusqu&apos;à 24 h avant, frais de service compris. Prestataire absent : remboursement intégral.</li>
+        <li className="flex gap-2"><ShieldCheck className="h-4 w-4 shrink-0 text-brand-600" />Litige tranché sous 48 h par l&apos;équipe {APP_NAME}.</li>
       </ul>
       <form action={payBooking.bind(null, b.id)} className="mt-6">
         <SubmitButton className="btn-accent w-full py-3.5 text-base" pendingLabel="Redirection…">

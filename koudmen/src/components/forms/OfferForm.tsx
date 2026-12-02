@@ -7,6 +7,7 @@ import { euros } from "@/lib/format";
 import { PriceBreakdown } from "../PriceBreakdown";
 import { FormMessage } from "../FormMessage";
 import { SubmitButton } from "../SubmitButton";
+import { APP_NAME } from "@/lib/constants";
 
 const toCents = (s: string) => Math.round(Number(s.replace(",", ".") || 0) * 100);
 
@@ -61,7 +62,7 @@ export function OfferForm(props: {
           required
           minLength={10}
         />
-        <span className="mt-1 block text-xs text-slate-500">Les numéros et e-mails sont masqués automatiquement : échangez via la messagerie Koudmen.</span>
+        <span className="mt-1 block text-xs text-slate-500">Les numéros et e-mails sont masqués automatiquement : échangez via la messagerie {APP_NAME}.</span>
       </label>
       <div className="rounded-xl bg-slate-50 p-3">
         <PriceBreakdown q={q2} view="provider" />

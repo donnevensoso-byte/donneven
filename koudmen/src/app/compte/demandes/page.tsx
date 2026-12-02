@@ -62,7 +62,7 @@ function BookingList({ title, items, highlight }: { title: string; items: B[]; h
       <ul className="space-y-2">
         {items.map((b) => (
           <li key={b.id}>
-            <Link href={`/reservations/${b.id}`} className={`card flex items-center gap-3 p-3 hover:bg-slate-50 ${highlight ? "border-soleil-400 bg-soleil-50" : ""}`}>
+            <Link href={`/reservations/${b.id}`} className={`card flex items-center gap-3 p-3 hover:bg-slate-50 ${highlight ? "border-brand-300 bg-brand-50" : ""}`}>
               <Avatar user={b.provider} size={44} />
               <div className="min-w-0 flex-1">
                 <p className="flex items-center gap-1.5 font-semibold"><CategoryIcon category={b.job.category} className="h-4 w-4 text-slate-500" />{b.job.title}</p>

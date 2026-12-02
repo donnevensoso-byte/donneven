@@ -1,14 +1,15 @@
 import type { MetadataRoute } from "next";
+import { APP_NAME } from "@/lib/constants";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Koudmen — Services à domicile en Guyane",
-    short_name: "Koudmen",
+    name: `${APP_NAME} — Services à domicile en Guyane`,
+    short_name: APP_NAME,
     description: "Ménage, jardinage, bricolage, garde d'enfants… des prestataires vérifiés près de chez vous en Guyane.",
     start_url: "/",
     display: "standalone",
-    background_color: "#fbfaf5",
-    theme_color: "#157f47",
+    background_color: "#f8fafc",
+    theme_color: "#0b1f3a",
     lang: "fr",
     icons: [
       { src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },

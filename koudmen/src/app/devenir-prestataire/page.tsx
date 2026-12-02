@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BadgeCheck, CalendarClock, HandCoins, MapPinned, ShieldCheck, Wallet } from "lucide-react";
+import { BadgeCheck, Check, CalendarClock, HandCoins, MapPinned, ShieldCheck, Wallet } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth";
 import { RevenueSimulator } from "@/components/RevenueSimulator";
 
@@ -22,14 +22,14 @@ export default async function BecomeProviderPage() {
     <div className="container-app py-10">
       <div className="grid items-start gap-8 lg:grid-cols-[1.2fr_1fr]">
         <div>
-          <p className="chip bg-foret-100 text-foret-800">Auto-entrepreneurs, étudiants, retraités, artisans</p>
+          <p className="chip bg-brand-100 text-brand-800">Auto-entrepreneurs, étudiants, retraités, artisans</p>
           <h1 className="heading mt-3 text-4xl sm:text-5xl">Gagnez plus en rendant service en Guyane</h1>
           <p className="mt-3 text-lg text-slate-600">Des missions près de chez vous, payées correctement, sans démarchage. Inscription gratuite.</p>
           <Link href={cta} className="btn-primary mt-6 px-6 py-3">Proposer mes services</Link>
           <div className="mt-10 grid gap-4 sm:grid-cols-2">
             {POINTS.map(({ Icon, t, d }) => (
               <div key={t}>
-                <Icon className="h-6 w-6 text-foret-600" />
+                <Icon className="h-6 w-6 text-brand-600" />
                 <h2 className="mt-2 font-semibold">{t}</h2>
                 <p className="text-sm text-slate-600">{d}</p>
               </div>
@@ -41,10 +41,10 @@ export default async function BecomeProviderPage() {
       <section className="mt-12 rounded-3xl bg-white p-6 sm:p-8">
         <h2 className="heading text-2xl">Ce qu&apos;il vous faut</h2>
         <ul className="mt-3 grid gap-2 text-sm text-slate-700 sm:grid-cols-2">
-          <li>✔ Une pièce d&apos;identité ou un titre de séjour autorisant à travailler</li>
-          <li>✔ Un statut : micro-entreprise (SIRET), société, ou CESU pour la garde d&apos;enfants</li>
-          <li>✔ Un IBAN pour recevoir vos paiements</li>
-          <li>✔ Facultatif : déclaration SAP pour offrir 50 % de crédit d&apos;impôt à vos clients</li>
+          <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />Une pièce d&apos;identité ou un titre de séjour autorisant à travailler</li>
+          <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />Un statut : micro-entreprise (SIRET), société, ou CESU pour la garde d&apos;enfants</li>
+          <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />Un IBAN pour recevoir vos paiements</li>
+          <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />Facultatif : déclaration SAP pour offrir 50 % de crédit d&apos;impôt à vos clients</li>
         </ul>
       </section>
     </div>

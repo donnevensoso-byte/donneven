@@ -9,6 +9,7 @@ import { CategoryBadge } from "../CategoryIcon";
 import { FormMessage } from "../FormMessage";
 import { SubmitButton } from "../SubmitButton";
 import { LanguagePicker } from "./ProfileForms";
+import { APP_NAME } from "@/lib/constants";
 
 const DAYS = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"];
 
@@ -43,15 +44,15 @@ export function ProviderProfileForm({ p }: { p: P }) {
 
       <section className="space-y-3">
         <h2 className="heading text-xl">Services et tarifs</h2>
-        <p className="text-sm text-slate-600">Un tarif plancher protège la valeur de votre travail. Commission Koudmen : 12 % de la main-d&apos;œuvre, rien sur vos déplacements ni vos fournitures.</p>
+        <p className="text-sm text-slate-600">Un tarif plancher protège la valeur de votre travail. Commission {APP_NAME} : 12 % de la main-d&apos;œuvre, rien sur vos déplacements ni vos fournitures.</p>
         <div className="space-y-2">
           {CATEGORIES.map((c) => {
             const s = p.skills.find((x) => x.category === c.id);
             const on = Boolean(enabled[c.id]);
             return (
-              <div key={c.id} className={`card p-3 ${on ? "border-foret-400" : ""}`}>
+              <div key={c.id} className={`card p-3 ${on ? "border-brand-400" : ""}`}>
                 <label className="flex cursor-pointer items-center gap-3">
-                  <input type="checkbox" name={`skill_${c.id}`} checked={on} onChange={(e) => setEnabled({ ...enabled, [c.id]: e.target.checked })} className="h-4 w-4 accent-foret-600" />
+                  <input type="checkbox" name={`skill_${c.id}`} checked={on} onChange={(e) => setEnabled({ ...enabled, [c.id]: e.target.checked })} className="h-4 w-4 accent-brand-600" />
                   <CategoryBadge category={c.id} size={32} />
                   <span className="flex-1 font-semibold">{c.name}</span>
                   <span className="text-xs text-slate-500">min. {euros(c.minHourly)}/h · conseillé {euros(c.suggestedHourly)}/h</span>
@@ -80,8 +81,8 @@ export function ProviderProfileForm({ p }: { p: P }) {
           <div className="mt-3 grid grid-cols-2 gap-1.5 sm:grid-cols-3">
             {COMMUNES.filter((c) => c.name !== p.commune).map((c) => (
               <label key={c.name} className="flex items-center gap-2 text-sm">
-                <input type="checkbox" name="serviceCommunes" value={c.name} defaultChecked={extra.includes(c.name)} className="accent-foret-600" />
-                {c.name}{c.roadAccess === false ? " 🛶" : ""}
+                <input type="checkbox" name="serviceCommunes" value={c.name} defaultChecked={extra.includes(c.name)} className="accent-brand-600" />
+                {c.name}{c.roadAccess === false ? " (fleuve)" : ""}
               </label>
             ))}
           </div>
@@ -90,7 +91,7 @@ export function ProviderProfileForm({ p }: { p: P }) {
           <legend className="label">Jours de disponibilité</legend>
           <div className="flex flex-wrap gap-2">
             {DAYS.map((d, i) => (
-              <label key={d} className="cursor-pointer rounded-full border border-slate-300 bg-white px-3 py-1.5 text-sm has-[:checked]:border-foret-600 has-[:checked]:bg-foret-600 has-[:checked]:text-white">
+              <label key={d} className="cursor-pointer rounded-full border border-slate-300 bg-white px-3 py-1.5 text-sm has-[:checked]:border-brand-600 has-[:checked]:bg-brand-600 has-[:checked]:text-white">
                 <input type="checkbox" name="days" value={i} defaultChecked={days.includes(String(i))} className="sr-only" />
                 {d}
               </label>
@@ -103,13 +104,13 @@ export function ProviderProfileForm({ p }: { p: P }) {
         <h2 className="heading text-xl">Statut</h2>
         <label className="block max-w-xs"><span className="label">SIRET (auto-entrepreneur ou société)</span><input name="siret" defaultValue={p.siret ?? ""} className="input font-mono" inputMode="numeric" /></label>
         <label className="flex items-start gap-2 text-sm">
-          <input type="checkbox" name="sapDeclared" checked={sap} onChange={(e) => setSap(e.target.checked)} className="mt-1 accent-foret-600" />
+          <input type="checkbox" name="sapDeclared" checked={sap} onChange={(e) => setSap(e.target.checked)} className="mt-1 accent-brand-600" />
           <span>Je suis déclaré organisme de <strong>services à la personne</strong> (déclaration SAP sur le portail NOVA). Mes clients bénéficient du crédit d&apos;impôt de 50 % : un argument fort pour gagner des missions.</span>
         </label>
       </section>
 
       <FormMessage state={state} />
-      <div className="sticky bottom-16 bg-creme/95 py-3 md:bottom-0">
+      <div className="sticky bottom-16 bg-fond/95 py-3 md:bottom-0">
         <SubmitButton className="btn-primary w-full py-3" pendingLabel="Enregistrement…">Enregistrer mon profil prestataire</SubmitButton>
       </div>
     </form>

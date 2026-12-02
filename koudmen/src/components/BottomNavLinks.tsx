@@ -21,7 +21,7 @@ export function BottomNavLinks({ isProvider }: { isProvider: boolean }) {
           const active = href === "/" || href === "/compte" ? pathname === href : pathname.startsWith(href);
           return (
             <li key={href}>
-              <Link href={href} className={`flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${active ? "text-foret-700" : "text-slate-500"}`}>
+              <Link href={href} className={`flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${active ? "text-brand-700" : "text-slate-500"}`}>
                 <Icon className="h-6 w-6" strokeWidth={active ? 2.4 : 1.8} />
                 {label}
               </Link>

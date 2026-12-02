@@ -11,7 +11,7 @@ export async function Header() {
   const counts = user ? await unreadCounts(user.id) : null;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-creme/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-fond/90 backdrop-blur">
       <div className="container-app flex h-16 items-center justify-between gap-4">
         <Logo />
         <nav className="hidden items-center gap-1 text-sm font-medium md:flex">
@@ -39,7 +39,7 @@ export async function Header() {
                 <Avatar user={user} size={34} />
               </summary>
               <div className="card absolute right-0 mt-2 w-64 p-2 text-sm shadow-lg">
-                <p className="px-3 py-2 font-semibold">Bonjou, {user.firstName} !</p>
+                <p className="px-3 py-2 font-semibold">Bonjour, {user.firstName}</p>
                 <MenuLink href="/compte">Mon compte</MenuLink>
                 <MenuLink href="/compte/demandes">Mes demandes et réservations</MenuLink>
                 <MenuLink href="/compte/favoris">Mes prestataires favoris</MenuLink>
@@ -81,7 +81,7 @@ function MenuLink({ href, children }: { href: string; children: React.ReactNode 
 
 function Badge({ n }: { n: number }) {
   return (
-    <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-laterite-500 px-1 text-[10px] font-bold text-white">
+    <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-alerte-500 px-1 text-[10px] font-bold text-white">
       {n > 9 ? "9+" : n}
     </span>
   );

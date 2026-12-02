@@ -12,6 +12,7 @@ import { createCheckout, stripeEnabled } from "@/lib/payments";
 import { DISPUTE_SLA_HOURS, HOUR, reviewPublishDate } from "@/lib/rules";
 import type { FormState } from "@/components/FormMessage";
 import { firstError, formObject } from "./_utils";
+import { APP_NAME } from "@/lib/constants";
 
 async function ownBooking(id: string, userId: string) {
   const b = await prisma.booking.findUnique({ where: { id }, include: { job: true, client: true } });
@@ -24,7 +25,7 @@ export async function payBooking(bookingId: string) {
   const b = await ownBooking(bookingId, user.id);
   if (b.clientId !== user.id || b.status !== "PENDING_PAYMENT") redirect(`/reservations/${bookingId}`);
   if (stripeEnabled()) {
-    const session = await createCheckout({ id: b.id, total: b.total, label: `Koudmen · ${b.job.title}`, email: user.email });
+    const session = await createCheckout({ id: b.id, total: b.total, label: `${APP_NAME} · ${b.job.title}`, email: user.email });
     redirect(session.url!);
   }
   // Mode démo : paiement simulé
@@ -116,7 +117,7 @@ export async function respondDispute(bookingId: string, _: FormState, fd: FormDa
   if (b.providerId !== user.id) return { error: "Action non autorisée." };
   await prisma.dispute.update({ where: { bookingId }, data: { providerResponse: text.slice(0, 3000) } });
   revalidatePath(`/reservations/${bookingId}`);
-  return { success: "Réponse transmise à l'équipe Koudmen." };
+  return { success: `Réponse transmise à l'équipe ${APP_NAME}.` };
 }
 
 const reviewSchema = z.object({

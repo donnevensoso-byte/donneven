@@ -1,6 +1,7 @@
 import { euros } from "@/lib/format";
 import { formatDuration } from "@/lib/estimate";
 import { PROVIDER_COMMISSION_RATE } from "@/lib/pricing";
+import { APP_NAME } from "@/lib/constants";
 
 type Q = {
   hourlyRate: number;
@@ -32,15 +33,15 @@ export function PriceBreakdown({ q, view, serenity }: { q: Q; view: "client" | "
         </div>
       )}
       {view !== "provider" && q.taxCredit > 0 && (
-        <div className="flex justify-between rounded-lg bg-soleil-50 px-2 py-1.5 text-soleil-600">
+        <div className="flex justify-between rounded-lg bg-emerald-50 px-2 py-1.5 text-emerald-800">
           <dt>Après crédit d&apos;impôt de 50 %</dt>
           <dd className="font-bold">{euros(q.total - q.taxCredit)}</dd>
         </div>
       )}
       {view !== "client" && (
         <>
-          <Row label={`Commission Koudmen (${Math.round(PROVIDER_COMMISSION_RATE * 100)} % de la main-d'œuvre)`} value={`− ${euros(q.commission)}`} muted />
-          <div className="flex justify-between border-t border-slate-200 pt-2 font-bold text-foret-700">
+          <Row label={`Commission ${APP_NAME} (${Math.round(PROVIDER_COMMISSION_RATE * 100)} % de la main-d'œuvre)`} value={`− ${euros(q.commission)}`} muted />
+          <div className="flex justify-between border-t border-slate-200 pt-2 font-bold text-brand-700">
             <dt>Versé au prestataire</dt>
             <dd>{euros(q.providerPayout)}</dd>
           </div>
