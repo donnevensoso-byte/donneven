@@ -76,7 +76,7 @@ export default async function ThreadPage({ params, searchParams }: { params: Pro
           );
         })}
       </div>
-      <div className="sticky bottom-16 mt-6 bg-fond py-3 md:bottom-0">
+      <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom,0px))] mt-6 bg-fond py-3 md:bottom-0">
         <MessageForm offerId={offer.id} />
       </div>
     </div>

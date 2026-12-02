@@ -9,7 +9,7 @@ import { providerStats } from "@/lib/queries";
 import { canServe, communeDistanceKm } from "@/lib/guyane";
 import { formatDateTime, todayLocal } from "@/lib/dates";
 import { getCategory } from "@/lib/categories";
-import { euros, splitList } from "@/lib/format";
+import { euros, plural, splitList } from "@/lib/format";
 import { JobCard } from "@/components/JobCard";
 import { Avatar } from "@/components/Avatar";
 import { StatusBadge } from "@/components/StatusBadge";
@@ -78,7 +78,7 @@ export default async function MissionsPage({ searchParams }: { searchParams: Pro
         <Kpi label="Gagné ce mois-ci" value={euros(earnedMonth)} />
         <Kpi label="En séquestre (à venir)" value={euros(escrow)} icon />
         <div className="card p-4"><p className="text-xs text-slate-500">Note moyenne</p><div className="mt-1"><Stars value={s.rating} count={s.reviews} size="md" /></div></div>
-        <Kpi label="Fiabilité" value={s.reliability === null ? "—" : `${s.reliability} %`} sub={`${s.done} missions réalisées`} />
+        <Kpi label="Fiabilité" value={s.reliability === null ? "—" : `${s.reliability} %`} sub={`${plural(s.done, "mission réalisée", "missions réalisées")}`} />
       </div>
 
       <section>
@@ -115,7 +115,7 @@ export default async function MissionsPage({ searchParams }: { searchParams: Pro
                     <p className="truncate font-semibold">{b.job.title}</p>
                     <p className="text-xs text-slate-500">{b.client.firstName} · {b.job.commune} · {formatDateTime(b.startAt)}</p>
                   </div>
-                  <div className="text-right">
+                  <div className="shrink-0 text-right">
                     <StatusBadge status={b.status} />
                     <p className="mt-1 text-sm font-semibold text-brand-700">{euros(b.providerPayout)}</p>
                   </div>

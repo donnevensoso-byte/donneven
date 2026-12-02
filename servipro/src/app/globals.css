@@ -40,14 +40,54 @@
   color-scheme: light;
 }
 
+/* Sensation d'appli installée sur téléphone (skill mobile-native) */
+html {
+  /* pas de flash gris au toucher : chaque contrôle a son propre état :active */
+  -webkit-tap-highlight-color: transparent;
+  /* pas de grossissement automatique du texte en paysage */
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   background: var(--color-fond);
   color: var(--color-encre);
-  -webkit-tap-highlight-color: transparent;
+  /* un e-mail ou une URL trop longs passent à la ligne au lieu d'élargir la page */
+  overflow-wrap: break-word;
+}
+
+@layer base {
+  /* un élément de grille ne doit jamais élargir sa colonne à cause d'un texte tronqué */
+  .grid > * {
+    min-width: 0;
+  }
+  /* réponse immédiate au toucher (pas d'attente du double tap) */
+  a,
+  button,
+  summary,
+  label,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+  /* un appui long sur un bouton ne sélectionne pas son libellé ; le contenu reste copiable */
+  button,
+  summary,
+  [role="button"] {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+/* iOS zoome sur un champ dont le texte fait moins de 16 px, et ne dézoome pas */
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition duration-150 ease-out active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100;
 }
 @utility btn-primary {
   @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700;
@@ -77,7 +117,14 @@ body {
   @apply inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700;
 }
 @utility container-app {
-  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  @apply mx-auto w-full max-w-6xl;
+  /* marges latérales qui respectent l'encoche en paysage */
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+  @variant sm {
+    padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+  }
 }
 @utility heading {
   @apply font-display font-semibold tracking-tight text-encre;

@@ -23,5 +23,5 @@ const OFFER: Record<string, [string, string]> = {
 export function StatusBadge({ status, kind = "booking" }: { status: string; kind?: "booking" | "job" | "offer" }) {
   const map = kind === "job" ? JOB : kind === "offer" ? OFFER : BOOKING;
   const [label, tone] = map[status] ?? [status, "bg-slate-100"];
-  return <span className={`chip ${tone}`}>{label}</span>;
+  return <span className={`chip shrink-0 whitespace-nowrap ${tone}`}>{label}</span>;
 }

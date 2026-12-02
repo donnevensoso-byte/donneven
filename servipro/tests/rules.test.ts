@@ -6,6 +6,7 @@ import { canServe, communeDistanceKm } from "@/lib/guyane";
 import { CATEGORIES, normalizeAnswers, describeAnswers, getCategory } from "@/lib/categories";
 import { ibanIsValid } from "@/lib/iban";
 import { startOf, todayLocal, addDays } from "@/lib/dates";
+import { initials, plural } from "@/lib/format";
 
 describe("estimateur d'heures", () => {
   it("ménage : 60 m², 1 salle de bain → 2 h", () => {
@@ -139,5 +140,20 @@ describe("divers", () => {
     expect(startOf("2026-12-10", "MATIN").toISOString()).toBe("2026-12-10T11:00:00.000Z");
     expect(todayLocal(new Date("2026-12-10T02:00:00Z"))).toBe("2026-12-09");
     expect(addDays("2026-12-31", 1)).toBe("2027-01-01");
+  });
+});
+
+describe("données extrêmes (break-ui)", () => {
+  it("initiales robustes", () => {
+    expect(initials("🦊 Fox", "Lindqvist")).toBe("FL");
+    expect(initials("Christopher Alexander", "Montgomery III")).toBe("CM");
+    expect(initials("Đặng Thị Ngọc", "Hân")).toBe("ĐH");
+    expect(initials("  Sam ", "  Lee ")).toBe("SL");
+    expect(initials("🦊", "")).toBe("?");
+  });
+  it("pluriels", () => {
+    expect(plural(0, "mission")).toBe("0 mission");
+    expect(plural(1, "mission")).toBe("1 mission");
+    expect(plural(4, "mission")).toBe("4 missions");
   });
 });

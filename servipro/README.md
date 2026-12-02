@@ -7,6 +7,7 @@
 L'application reprend le principe de Yoojo : demande guidée, offres de prestataires vérifiés, réservation au prix fixé d'avance et Pass Sérénité. Elle corrige les défauts relevés dans les avis et l'adapte à la Guyane. L'analyse complète se trouve dans [`docs/ANALYSE-YOOJO.md`](docs/ANALYSE-YOOJO.md).
 
 C'est une application web **mobile-first et installable (PWA)** : barre de navigation façon appli, ajout à l'écran d'accueil, photos prises depuis le téléphone.
+Sur téléphone : pas de flash au toucher, réponse immédiate aux appuis, pas de zoom sur les champs, respect de l'encoche et de la barre d'accueil, clavier adapté à chaque champ.
 
 ## Aperçu
 
@@ -73,6 +74,7 @@ Les données de démo comprennent 18 prestataires répartis sur la Guyane (Saint
 | `npm test` | Tests unitaires : estimation, prix, annulation, masquage, fiabilité, géographie, IBAN, fuseau horaire |
 | `npm run lint` | Vérification TypeScript |
 | `npm run db:seed` | Recharge les données de démo (vide d'abord les tables) |
+| `SEED_WORST=1 npm run db:seed` | Ajoute un jeu « pire cas » (noms très longs, emoji, diacritiques, e-mail interminable, gros montants, 0 et 1 mission) pour éprouver l'interface |
 | `node scripts/e2e.cjs` | Parcours complet avec Playwright, sur l'application lancée avec une base fraîche |
 
 ## Architecture

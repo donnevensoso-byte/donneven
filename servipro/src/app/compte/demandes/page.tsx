@@ -68,7 +68,7 @@ function BookingList({ title, items, highlight }: { title: string; items: B[]; h
                 <p className="flex items-center gap-1.5 font-semibold"><CategoryIcon category={b.job.category} className="h-4 w-4 text-slate-500" />{b.job.title}</p>
                 <p className="text-sm text-slate-500">{b.provider.firstName} {b.provider.lastName[0]}. · {formatDateTime(b.startAt)}</p>
               </div>
-              <div className="text-right">
+              <div className="shrink-0 text-right">
                 <StatusBadge status={b.status} />
                 <p className="mt-1 text-sm font-semibold">{euros(b.total)}</p>
               </div>

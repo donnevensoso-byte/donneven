@@ -243,7 +243,7 @@ export function RequestWizard(props: {
         <FormMessage state={state} />
       </section>
 
-      <div className="sticky bottom-16 z-10 flex gap-3 bg-fond/95 py-3 md:bottom-0">
+      <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom,0px))] z-10 flex gap-3 bg-fond/95 py-3 md:bottom-0">
         {step > 0 && (
           <button type="button" className="btn-outline" onClick={() => setStep(step - 1)}>
             <ChevronLeft className="h-4 w-4" /> Retour

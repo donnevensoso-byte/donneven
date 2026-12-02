@@ -64,7 +64,7 @@ export function VerificationForm() {
       </label>
       <label className="block">
         <span className="label">IBAN (pour recevoir vos paiements ou remboursements)</span>
-        <input name="iban" className="input font-mono" placeholder="FR76 1234 5678 9012 3456 7890 123" />
+        <input name="iban" className="input font-mono" autoCapitalize="characters" autoCorrect="off" spellCheck={false} autoComplete="off" placeholder="FR76 1234 5678 9012 3456 7890 123" />
       </label>
       <p className="text-xs text-slate-500">Documents chiffrés et visibles uniquement par l&apos;équipe de vérification. Supprimés après contrôle.</p>
       <FormMessage state={state} />

@@ -4,7 +4,7 @@ import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { processDue } from "@/lib/bookings";
 import { formatDateTime, timeAgo } from "@/lib/dates";
-import { euros } from "@/lib/format";
+import { euros, plural } from "@/lib/format";
 import { setSuspended, setVerification } from "@/app/actions/admin";
 import { Avatar } from "@/components/Avatar";
 import { ResolveDisputeForm } from "@/components/forms/ResolveDisputeForm";
@@ -36,7 +36,7 @@ export default async function AdminPage() {
         <Kpi label="Membres" value={String(members)} />
         <Kpi label="Prestataires" value={String(providers)} />
         <Kpi label="Demandes en ligne" value={String(openJobs)} />
-        <Kpi label="Volume d'affaires" value={euros(completed._sum.total ?? 0)} sub={`${completed._count} missions`} />
+        <Kpi label="Volume d'affaires" value={euros(completed._sum.total ?? 0)} sub={plural(completed._count, "mission")} />
         <Kpi label="En séquestre" value={euros(escrow._sum.total ?? 0)} />
         <Kpi label={`Revenu ${APP_NAME}`} value={euros(revenue)} sub="frais + commissions" />
       </div>
@@ -79,7 +79,7 @@ export default async function AdminPage() {
               <Avatar user={u} size={40} />
               <div className="min-w-0 flex-1">
                 <p className="font-semibold">{u.firstName} {u.lastName} {u.isProvider && <span className="chip ml-1">Prestataire</span>}</p>
-                <p className="text-xs text-slate-500">{u.email} · {u.commune}</p>
+                <p className="text-xs text-slate-500 [overflow-wrap:anywhere]">{u.email} · {u.commune}</p>
               </div>
               {(["id", "address", "bank"] as const).map((f) => {
                 const status = u[{ id: "idStatus", address: "addressStatus", bank: "bankStatus" }[f] as "idStatus"];
@@ -108,7 +108,7 @@ export default async function AdminPage() {
             <tbody className="divide-y divide-slate-100">
               {latestUsers.map((u) => (
                 <tr key={u.id}>
-                  <td className="p-3">{u.firstName} {u.lastName}<br /><span className="text-xs text-slate-500">{u.email}</span></td>
+                  <td className="p-3">{u.firstName} {u.lastName}<br /><span className="text-xs text-slate-500 [overflow-wrap:anywhere]">{u.email}</span></td>
                   <td className="p-3">{u.commune}</td>
                   <td className="p-3">{u.role === "ADMIN" ? "Admin" : u.isProvider ? "Prestataire" : "Client"}</td>
                   <td className="p-3 text-slate-500">{timeAgo(u.createdAt)}</td>

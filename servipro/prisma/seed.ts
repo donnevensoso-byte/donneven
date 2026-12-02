@@ -271,6 +271,28 @@ const REVIEW_TEXTS = [
 
 const CLIENT_REVIEW_TEXTS = ["Client accueillant et clair sur ses attentes.", "Très bon accueil, paiement rapide.", "Mission bien préparée, merci !"];
 
+// ——— Jeu « pire cas » (SEED_WORST=1) : données réalistes mais extrêmes, pour éprouver l'interface ———
+const WORST = process.env.SEED_WORST === "1";
+if (WORST) {
+  PROVIDERS.push(
+    {
+      key: "aleksandra",
+      firstName: "Aleksandra",
+      lastName: "Wiśniewska-Kowalczyk",
+      commune: "Rémire-Montjoly",
+      languages: "fr,en,es,pt,nl,gcr",
+      headline: "Ménage, repassage et aide aux seniors expérimentée sur l'île de Cayenne, Macouria et Montsinéry-Tonnegrande",
+      bio: "Plus de quinze ans d'expérience. Joignable sur https://example.com/profils/aleksandra-wisniewska-kowalczyk/disponibilites?semaine=prochaine",
+      sap: true,
+      skills: [{ category: "menage", rate: 3500, experience: 15, description: "Grand ménage, fin de bail, repassage, vitres, jalousies, terrasses et nettoyage après travaux" }],
+    },
+    { key: "j", firstName: "J", lastName: "Ho", commune: "Cayenne", languages: "fr", headline: "Ménage", bio: "Ménage rapide.", skills: [{ category: "menage", rate: 1500, experience: 0, description: "" }] },
+    { key: "dang", firstName: "Đặng Thị Ngọc", lastName: "Hân", commune: "Matoury", languages: "fr,hmn", headline: "Ménage soigné", bio: "Ménage et repassage.", skills: [{ category: "menage", rate: 1900, experience: 2, description: "Ménage" }] },
+    { key: "fox", firstName: "🦊 Fox", lastName: "Lindqvist", commune: "Cayenne", languages: "fr,en", headline: "Nouveau sur la plateforme", bio: "Première mission bienvenue.", skills: [{ category: "menage", rate: 1600, experience: 1, description: "Ménage" }] },
+  );
+  CLIENTS.push({ key: "christopher", firstName: "Christopher Alexander", lastName: "Montgomery III", commune: "Rémire-Montjoly", email: "christopher.alexander.montgomery.iii+servipro@northwind-industries-holdings.example.com" });
+}
+
 async function main() {
   await prisma.$transaction([
     prisma.notification.deleteMany(),
@@ -654,6 +676,28 @@ async function main() {
     status: "OPEN",
     extraOffers: ["alexis"],
   });
+
+  if (WORST) {
+    // Une seule mission terminée (« 1 mission »), un prestataire sans aucune (« 0 mission »)
+    await scenario({ client: "patrick", provider: "aleksandra", category: "menage", subcategory: "grand-menage", title: "Grand ménage", description: "Grand ménage", answers: { surface: 80, sdb: 2 }, dayOffset: -30, status: "COMPLETED", reviewByClient: 5 });
+    // Demande au titre très long, avec des offres aux montants élevés, pour la cliente de démo
+    await scenario({
+      client: "maelys",
+      provider: "aleksandra",
+      category: "menage",
+      subcategory: "grand-menage",
+      title: "Grand ménage complet de la maison avant l'état des lieux de sortie, avec jalousies, terrasse couverte et dépendance",
+      description: "Maison de 180 m² avec 3 salles de bain, une dépendance et une terrasse couverte. Remise des clés le vendredi.",
+      answers: { surface: 180, sdb: 3, repassage: true, jalousies: true },
+      dayOffset: 2,
+      status: "OPEN",
+      extraOffers: ["j", "dang", "fox"],
+      materialsFee: 125000,
+      travelFee: 4000,
+    });
+    // Réservation avec le nom le plus long, côté cliente
+    await scenario({ client: "maelys", provider: "dang", category: "menage", subcategory: "repassage", title: "Repassage", description: "Deux paniers de linge.", answers: { surface: 20, sdb: 0, repassage: true }, dayOffset: 4, status: "CONFIRMED" });
+  }
 
   // Demandes ouvertes sans offre (visibles dans « Missions près de chez moi »)
   const openJobs: [string, CategoryId, string, string, string, Record<string, unknown>, number][] = [

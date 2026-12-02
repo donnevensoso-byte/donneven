@@ -11,7 +11,7 @@ export async function Header() {
   const counts = user ? await unreadCounts(user.id) : null;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-fond/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-fond/90 pt-[env(safe-area-inset-top,0px)] backdrop-blur">
       <div className="container-app flex h-16 items-center justify-between gap-4">
         <Logo />
         <nav className="hidden items-center gap-1 text-sm font-medium md:flex">

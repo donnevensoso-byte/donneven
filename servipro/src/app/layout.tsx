@@ -17,16 +17,18 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b1f3a",
+  themeColor: "#f8fafc", // couleur de l'en-tête, pour que la barre d'état se fonde dedans
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  // le clavier Android réduit la page au lieu de recouvrir les champs du bas
+  interactiveWidget: "resizes-content",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" className={inter.variable}>
-      <body className="min-h-screen pb-16 font-sans antialiased md:pb-0">
+      <body className="min-h-svh pb-[calc(4rem+env(safe-area-inset-bottom,0px))] font-sans antialiased md:pb-0">
         <Header />
         <main className="min-h-[60vh]">{children}</main>
         <Footer />

@@ -11,7 +11,7 @@ import { formatDuration } from "@/lib/estimate";
 import { formatDay, formatShort, recurrenceLabel, slotLabel, timeAgo } from "@/lib/dates";
 import { quote, suggestedTravelFee } from "@/lib/pricing";
 import { canServe, communeDistanceKm } from "@/lib/guyane";
-import { euros, splitList } from "@/lib/format";
+import { euros, plural, splitList } from "@/lib/format";
 import { acceptOffer, cancelJob, declineOffer, withdrawOffer } from "@/app/actions/jobs";
 import { CategoryBadge } from "@/components/CategoryIcon";
 import { StatusBadge } from "@/components/StatusBadge";
@@ -92,10 +92,10 @@ export default async function JobPage({ params, searchParams }: { params: Promis
             {describeAnswers(category, answers).map((a) => <li key={a} className="chip">{a}</li>)}
           </ul>
           {photos.length > 0 && (
-            <div className="mt-3 flex gap-2 overflow-x-auto">
+            <div className="mt-3 flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain">
               {photos.map((p) => (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img key={p} src={p} alt="Photo de la demande" className="h-28 w-36 shrink-0 rounded-xl object-cover" />
+                <img key={p} src={p} alt="Photo de la demande" className="h-28 w-36 shrink-0 snap-start rounded-xl object-cover" />
               ))}
             </div>
           )}
@@ -130,24 +130,24 @@ export default async function JobPage({ params, searchParams }: { params: Promis
               const q = quote({ hourlyRate: o.hourlyRate, minutes: o.minutes, travelFee: o.travelFee, materialsFee: o.materialsFee, serenity, taxCreditEligible: category.sap && o.provider.sapDeclared });
               return (
                 <article key={o.id} className="card p-4">
-                  <div className="flex gap-3">
-                    <Link href={`/prestataires/${o.providerId}`}><Avatar user={o.provider} size={52} /></Link>
-                    <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-start gap-3">
+                    <Link href={`/prestataires/${o.providerId}`} className="shrink-0"><Avatar user={o.provider} size={52} /></Link>
+                    <div className="min-w-[9rem] flex-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <Link href={`/prestataires/${o.providerId}`} className="font-semibold hover:underline">{o.provider.firstName} {o.provider.lastName[0]}.</Link>
                         <Stars value={s.rating} count={s.reviews} />
                         {o.status === "ACCEPTED" && <StatusBadge status="ACCEPTED" kind="offer" />}
                       </div>
-                      <p className="text-xs text-slate-500">{o.provider.commune} · {s.done} missions · offre {timeAgo(o.createdAt)}</p>
+                      <p className="text-xs text-slate-500">{o.provider.commune} · {plural(s.done, "mission")} · offre {timeAgo(o.createdAt)}</p>
                       <div className="mt-1.5 flex flex-wrap gap-1.5">
                         <VerifiedBadge user={o.provider} />
                         <ReliabilityChip value={s.reliability} />
                       </div>
                     </div>
-                    <div className="text-right">
-                      <p className="font-display text-2xl font-bold">{euros(q.total)}</p>
+                    <div className="ml-auto shrink-0 text-right">
+                      <p className="whitespace-nowrap font-display text-2xl font-bold tabular-nums">{euros(q.total)}</p>
                       <p className="text-xs text-slate-500">tout compris</p>
-                      {q.taxCredit > 0 && <p className="text-xs font-semibold text-emerald-700">{euros(q.netCost)} après crédit d&apos;impôt</p>}
+                      {q.taxCredit > 0 && <p className="whitespace-nowrap text-xs font-semibold text-emerald-700">{euros(q.netCost)} après crédit d&apos;impôt</p>}
                     </div>
                   </div>
                   <p className="mt-3 rounded-xl bg-slate-50 p-3 text-sm text-slate-700">{o.message}</p>

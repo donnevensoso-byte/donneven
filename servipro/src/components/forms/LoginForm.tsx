@@ -12,7 +12,7 @@ export function LoginForm({ suite }: { suite?: string }) {
       <input type="hidden" name="suite" value={suite ?? ""} />
       <label className="block">
         <span className="label">E-mail</span>
-        <input type="email" name="email" required autoComplete="email" className="input" />
+        <input type="email" name="email" required autoComplete="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} className="input" />
       </label>
       <label className="block">
         <span className="label">Mot de passe</span>

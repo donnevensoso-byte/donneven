@@ -28,7 +28,7 @@ export function RegisterForm({ suite, role = "client" }: { suite?: string; role?
         <label><span className="label">Prénom</span><input name="firstName" required autoComplete="given-name" className="input" /></label>
         <label><span className="label">Nom</span><input name="lastName" required autoComplete="family-name" className="input" /></label>
       </div>
-      <label className="block"><span className="label">E-mail</span><input type="email" name="email" required autoComplete="email" className="input" /></label>
+      <label className="block"><span className="label">E-mail</span><input type="email" name="email" required autoComplete="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} className="input" /></label>
       <div className="grid grid-cols-2 gap-3">
         <label>
           <span className="label">Commune</span>

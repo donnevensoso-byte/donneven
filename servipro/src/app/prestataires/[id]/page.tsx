@@ -8,7 +8,7 @@ import { providerStats } from "@/lib/queries";
 import { getCategory } from "@/lib/categories";
 import { languageLabel } from "@/lib/guyane";
 import { formatShort } from "@/lib/dates";
-import { euros, splitList } from "@/lib/format";
+import { euros, plural, splitList } from "@/lib/format";
 import { toggleFavorite } from "@/app/actions/profile";
 import { Avatar } from "@/components/Avatar";
 import { Stars, StarRow } from "@/components/Stars";
@@ -55,7 +55,7 @@ export default async function ProviderPage({ params }: { params: Promise<{ id: s
             <div className="mt-2 flex flex-wrap items-center gap-2">
               <Stars value={s.rating} count={s.reviews} size="md" />
               <ReliabilityChip value={s.reliability} />
-              <span className="chip">{s.done} missions</span>
+              <span className="chip">{plural(s.done, "mission")}</span>
             </div>
           </div>
           {viewer && viewer.id !== p.id && (

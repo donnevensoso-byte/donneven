@@ -23,9 +23,9 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         {bienvenue && <p className="rounded-2xl bg-brand-600 p-4 text-white">Bienvenue {user.firstName}. Complétez votre profil, puis publiez votre première demande.</p>}
         <div className="flex items-center gap-4">
           <Avatar user={user} size={64} />
-          <div>
+          <div className="min-w-0">
             <h1 className="heading text-3xl">{user.firstName} {user.lastName}</h1>
-            <p className="text-sm text-slate-500">{user.email} · membre depuis {formatShort(user.createdAt)}</p>
+            <p className="text-sm text-slate-500 [overflow-wrap:anywhere]">{user.email} · membre depuis {formatShort(user.createdAt)}</p>
           </div>
         </div>
         <section className="card p-5">

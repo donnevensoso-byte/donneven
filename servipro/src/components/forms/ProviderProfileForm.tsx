@@ -110,7 +110,7 @@ export function ProviderProfileForm({ p }: { p: P }) {
       </section>
 
       <FormMessage state={state} />
-      <div className="sticky bottom-16 bg-fond/95 py-3 md:bottom-0">
+      <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom,0px))] bg-fond/95 py-3 md:bottom-0">
         <SubmitButton className="btn-primary w-full py-3" pendingLabel="Enregistrement…">Enregistrer mon profil prestataire</SubmitButton>
       </div>
     </form>
