@@ -1,4 +1,4 @@
-// Koudmen — services à domicile en Guyane.
+// ServiPro — services à domicile en Guyane.
 // SQLite en local ; passez provider = "postgresql" en production.
 
 generator client {

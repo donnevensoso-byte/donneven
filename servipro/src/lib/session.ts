@@ -1,13 +1,13 @@
 import { SignJWT, jwtVerify } from "jose";
 
-export const SESSION_COOKIE = "koudmen_session";
+export const SESSION_COOKIE = "servipro_session";
 export const SESSION_DAYS = 30;
 
 function secret() {
   const s = process.env.AUTH_SECRET;
   if (!s || s.length < 16) {
     if (process.env.NODE_ENV === "production") throw new Error("AUTH_SECRET manquant ou trop court");
-    return new TextEncoder().encode("koudmen-dev-secret-ne-pas-utiliser-en-production");
+    return new TextEncoder().encode("servipro-dev-secret-ne-pas-utiliser-en-production");
   }
   return new TextEncoder().encode(s);
 }

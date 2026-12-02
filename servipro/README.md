@@ -1,4 +1,4 @@
-# Koudmen
+# ServiPro
 
 **Les services à domicile en Guyane** : ménage, jardinage et débroussaillage, bricolage, entretien de climatiseurs, nettoyage haute pression, déménagement, garde d'enfants, cours particuliers, aide aux seniors, garde d'animaux et informatique.
 
@@ -47,20 +47,20 @@ Autres captures : [accueil sur ordinateur](docs/captures/08-ordi-accueil.png), [
 Prérequis : Node.js 20 ou plus.
 
 ```bash
-cd koudmen
+cd servipro
 cp .env.example .env          # puis renseignez AUTH_SECRET (openssl rand -base64 32)
 npm install
 npm run setup                 # crée la base SQLite et charge les données de démo
 npm run dev                   # http://localhost:3000
 ```
 
-Comptes de démo (mot de passe `koudmen2026`) :
+Comptes de démo (mot de passe `servipro2026`) :
 
 | E-mail | Rôle |
 | --- | --- |
-| `client@koudmen.test` | Maëlys, cliente à Rémire-Montjoly avec Pass Sérénité : 3 offres à comparer, une mission à valider, une à payer, un litige en cours |
-| `prestataire@koudmen.test` | Jordan, jardinier et bricoleur à Cayenne : missions à venir, offres en attente, missions disponibles |
-| `admin@koudmen.test` | Administration : un litige à trancher, des vérifications à traiter |
+| `client@servipro.test` | Maëlys, cliente à Rémire-Montjoly avec Pass Sérénité : 3 offres à comparer, une mission à valider, une à payer, un litige en cours |
+| `prestataire@servipro.test` | Jordan, jardinier et bricoleur à Cayenne : missions à venir, offres en attente, missions disponibles |
+| `admin@servipro.test` | Administration : un litige à trancher, des vérifications à traiter |
 
 Les données de démo comprennent 18 prestataires répartis sur la Guyane (Saint-Laurent, Kourou, Maripasoula, Awala…), 8 clients, 38 demandes, 30 réservations dans tous les états et 46 avis.
 
@@ -111,6 +111,6 @@ Elles se modifient dans `src/lib/pricing.ts`, `src/lib/rules.ts` et `src/lib/cat
 6. **Notifications** : e-mail, SMS ou WhatsApp Business dans `src/lib/notifications.ts`. Appel masqué avec Twilio Proxy.
 7. **Base et fichiers** : PostgreSQL, et photos sur S3 ou R2 au lieu du disque local (`src/lib/uploads.ts`).
 8. **Applis natives** : la PWA s'installe déjà. Pour l'App Store et Google Play, emballer avec Capacitor.
-9. **Marque** : vérifier la disponibilité du nom « Koudmen » à l'INPI et des noms de domaine avant le lancement.
+9. **Marque** : vérifier la disponibilité du nom « ServiPro » à l'INPI et des noms de domaine avant le lancement.
 
 > `npm audit` signale des vulnérabilités dans des dépendances de la CLI Prisma 6 (outil de développement, absent de l'exécution). Elles disparaîtront avec la migration vers Prisma 7.

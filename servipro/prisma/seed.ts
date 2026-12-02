@@ -7,7 +7,7 @@ import { addDays, startOf, todayLocal } from "../src/lib/dates";
 import { AUTO_RELEASE_HOURS, DISPUTE_SLA_HOURS, HOUR, DAY } from "../src/lib/rules";
 
 const prisma = new PrismaClient();
-const PASSWORD = "koudmen2026";
+const PASSWORD = "servipro2026";
 
 type ProviderSeed = {
   key: string;
@@ -248,7 +248,7 @@ const PROVIDERS: ProviderSeed[] = [
 ];
 
 const CLIENTS = [
-  { key: "maelys", firstName: "Maëlys", lastName: "Joseph", commune: "Rémire-Montjoly", email: "client@koudmen.test" },
+  { key: "maelys", firstName: "Maëlys", lastName: "Joseph", commune: "Rémire-Montjoly", email: "client@servipro.test" },
   { key: "patrick", firstName: "Patrick", lastName: "Hô", commune: "Cayenne" },
   { key: "sophie", firstName: "Sophie", lastName: "Martin", commune: "Kourou" },
   { key: "gerard", firstName: "Gérard", lastName: "Thérèse", commune: "Matoury" },
@@ -291,11 +291,11 @@ async function main() {
   const users: Record<string, { id: string; firstName: string }> = {};
 
   await prisma.user.create({
-    data: { email: "admin@koudmen.test", passwordHash, firstName: "Équipe", lastName: "Koudmen", role: "ADMIN", commune: "Cayenne", idStatus: "VERIFIED" },
+    data: { email: "admin@servipro.test", passwordHash, firstName: "Équipe", lastName: "ServiPro", role: "ADMIN", commune: "Cayenne", idStatus: "VERIFIED" },
   });
 
   for (const [i, p] of PROVIDERS.entries()) {
-    const email = p.key === "jordan" ? "prestataire@koudmen.test" : `${p.key}@koudmen.test`;
+    const email = p.key === "jordan" ? "prestataire@servipro.test" : `${p.key}@servipro.test`;
     const verified = i % 6 !== 5;
     const u = await prisma.user.create({
       data: {
@@ -327,7 +327,7 @@ async function main() {
   for (const [i, c] of CLIENTS.entries()) {
     const u = await prisma.user.create({
       data: {
-        email: c.email ?? `${c.key}@koudmen.test`,
+        email: c.email ?? `${c.key}@servipro.test`,
         passwordHash,
         firstName: c.firstName,
         lastName: c.lastName,

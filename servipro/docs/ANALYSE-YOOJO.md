@@ -1,4 +1,4 @@
-# Analyse de Yoojo et réponse de Koudmen
+# Analyse de Yoojo et réponse de ServiPro
 
 Sources (décembre 2026) : fiche App Store de *Yoojo – Service à domicile* (NetDistrict, version 18.1.0, note 4,9/5 sur environ 29 000 avis, n° 20 des applis Style de vie gratuites), avis publiés sur cette fiche et avis publics sur des sites tiers (GoWork, Trustpilot, Test-Achats, blogs). Les avis tiers sont peu vérifiables. Les blogs « avis 2026 » sont souvent affiliés (parrainage). Ils ont été lus avec prudence.
 
@@ -34,9 +34,9 @@ Sources (décembre 2026) : fiche App Store de *Yoojo – Service à domicile* (N
 8. **Transparence produit.** Les notes de version sont génériques (« petites améliorations »). Aucune fonction d'accessibilité n'est déclarée.
 9. **Rien de spécifique à la Guyane** n'est visible : ni communes du fleuve, ni langues locales, ni catégories comme le débroussaillage ou l'entretien des climatiseurs, ni prise en compte des distances.
 
-## Comment Koudmen résout ces problèmes
+## Comment ServiPro résout ces problèmes
 
-| Problème | Solution dans Koudmen | Où dans le code |
+| Problème | Solution dans ServiPro | Où dans le code |
 | --- | --- | --- |
 | 1. Numéro exposé, représailles après un avis | Numéros et e-mails **masqués automatiquement** dans la messagerie. Adresse transmise au seul prestataire retenu, **après paiement**. Le client partage son numéro **s'il le veut**, mission par mission. | `src/lib/rules.ts` (`maskContacts`), `app/actions/messages.ts`, `app/reservations/[id]` |
 | 1. Avis biaisés | **Double aveugle** : chacun note sans voir la note de l'autre. Publication simultanée, ou au bout de 14 jours. | `reviewPublishDate`, `app/actions/bookings.ts` (`leaveReview`) |

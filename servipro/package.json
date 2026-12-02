@@ -1,8 +1,8 @@
 {
-  "name": "koudmen",
+  "name": "servipro",
   "version": "1.0.0",
   "private": true,
-  "description": "Koudmen — services à domicile entre particuliers et prestataires en Guyane",
+  "description": "ServiPro — services à domicile entre particuliers et prestataires en Guyane",
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",

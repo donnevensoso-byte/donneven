@@ -21,7 +21,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <Link href={`/inscription${suite ? `?suite=${encodeURIComponent(suite)}` : ""}`} className="font-semibold text-brand-700">Inscrivez-vous</Link>
       </p>
       <p className="mt-6 rounded-xl bg-brand-50 p-4 text-xs text-brand-900">
-        Démo : <strong>client@koudmen.test</strong>, <strong>prestataire@koudmen.test</strong> ou <strong>admin@koudmen.test</strong> — mot de passe <strong>koudmen2026</strong>
+        Démo : <strong>client@servipro.test</strong>, <strong>prestataire@servipro.test</strong> ou <strong>admin@servipro.test</strong> — mot de passe <strong>servipro2026</strong>
       </p>
     </div>
   );

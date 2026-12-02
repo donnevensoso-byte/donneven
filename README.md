@@ -1,6 +1,6 @@
 # Woulé 🌴
 
-> 📦 Ce dépôt contient aussi **[Koudmen](koudmen/)**, l'application de services à domicile pour la Guyane (inspirée de Yoojo, en version améliorée). Voir [`koudmen/README.md`](koudmen/README.md).
+> 📦 Ce dépôt contient aussi **[ServiPro](servipro/)**, l'application de services à domicile pour la Guyane (inspirée de Yoojo, en version améliorée). Voir [`servipro/README.md`](servipro/README.md).
 
 **La location de véhicules entre particuliers aux Antilles-Guyane**, inspirée de Getaround et pensée pour la
 Guadeloupe (971), la Martinique (972), la Guyane (973), Saint-Barthélemy (977) et Saint-Martin (978).

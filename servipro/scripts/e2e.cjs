@@ -14,7 +14,7 @@ async function open(browser, email, opts = {}) {
   if (email) {
     await page.goto(BASE + '/connexion');
     await page.fill('input[name=email]', email);
-    await page.fill('input[name=password]', 'koudmen2026');
+    await page.fill('input[name=password]', 'servipro2026');
     await Promise.all([page.waitForURL((u) => !u.pathname.startsWith('/connexion')), page.click('button[type=submit]')]);
   }
   return page;
@@ -28,7 +28,7 @@ async function open(browser, email, opts = {}) {
   await page.goto(BASE + '/inscription');
   await page.fill('input[name=firstName]', 'Test');
   await page.fill('input[name=lastName]', 'Client');
-  await page.fill('input[name=email]', `test${Date.now()}@koudmen.test`);
+  await page.fill('input[name=email]', `test${Date.now()}@servipro.test`);
   await page.selectOption('select[name=commune]', 'Matoury');
   await page.fill('input[name=password]', 'motdepasse1');
   await page.check('input[name=cgu]');
@@ -38,7 +38,7 @@ async function open(browser, email, opts = {}) {
   await page.click('button:text-is("Débroussaillage")');
   await page.fill('input[type=number] >> nth=0', '800');
   await page.selectOption('select >> nth=0', 'haute');
-  const est = await page.locator('section:visible >> text=Estimation Koudmen').locator('..').innerText();
+  const est = await page.locator('section:visible >> text=Estimation ServiPro').locator('..').innerText();
   log('estimation instantanée :', est.replace(/\n/g, ' ').slice(0, 90));
   await page.click('button:has-text("Continuer")');
   await page.fill('input[name=address]', '8 lotissement Les Ibis, Matoury');
@@ -52,7 +52,7 @@ async function open(browser, email, opts = {}) {
   const clientPage = page;
 
   // 2. Prestataire : voit la mission, tarif plancher, offre, message masqué
-  page = await open(browser, 'prestataire@koudmen.test');
+  page = await open(browser, 'prestataire@servipro.test');
   await page.goto(BASE + '/missions');
   await page.locator('text=Débroussailler un terrain de 800 m²').first().waitFor();
   log('mission visible dans « Missions près de chez vous »');
@@ -94,7 +94,7 @@ async function open(browser, email, opts = {}) {
   await page.context().close();
 
   // 5. Cliente démo : valider une mission terminée puis noter (double aveugle)
-  page = await open(browser, 'client@koudmen.test');
+  page = await open(browser, 'client@servipro.test');
   await page.goto(BASE + '/compte/demandes');
   await page.locator('section:has-text("À faire") a:has-text("Grand ménage")').click();
   await page.waitForURL(/\/reservations\//);
@@ -110,7 +110,7 @@ async function open(browser, email, opts = {}) {
   await page.context().close();
 
   // 6. Admin : trancher le litige
-  page = await open(browser, 'admin@koudmen.test');
+  page = await open(browser, 'admin@servipro.test');
   await page.goto(BASE + '/admin');
   await page.locator('text=Peinture de la varangue').waitFor();
   await page.fill('input[name=partial]', '40');
@@ -122,11 +122,11 @@ async function open(browser, email, opts = {}) {
 
   // 7. Captures mobiles
   const shots = [
-    ['client@koudmen.test', '/', '01-accueil'],
-    ['client@koudmen.test', '/demande/nouvelle?categorie=menage', '02-demande-estimation'],
-    ['client@koudmen.test', null, '03-comparer-offres'],
-    ['client@koudmen.test', '/garanties', '05-garanties'],
-    ['prestataire@koudmen.test', '/missions', '06-espace-prestataire'],
+    ['client@servipro.test', '/', '01-accueil'],
+    ['client@servipro.test', '/demande/nouvelle?categorie=menage', '02-demande-estimation'],
+    ['client@servipro.test', null, '03-comparer-offres'],
+    ['client@servipro.test', '/garanties', '05-garanties'],
+    ['prestataire@servipro.test', '/missions', '06-espace-prestataire'],
   ];
   for (const [email, path, name] of shots) {
     page = await open(browser, email, { mobile: true });
@@ -140,13 +140,13 @@ async function open(browser, email, opts = {}) {
     await page.screenshot({ path: `${out}/${name}.png`, fullPage: name !== '01-accueil' });
     await page.context().close();
   }
-  page = await open(browser, 'client@koudmen.test', { mobile: true });
+  page = await open(browser, 'client@servipro.test', { mobile: true });
   await page.goto(BASE + '/messages');
   await page.locator('a:has-text("Mickaël")').click();
   await page.waitForURL(/\/messages\//);
   await page.screenshot({ path: `${out}/04-messagerie-protegee.png` });
   await page.context().close();
-  page = await open(browser, 'admin@koudmen.test');
+  page = await open(browser, 'admin@servipro.test');
   await page.goto(BASE + '/admin');
   await page.screenshot({ path: `${out}/07-administration.png`, fullPage: true });
   log('captures enregistrées dans', out);
