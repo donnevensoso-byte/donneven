@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  /* Forêt amazonienne */
+  --color-foret-50: #effbf3;
+  --color-foret-100: #d8f5e1;
+  --color-foret-200: #b3e9c6;
+  --color-foret-300: #7fd6a2;
+  --color-foret-400: #47bb78;
+  --color-foret-500: #239f5a;
+  --color-foret-600: #157f47;
+  --color-foret-700: #13653b;
+  --color-foret-800: #135031;
+  --color-foret-900: #11422a;
+  /* Soleil */
+  --color-soleil-50: #fffbea;
+  --color-soleil-100: #fff3c4;
+  --color-soleil-300: #ffd84d;
+  --color-soleil-400: #ffc81f;
+  --color-soleil-500: #f5ad00;
+  --color-soleil-600: #d98500;
+  /* Latérite */
+  --color-laterite-50: #fff4ef;
+  --color-laterite-100: #ffe4d6;
+  --color-laterite-500: #e0592a;
+  --color-laterite-600: #c4441a;
+  --color-laterite-700: #9f3515;
+
+  --color-creme: #fbfaf5;
+  --color-encre: #142218;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-creme);
+  color: var(--color-encre);
+  -webkit-tap-highlight-color: transparent;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-foret-600 text-white shadow-sm hover:bg-foret-700;
+}
+@utility btn-accent {
+  @apply btn bg-soleil-400 text-encre shadow-sm hover:bg-soleil-500;
+}
+@utility btn-outline {
+  @apply btn border border-slate-300 bg-white text-encre hover:border-foret-500 hover:text-foret-700;
+}
+@utility btn-ghost {
+  @apply btn text-slate-600 hover:bg-slate-100;
+}
+@utility btn-danger {
+  @apply btn border border-red-200 bg-white text-red-600 hover:bg-red-50;
+}
+@utility input {
+  @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-encre outline-none transition placeholder:text-slate-400 focus:border-foret-500 focus:ring-2 focus:ring-foret-100;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-slate-700;
+}
+@utility card {
+  @apply rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(20,34,24,0.04)];
+}
+@utility chip {
+  @apply inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700;
+}
+@utility container-app {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
+@utility heading {
+  @apply font-display font-bold tracking-tight text-encre;
+}

@@ -1,0 +1,249 @@
+// Koudmen — services à domicile en Guyane.
+// SQLite en local ; passez provider = "postgresql" en production.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  firstName    String
+  lastName     String
+  phone        String?
+  role         String   @default("USER") // USER | ADMIN
+  commune      String   @default("Cayenne")
+  /// adresse postale : jamais affichée publiquement, transmise au prestataire après paiement
+  address      String?
+  avatarUrl    String?
+  bio          String?
+  birthDate    DateTime?
+  languages    String   @default("fr") // codes séparés par des virgules
+  createdAt    DateTime @default(now())
+
+  // Vérifications (NONE | PENDING | VERIFIED | REJECTED)
+  idStatus      String  @default("NONE")
+  idFileUrl     String? // document privé
+  addressStatus String  @default("NONE")
+  bankStatus    String  @default("NONE")
+  ibanLast4     String?
+
+  /// le client accepte de partager son numéro avec le prestataire d'une mission confirmée
+  sharePhone    Boolean   @default(false)
+  /// Pass Sérénité actif jusqu'à cette date
+  serenityUntil DateTime?
+
+  // Profil prestataire
+  isProvider      Boolean @default(false)
+  headline        String?
+  serviceCommunes String  @default("") // communes desservies en plus du rayon
+  radiusKm        Int     @default(25)
+  /// déclaré organisme de services à la personne (ouvre le crédit d'impôt de 50 %)
+  sapDeclared     Boolean @default(false)
+  siret           String?
+  availableDays   String  @default("1,2,3,4,5,6") // 0 = dimanche
+  suspended       Boolean @default(false)
+
+  skills          Skill[]
+  jobs            Job[]          @relation("JobClient")
+  invitations     Job[]          @relation("JobInvited")
+  offers          Offer[]
+  clientBookings  Booking[]      @relation("BookingClient")
+  providerBookings Booking[]     @relation("BookingProvider")
+  messages        Message[]
+  reviewsWritten  Review[]       @relation("ReviewAuthor")
+  reviewsReceived Review[]       @relation("ReviewTarget")
+  notifications   Notification[]
+  disputes        Dispute[]
+  favorites       Favorite[]     @relation("FavoriteOwner")
+  favoritedBy     Favorite[]     @relation("FavoriteProvider")
+}
+
+model Skill {
+  id          String  @id @default(cuid())
+  userId      String
+  category    String
+  hourlyRate  Int // centimes
+  experience  Int     @default(0) // années
+  description String?
+  user        User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, category])
+}
+
+model Job {
+  id               String   @id @default(cuid())
+  clientId         String
+  invitedProviderId String?
+  category         String
+  subcategory      String?
+  title            String
+  description      String
+  answers          String   @default("{}") // JSON du formulaire intelligent
+  commune          String
+  /// adresse précise : révélée au prestataire seulement après paiement
+  address          String
+  date             String // AAAA-MM-JJ (heure de Cayenne)
+  timeSlot         String // MATIN | MIDI | APRES_MIDI | SOIR | FLEXIBLE
+  estimatedMinutes Int
+  helpers          Int      @default(1)
+  recurrence       String   @default("NONE") // NONE | WEEKLY | BIWEEKLY | MONTHLY
+  photos           String   @default("")
+  status           String   @default("OPEN") // OPEN | BOOKED | DONE | CANCELLED | EXPIRED
+  createdAt        DateTime @default(now())
+
+  client   User     @relation("JobClient", fields: [clientId], references: [id], onDelete: Cascade)
+  invited  User?    @relation("JobInvited", fields: [invitedProviderId], references: [id])
+  offers   Offer[]
+  bookings Booking[]
+
+  @@index([status, commune, category])
+}
+
+model Offer {
+  id           String   @id @default(cuid())
+  jobId        String
+  providerId   String
+  hourlyRate   Int
+  minutes      Int
+  travelFee    Int      @default(0)
+  materialsFee Int      @default(0)
+  message      String
+  status       String   @default("PENDING") // PENDING | ACCEPTED | DECLINED | WITHDRAWN
+  createdAt    DateTime @default(now())
+
+  job      Job       @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  provider User      @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  messages Message[]
+  booking  Booking?
+
+  @@unique([jobId, providerId])
+}
+
+model Booking {
+  id           String    @id @default(cuid())
+  jobId        String
+  offerId      String    @unique
+  clientId     String
+  providerId   String
+  startAt      DateTime
+  minutes      Int
+  hourlyRate   Int
+  labour       Int
+  travelFee    Int
+  materialsFee Int
+  subtotal     Int
+  clientFee    Int
+  commission   Int
+  total        Int
+  providerPayout Int
+  taxCredit    Int       @default(0)
+  // PENDING_PAYMENT | CONFIRMED | DONE_BY_PROVIDER | COMPLETED | DISPUTED | CANCELLED
+  status       String    @default("PENDING_PAYMENT")
+  paymentRef   String?
+  paidAt       DateTime?
+  providerDoneAt DateTime?
+  autoReleaseAt DateTime?
+  completedAt  DateTime?
+  payoutAt     DateTime?
+  cancelledAt  DateTime?
+  cancelledBy  String? // CLIENT | PROVIDER | ADMIN
+  refundAmount Int       @default(0)
+  compensation Int       @default(0)
+  noShow       Boolean   @default(false)
+  /// le client a choisi de partager son numéro pour cette mission
+  phoneShared  Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+
+  job      Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  offer    Offer    @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  client   User     @relation("BookingClient", fields: [clientId], references: [id], onDelete: Cascade)
+  provider User     @relation("BookingProvider", fields: [providerId], references: [id], onDelete: Cascade)
+  reviews  Review[]
+  dispute  Dispute?
+
+  @@index([status])
+}
+
+model Message {
+  id        String    @id @default(cuid())
+  offerId   String
+  senderId  String
+  body      String
+  masked    Boolean   @default(false)
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  offer  Offer @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  sender User  @relation(fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@index([offerId, createdAt])
+}
+
+model Review {
+  id          String   @id @default(cuid())
+  bookingId   String
+  authorId    String
+  targetId    String
+  rating      Int
+  punctuality Int?
+  quality     Int?
+  comment     String
+  publishedAt DateTime
+  createdAt   DateTime @default(now())
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  author  User    @relation("ReviewAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+  target  User    @relation("ReviewTarget", fields: [targetId], references: [id], onDelete: Cascade)
+
+  @@unique([bookingId, authorId])
+}
+
+model Dispute {
+  id               String    @id @default(cuid())
+  bookingId        String    @unique
+  openedById       String
+  reason           String // NO_SHOW | QUALITY | DAMAGE | INCOMPLETE | OTHER
+  description      String
+  photos           String    @default("")
+  providerResponse String?
+  status           String    @default("OPEN") // OPEN | RESOLVED
+  resolution       String? // REFUND_FULL | REFUND_PARTIAL | RELEASE
+  refundAmount     Int       @default(0)
+  adminNote        String?
+  deadlineAt       DateTime
+  resolvedAt       DateTime?
+  createdAt        DateTime  @default(now())
+
+  booking  Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  openedBy User    @relation(fields: [openedById], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  title     String
+  body      String
+  link      String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt])
+}
+
+model Favorite {
+  ownerId    String
+  providerId String
+  createdAt  DateTime @default(now())
+  owner      User     @relation("FavoriteOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  provider   User     @relation("FavoriteProvider", fields: [providerId], references: [id], onDelete: Cascade)
+
+  @@id([ownerId, providerId])
+}
