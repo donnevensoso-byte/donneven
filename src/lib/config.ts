@@ -4,6 +4,8 @@ export const APP_DESCRIPTION =
   "Zouti, c'est la location d'outils et de matériel entre particuliers en Guyane : débroussailleuse, nettoyeur haute pression, groupe électrogène, barnum, kayak… Louez près de chez vous ou gagnez de l'argent avec votre matériel.";
 /** Adresse de contact affichée sur le site et destinataire des signalements (à régler en production). */
 export const CONTACT_EMAIL = process.env.CONTACT_EMAIL?.trim() || "contact@zouti97.fr";
+export const INSTAGRAM_HANDLE = "zoutiguyane";
+export const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_HANDLE}/`;
 
 /** URL publique du site. Tolère une saisie sans protocole (« zouti97.fr ») : https:// est ajouté. */
 export function appUrl(): string {
