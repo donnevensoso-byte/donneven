@@ -11,7 +11,7 @@
   --color-brand-500: #12875f;
   --color-brand-600: var(--color-accent);
   --color-brand-700: var(--color-accent-strong);
-  --color-brand-800: #064330;
+  --color-brand-800: #052f22;
   --color-sun-100: var(--color-surface-sun);
   --color-sun-300: #ffb58f;
   --color-sun-400: var(--color-sun);
@@ -38,6 +38,9 @@
   h1, h2, h3 {
     @apply tracking-tight text-balance;
   }
+  h1 {
+    @apply font-black tracking-[-0.035em];
+  }
   /* Icônes Lucide : un trait fin et régulier partout. */
   .lucide {
     stroke-width: 1.75;
@@ -46,7 +49,7 @@
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
 }
 
 @utility btn-primary {
@@ -54,11 +57,11 @@
 }
 
 @utility btn-secondary {
-  @apply btn border border-line bg-white text-ink hover:bg-sand;
+  @apply btn border border-brand-700 bg-white text-brand-700 hover:bg-brand-50;
 }
 
 @utility btn-sun {
-  @apply btn bg-sun-400 text-ink hover:bg-sun-300;
+  @apply btn bg-sun-400 text-on-sun hover:bg-sun-300;
 }
 
 @utility btn-danger {
@@ -90,12 +93,12 @@
 }
 
 @utility chip {
-  @apply inline-flex items-center gap-1 rounded-full border border-line bg-white px-3 py-1 text-xs font-medium text-ink;
+  @apply inline-flex items-center gap-1 rounded-full border border-line bg-white px-3 py-1 text-xs font-semibold text-ink;
 }
 
 @layer components {
   .prose-zouti h2 {
-    @apply mt-8 mb-3 text-xl font-bold;
+    @apply mt-8 mb-3 text-xl font-extrabold text-brand-700;
   }
   .prose-zouti h3 {
     @apply mt-6 mb-2 text-base font-semibold;
@@ -124,4 +127,11 @@
 /* Liens de l'attribution de la carte : soulignés, repérables sans la couleur */
 .leaflet-container .leaflet-control-attribution a {
   text-decoration: underline;
+}
+
+/* Titres de page : Inter Black, vert forêt (hors couches pour l'emporter sur font-bold des pages). */
+main h1:not([class*="text-white"]) {
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  color: var(--color-accent-strong);
 }

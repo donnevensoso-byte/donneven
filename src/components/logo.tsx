@@ -12,7 +12,7 @@ export function Logo() {
   return (
     <span className="inline-flex items-center gap-2">
       <LogoMark />
-      <span className="text-xl font-extrabold tracking-tight text-brand-700">Zouti</span>
+      <span className="text-[22px] font-black tracking-[-0.03em] text-brand-700">Zouti</span>
     </span>
   );
 }

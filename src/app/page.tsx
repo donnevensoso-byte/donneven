@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarCheck, CalendarDays, Camera, Check, CircleCheck, Clock, FileText, Handshake, KeyRound, MessageCircle, Toolbox } from "lucide-react";
+import { CalendarCheck, CalendarDays, Camera, Check, CircleCheck, Clock, FileText, Handshake, KeyRound, MessageCircle, Plus, Toolbox } from "lucide-react";
 import { CommuneOptions } from "@/components/commune-select";
-import { ListingGrid } from "@/components/listing-card";
-import { EmptyState } from "@/components/ui";
+import { ListingCard } from "@/components/listing-card";
+import { EmptyState, imageUrl } from "@/components/ui";
+import { communeName } from "@/lib/guyane";
+import { formatEuros } from "@/lib/money";
 import { serviceFeePercent, stripeEnabled } from "@/lib/config";
 import { CATEGORIES } from "@/lib/guyane";
 import { countActiveListings, searchListings } from "@/lib/services/listings";
@@ -64,210 +66,237 @@ const faq = [
 ];
 
 export default async function HomePage() {
-  const [{ items: latest }, total] = await Promise.all([searchListings({ pageSize: 8 }), countActiveListings()]);
+  const [{ items: latest }, total] = await Promise.all([searchListings({ pageSize: 7 }), countActiveListings()]);
   const fee = serviceFeePercent();
+
+  const hero = latest.find((l) => l.coverImageId);
 
   return (
     <>
-      <section className="relative overflow-hidden bg-brand-700 text-white">
-        <div
-          aria-hidden
-          className="absolute inset-0 opacity-25"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 15% 20%, var(--color-sun) 0, transparent 35%), radial-gradient(circle at 85% 80%, var(--color-brand-500) 0, transparent 45%)",
-          }}
-        />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-7 sm:py-12 lg:py-10 lg:grid-cols-[1.35fr_1fr]">
+      <section className="bg-white">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 sm:py-16 lg:grid-cols-[1.25fr_1fr] lg:gap-14 lg:py-20">
           <div>
-            <p className="inline-flex rounded-full bg-white/10 px-3 py-1 text-xs font-semibold tracking-wide text-white uppercase">
-              Location entre voisins · Guyane
+            <p className="inline-flex rounded-full bg-brand-50 px-4 py-1.5 text-xs font-bold text-brand-700 sm:text-sm">
+              Location entre voisins · partout en Guyane
             </p>
-            <h1 className="mt-3 max-w-2xl text-2xl leading-tight font-extrabold sm:mt-4 sm:text-5xl">
-              Louez le matériel de vos voisins, sans payer pour poser une question.
-            </h1>
-            <p className="mt-3 max-w-xl text-sm text-white/90 sm:mt-4 sm:text-lg">
+            <h1 className="mt-5 max-w-2xl text-[44px] leading-[0.92] sm:text-7xl lg:text-[84px]">Louez le matériel de vos voisins.</h1>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-xl">
               Débroussailleuse, karcher, groupe électrogène, kayak… Écrivez gratuitement au propriétaire, réglez en main propre :
               zéro commission.
             </p>
-            <form action="/recherche" className="mt-5 grid max-w-2xl gap-2 rounded-2xl sm:mt-8 bg-white p-2 text-ink shadow-xl sm:grid-cols-[1fr_200px_auto]" role="search">
+            <form
+              action="/recherche"
+              className="mt-7 grid max-w-2xl gap-2 rounded-3xl border border-line bg-white p-2 sm:grid-cols-[1fr_190px_auto] sm:rounded-full"
+              role="search"
+            >
               <label className="sr-only" htmlFor="hero-q">Quel outil cherchez-vous ?</label>
-              <input id="hero-q" name="q" type="search" placeholder="Quel outil cherchez-vous ?" className="input border-0 bg-sand" />
+              <input id="hero-q" name="q" type="search" placeholder="Quel outil cherchez-vous ?" className="input rounded-full border-0 bg-transparent pl-5 focus:ring-0" />
               <label className="sr-only" htmlFor="hero-commune">Commune</label>
-              <select id="hero-commune" name="commune" className="input border-0 bg-sand" defaultValue="">
+              <select id="hero-commune" name="commune" className="input rounded-full border-0 bg-transparent sm:border-l sm:rounded-none sm:border-line" defaultValue="">
                 <option value="">Toute la Guyane</option>
                 <CommuneOptions />
               </select>
-              <button type="submit" className="btn-sun py-3">Trouver</button>
+              <button type="submit" className="btn-primary px-7 py-3 text-base">Trouver</button>
             </form>
-            <p className="mt-3 text-sm text-white/80 sm:mt-4">
-              {total > 0 ? `${total} annonce${total > 1 ? "s" : ""} en ligne en Guyane` : "Zouti démarre : soyez parmi les premiers à proposer votre matériel."}
-            </p>
+            <ul className="mt-6 flex flex-wrap gap-x-7 gap-y-2 text-sm text-muted">
+              <li>
+                <strong className="mr-1 text-xl font-black text-brand-700">{total}</strong>
+                {total > 1 ? "annonces en ligne" : "annonce en ligne"}
+              </li>
+              <li><strong className="mr-1 text-xl font-black text-brand-700">22</strong>communes</li>
+              <li><strong className="mr-1 text-xl font-black text-brand-700">0 %</strong>de commission en main propre</li>
+            </ul>
           </div>
-          <div className="mx-auto hidden w-56 overflow-hidden rounded-[2rem] border-8 border-ink/80 bg-white shadow-2xl lg:block">
-            <Image
-              src="/landing/reservation-mobile.webp"
-              alt="Une réservation sur Zouti : statut confirmé, code de remise à 4 chiffres à montrer au propriétaire"
-              width={390}
-              height={820}
-              priority
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 pt-6 pb-8 sm:pt-10" aria-labelledby="annonces">
-        <div className="mb-4 flex items-end justify-between">
-          <h2 id="annonces" className="text-xl font-bold sm:text-2xl">Dernières annonces</h2>
-          <Link href="/recherche" className="text-sm font-semibold text-brand-600 underline hover:no-underline">Tout voir</Link>
-        </div>
-        {latest.length > 0 ? (
-          <ListingGrid listings={latest} />
-        ) : (
-          <EmptyState icon={<Toolbox />} title="Aucune annonce pour l'instant" action={{ href: "/annonces/nouvelle", label: "Publier la première annonce" }}>
-            Zouti démarre : proposez votre matériel et lancez l&apos;entraide dans votre quartier.
-          </EmptyState>
-        )}
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 pb-8">
-        <h2 className="text-xl font-bold sm:text-2xl">Parcourir par catégorie</h2>
-        <ul className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-7">
-          {CATEGORIES.filter((c) => c.slug !== "autre").map((c) => (
-            <li key={c.slug}>
-              <Link
-                href={`/location-outils/${c.slug}`}
-                className="card flex h-full flex-col items-center gap-1.5 px-2 py-4 text-center text-xs font-medium hover:border-brand-200 hover:bg-brand-50 sm:text-sm"
-              >
-                <span className="inline-flex size-11 items-center justify-center rounded-full bg-brand-50 text-brand-700">
-                  <CategoryIcon slug={c.slug} className="size-6" />
+          {hero ? (
+            <Link href={`/annonces/${hero.id}`} className="group relative hidden overflow-hidden rounded-[28px] lg:block">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={imageUrl(hero.coverImageId!)} alt={hero.title} className="h-[480px] w-full object-cover" />
+              <span className="absolute inset-x-5 bottom-5 flex items-center justify-between gap-3 rounded-2xl bg-white px-5 py-4">
+                <span className="min-w-0">
+                  <span className="block truncate font-extrabold">{hero.title}</span>
+                  <span className="block truncate text-sm text-muted">{communeName(hero.commune)}</span>
                 </span>
-                {c.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 py-4" aria-labelledby="comment">
-        <h2 id="comment" className="text-xl font-bold sm:text-2xl">Comment ça marche</h2>
-        <ol className="mt-6 grid gap-4 sm:grid-cols-3">
-          {steps.map((s, i) => (
-            <li key={s.title} className="card p-5">
-              <span className="inline-flex size-12 items-center justify-center rounded-xl bg-brand-50 text-brand-700 [&>svg]:size-6" aria-hidden>
-                {s.icon}
+                <span className="shrink-0 rounded-full bg-brand-700 px-4 py-2 font-extrabold text-white">{formatEuros(hero.dayPrice)} / jour</span>
               </span>
-              <h3 className="mt-3 font-semibold">
-                {i + 1}. {s.title}
-              </h3>
-              <p className="mt-1 text-sm text-muted">{s.text}</p>
-            </li>
-          ))}
-        </ol>
+            </Link>
+          ) : (
+            <div className="mx-auto hidden w-56 overflow-hidden rounded-[2rem] border-8 border-ink/80 bg-white lg:block">
+              <Image
+                src="/landing/reservation-mobile.webp"
+                alt="Une réservation sur Zouti : statut confirmé, code de remise à 4 chiffres à montrer au propriétaire"
+                width={390}
+                height={820}
+                priority
+              />
+            </div>
+          )}
+        </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pt-12" aria-labelledby="probleme">
-        <h2 id="probleme" className="text-xl font-bold sm:text-2xl">Louer du matériel, ça devrait être simple</h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+      <section className="bg-[#eef6f1]" aria-labelledby="annonces">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <h2 id="annonces" className="text-3xl font-black tracking-[-0.04em] text-brand-700 sm:text-5xl">Dernières annonces</h2>
+            <Link href="/recherche" className="text-sm font-bold text-brand-700 underline underline-offset-4 hover:no-underline sm:text-base">Tout voir</Link>
+          </div>
+          {latest.length > 0 ? (
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+              {latest.map((l, i) => (
+                <ListingCard key={l.id} listing={l} priority={i < 4} />
+              ))}
+              <Link
+                href="/annonces/nouvelle"
+                className="flex min-h-56 flex-col justify-center gap-3 rounded-card border-2 border-dashed border-brand-200 p-5 text-brand-700 hover:bg-white/60 sm:p-7"
+              >
+                <span className="inline-flex size-12 items-center justify-center rounded-full bg-brand-700 text-white"><Plus className="size-6" aria-hidden /></span>
+                <span className="text-xl leading-tight font-black tracking-[-0.02em] sm:text-2xl">Votre annonce ici</span>
+                <span className="text-sm text-muted">Publiez gratuitement votre matériel en 2 minutes.</span>
+              </Link>
+            </div>
+          ) : (
+            <EmptyState icon={<Toolbox />} title="Aucune annonce pour l'instant" action={{ href: "/annonces/nouvelle", label: "Publier la première annonce" }}>
+              Zouti démarre : proposez votre matériel et lancez l&apos;entraide dans votre quartier.
+            </EmptyState>
+          )}
+          <h2 className="sr-only">Parcourir par catégorie</h2>
+          <ul className="mt-8 flex flex-wrap gap-2">
+            {CATEGORIES.filter((c) => c.slug !== "autre").map((c) => (
+              <li key={c.slug}>
+                <Link
+                  href={`/location-outils/${c.slug}`}
+                  className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2.5 text-sm font-semibold hover:border-brand-200 hover:bg-brand-50"
+                >
+                  <CategoryIcon slug={c.slug} className="size-4 text-brand-700" />
+                  {c.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="bg-brand-700 text-white" aria-labelledby="comment">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:py-20">
+          <h2 id="comment" className="max-w-3xl text-4xl leading-[0.95] font-black tracking-[-0.045em] sm:text-6xl">
+            Louer, c&apos;est simple comme <span className="text-sun-400">un message.</span>
+          </h2>
+          <ol className="mt-10 grid gap-4 sm:grid-cols-3 sm:gap-5">
+            {steps.map((s, i) => (
+              <li key={s.title} className="rounded-[28px] bg-[#0b5a40] p-6 sm:p-8">
+                <span className="text-5xl leading-none font-black tracking-[-0.05em] text-brand-200" aria-hidden>{i + 1}</span>
+                <h3 className="mt-4 text-xl font-extrabold">{s.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-white/85">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pt-14 sm:pt-20" aria-labelledby="probleme">
+        <h2 id="probleme" className="text-3xl font-black tracking-[-0.04em] text-brand-700 sm:text-5xl">Louer du matériel, ça devrait être simple</h2>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {problems.map((p) => (
-            <div key={p.title} className="card p-5">
-              <h3 className="font-semibold">{p.title}</h3>
-              <p className="mt-1 text-sm text-muted">{p.text}</p>
+            <div key={p.title} className="rounded-card border border-line bg-white p-6">
+              <h3 className="text-lg font-extrabold">{p.title}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">{p.text}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-12" aria-labelledby="atouts">
-        <h2 id="atouts" className="text-xl font-bold sm:text-2xl">Ce que Zouti fait autrement</h2>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:py-20" aria-labelledby="atouts">
+        <h2 id="atouts" className="text-3xl font-black tracking-[-0.04em] text-brand-700 sm:text-5xl">Ce que Zouti fait autrement</h2>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f) => (
-            <li key={f.title} className="card p-5">
-              <span className="inline-flex h-10 min-w-10 items-center justify-center rounded-xl bg-brand-50 px-2 text-lg font-bold text-brand-700 [&>svg]:size-5" aria-hidden>
+            <li key={f.title} className="rounded-card border border-line bg-white p-6">
+              <span className="inline-flex h-11 min-w-11 items-center justify-center rounded-full bg-brand-50 px-2 text-lg font-black text-brand-700 [&>svg]:size-5" aria-hidden>
                 {f.icon}
               </span>
-              <h3 className="mt-3 font-semibold">{f.title}</h3>
-              <p className="mt-1 text-sm text-muted">{f.text}</p>
+              <h3 className="mt-4 text-lg font-extrabold">{f.title}</h3>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{f.text}</p>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-8" aria-labelledby="tarifs-titre" id="tarifs">
-        <h2 id="tarifs-titre" className="text-xl font-bold sm:text-2xl">Combien ça coûte</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          <div className="card p-5">
-            <h3 className="font-semibold">Pour louer ou proposer</h3>
-            <p className="mt-2 text-3xl font-extrabold">0 €</p>
-            <ul className="mt-3 space-y-1.5 text-sm text-muted">
-              <li className="flex gap-2"><Check className="mt-0.5 size-4 text-brand-600" aria-hidden /> Annonces gratuites, sans limite</li>
-              <li className="flex gap-2"><Check className="mt-0.5 size-4 text-brand-600" aria-hidden /> Messagerie gratuite avant toute demande</li>
-              <li className="flex gap-2"><Check className="mt-0.5 size-4 text-brand-600" aria-hidden /> Règlement en main propre : aucune commission</li>
-              <li className="flex gap-2"><Check className="mt-0.5 size-4 text-brand-600" aria-hidden /> Contrat et état des lieux en photos inclus</li>
-            </ul>
-          </div>
-          <div className="card p-5">
-            <h3 className="font-semibold">Paiement par carte (au choix du propriétaire)</h3>
-            <p className="mt-2 text-3xl font-extrabold">{fee} %</p>
-            <p className="text-sm text-muted">de frais de service, payés par le locataire, sans frais fixes</p>
-            <ul className="mt-3 space-y-1.5 text-sm text-muted">
-              <li className="flex gap-2"><Check className="mt-0.5 size-4 text-brand-600" aria-hidden /> Débit seulement si le propriétaire accepte</li>
-              <li className="flex gap-2"><Check className="mt-0.5 size-4 text-brand-600" aria-hidden /> Remboursement intégral si l&apos;annulation est faite à temps</li>
-              <li className="flex gap-2"><Check className="mt-0.5 size-4 text-brand-600" aria-hidden /> Virement au propriétaire dès la remise, sans frais de retrait</li>
-            </ul>
-            {!stripeEnabled() && <p className="mt-3 text-xs text-muted">Bientôt disponible : aujourd&apos;hui, tout se règle en main propre.</p>}
-          </div>
-          <div className="card p-5">
-            <h3 className="font-semibold">Exemple : débroussailleuse à 25 € le week-end</h3>
-            <dl className="mt-3 space-y-1.5 text-sm">
-              <div className="flex justify-between">
-                <dt className="text-muted">En main propre</dt>
-                <dd className="font-semibold">25,00 €</dd>
+      <section className="bg-[#eef6f1]" aria-labelledby="tarifs-titre" id="tarifs">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:py-20">
+          <h2 id="tarifs-titre" className="text-3xl font-black tracking-[-0.04em] text-brand-700 sm:text-5xl">Combien ça coûte</h2>
+          <div className="mt-8 grid gap-4 md:grid-cols-2 md:gap-5">
+            <div className="rounded-[28px] bg-white p-7 sm:p-9">
+              <h3 className="text-sm font-bold text-muted">Pour louer ou proposer</h3>
+              <p className="mt-3 text-6xl leading-none font-black tracking-[-0.05em] text-brand-700 sm:text-7xl">0 €</p>
+              <ul className="mt-5 space-y-2 text-[15px]">
+                <li className="flex gap-2"><Check className="mt-0.5 size-5 text-brand-600" aria-hidden /> Annonces gratuites, sans limite</li>
+                <li className="flex gap-2"><Check className="mt-0.5 size-5 text-brand-600" aria-hidden /> Messagerie gratuite avant toute demande</li>
+                <li className="flex gap-2"><Check className="mt-0.5 size-5 text-brand-600" aria-hidden /> Règlement en main propre : aucune commission</li>
+                <li className="flex gap-2"><Check className="mt-0.5 size-5 text-brand-600" aria-hidden /> Contrat et état des lieux en photos inclus</li>
+              </ul>
+            </div>
+            <div className="rounded-[28px] bg-white p-7 sm:p-9">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-sm font-bold text-muted">Paiement par carte (au choix du propriétaire)</h3>
+                {!stripeEnabled() && <span className="rounded-full bg-sun-100 px-3 py-1 text-xs font-bold text-sun-600">Bientôt</span>}
               </div>
-              <div className="flex justify-between">
-                <dt className="text-muted">Par carte</dt>
-                <dd className="font-semibold">{(25 * (1 + fee / 100)).toFixed(2).replace(".", ",")} €</dd>
-              </div>
-              <div className="flex justify-between">
-                <dt className="text-muted">Reçu par le propriétaire</dt>
-                <dd className="font-semibold">25,00 €</dd>
-              </div>
-            </dl>
+              <p className="mt-3 text-6xl leading-none font-black tracking-[-0.05em] text-brand-700 sm:text-7xl">{fee} %</p>
+              <p className="mt-3 text-[15px] text-muted">
+                de frais de service, payés par le locataire, sans frais fixes. Débit seulement si le propriétaire accepte, remboursement
+                intégral si l&apos;annulation est faite à temps.
+              </p>
+              <dl className="mt-5 grid grid-cols-3 gap-3 border-t border-line pt-5 text-sm">
+                <div>
+                  <dt className="text-muted">En main propre</dt>
+                  <dd className="mt-1 text-lg font-extrabold">25,00 €</dd>
+                </div>
+                <div>
+                  <dt className="text-muted">Par carte</dt>
+                  <dd className="mt-1 text-lg font-extrabold">{(25 * (1 + fee / 100)).toFixed(2).replace(".", ",")} €</dd>
+                </div>
+                <div>
+                  <dt className="text-muted">Reçu par le propriétaire</dt>
+                  <dd className="mt-1 text-lg font-extrabold">25,00 €</dd>
+                </div>
+              </dl>
+              {!stripeEnabled() && <p className="mt-4 text-xs text-muted">Aujourd&apos;hui, tout se règle en main propre. Exemple : débroussailleuse à 25 € le week-end.</p>}
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-3xl px-4 py-12" aria-labelledby="questions">
-        <h2 id="questions" className="text-xl font-bold sm:text-2xl">Vos questions</h2>
-        <div className="mt-4 divide-y divide-line rounded-card border border-line bg-surface">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:py-20">
+        <div className="flex flex-col items-start justify-between gap-8 rounded-[28px] bg-brand-700 p-7 text-white sm:p-12 lg:flex-row lg:items-center lg:p-16">
+          <div className="max-w-2xl">
+            <h2 className="text-3xl leading-[0.95] font-black tracking-[-0.045em] sm:text-5xl">Votre matériel dort au fond du carbet&nbsp;?</h2>
+            <p className="mt-4 text-base leading-relaxed text-white/85 sm:text-lg">
+              Une débroussailleuse louée 25 € trois week-ends par mois, c&apos;est 75 € pour vous, sans commission. Vous acceptez qui vous
+              voulez, quand vous voulez.
+            </p>
+            <ul className="mt-5 flex flex-wrap gap-2 text-sm font-semibold">
+              <li className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5"><CircleCheck className="size-4" aria-hidden /> Annonce gratuite</li>
+              <li className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5"><Camera className="size-4" aria-hidden /> Photos datées</li>
+              <li className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5"><FileText className="size-4" aria-hidden /> Contrat en ligne</li>
+            </ul>
+          </div>
+          <Link href="/annonces/nouvelle" className="btn-sun shrink-0 px-7 py-4 text-base font-extrabold">Proposer un outil gratuitement</Link>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-4 pb-6" aria-labelledby="questions">
+        <h2 id="questions" className="text-3xl font-black tracking-[-0.04em] text-brand-700 sm:text-5xl">Vos questions</h2>
+        <div className="mt-6 divide-y divide-line border-y border-line">
           {faq.map((item) => (
-            <details key={item.q} className="group p-4">
-              <summary className="cursor-pointer font-semibold">{item.q}</summary>
-              <p className="mt-2 text-sm text-muted">{item.a}</p>
+            <details key={item.q} className="group py-1">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-base font-bold sm:text-lg [&::-webkit-details-marker]:hidden">
+                {item.q}
+                <Plus className="size-5 shrink-0 text-brand-600 transition-transform group-open:rotate-45" aria-hidden />
+              </summary>
+              <p className="pb-4 text-[15px] leading-relaxed text-muted">{item.a}</p>
             </details>
           ))}
         </div>
-        <p className="mt-3 text-sm">
-          <Link href="/faq" className="text-brand-600 underline hover:no-underline">Toutes les questions</Link>
+        <p className="mt-4 text-sm">
+          <Link href="/faq" className="font-bold text-brand-700 underline underline-offset-4 hover:no-underline">Toutes les questions</Link>
         </p>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 pb-12">
-        <div className="grid items-center gap-6 overflow-hidden rounded-3xl bg-sun-400 p-6 sm:grid-cols-[1.4fr_1fr] sm:p-10">
-          <div>
-            <h2 className="text-2xl font-extrabold sm:text-3xl">Votre matériel dort au fond du carbet&nbsp;?</h2>
-            <p className="mt-3 max-w-lg text-ink">
-              Une débroussailleuse louée 25 € trois week-ends par mois, c&apos;est 75 € pour vous, sans commission. Vous acceptez
-              qui vous voulez, quand vous voulez.
-            </p>
-            <Link href="/annonces/nouvelle" className="btn mt-5 bg-ink text-white hover:bg-ink/85">Proposer un outil gratuitement</Link>
-          </div>
-          <ul className="space-y-3 text-sm font-medium">
-            <li className="flex items-center gap-3 rounded-2xl bg-white/80 p-4"><CircleCheck className="size-5 text-brand-700" aria-hidden /> Annonce gratuite, sans engagement</li>
-            <li className="flex items-center gap-3 rounded-2xl bg-white/80 p-4"><Camera className="size-5 text-brand-700" aria-hidden /> Photos datées à la remise et au retour</li>
-            <li className="flex items-center gap-3 rounded-2xl bg-white/80 p-4"><FileText className="size-5 text-brand-700" aria-hidden /> Contrat de location accepté en ligne</li>
-          </ul>
-        </div>
       </section>
     </>
   );

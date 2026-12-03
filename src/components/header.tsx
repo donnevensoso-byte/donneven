@@ -24,7 +24,7 @@ export async function Header() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur print:hidden">
-        <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4">
+        <div className="mx-auto flex h-[72px] max-w-6xl items-center gap-4 px-4">
           <Link href="/" className="shrink-0" aria-label="Zouti, accueil">
             <Logo />
           </Link>
@@ -37,20 +37,20 @@ export async function Header() {
               name="q"
               type="search"
               placeholder="Débroussailleuse, karcher, groupe électrogène…"
-              className="input max-w-md rounded-full bg-sand py-2"
+              className="input max-w-md rounded-full border-line py-2.5 pl-5"
             />
           </form>
-          <nav className="ml-auto flex items-center gap-1 text-sm font-medium" aria-label="Compte">
+          <nav className="ml-auto flex items-center gap-1.5 text-sm font-semibold" aria-label="Compte">
             <Link href="/annonces/nouvelle" className="btn-sun hidden md:inline-flex">
               Proposer un outil
             </Link>
             {user ? (
               <>
-                <Link href="/messages" className="btn-ghost hidden md:inline-flex">
+                <Link href="/messages" className="btn-ghost hidden text-ink md:inline-flex">
                   Messages
                   <CountBadge n={unreadMessages} />
                 </Link>
-                <Link href="/reservations" className="btn-ghost hidden md:inline-flex">
+                <Link href="/reservations" className="btn-ghost hidden text-ink md:inline-flex">
                   Réservations
                   <CountBadge n={pendingRequests} />
                 </Link>
@@ -65,10 +65,10 @@ export async function Header() {
               </>
             ) : (
               <>
-                <Link href="/connexion" className="btn-ghost">
-                  Connexion
+                <Link href="/connexion" className="btn-secondary">
+                  Se connecter
                 </Link>
-                <Link href="/inscription" className="btn-primary hidden sm:inline-flex">
+                <Link href="/inscription" className="btn-ghost hidden text-ink lg:inline-flex">
                   Inscription
                 </Link>
               </>
