@@ -23,14 +23,14 @@ export default function GuaranteesPage() {
   return (
     <div className="container-app max-w-4xl py-10">
       <h1 className="heading text-4xl">Nos garanties</h1>
-      <p className="mt-2 text-slate-600">Nous avons étudié les retours des clients et des prestataires des plateformes existantes. Voici, point par point, ce que {APP_NAME} fait différemment.</p>
+      <p className="mt-2 text-graphite">Nous avons étudié les retours des clients et des prestataires des plateformes existantes. Voici, point par point, ce que {APP_NAME} fait différemment.</p>
       <div className="mt-8 space-y-3">
         {ITEMS.map(([problem, title, text]) => (
           <div key={title} className="card grid gap-2 p-5 sm:grid-cols-[220px_1fr]">
-            <p className="text-sm text-slate-500"><span className="font-semibold">Problème fréquent :</span><br />{problem}</p>
+            <p className="text-sm text-fumee"><span className="font-semibold">Problème fréquent :</span><br />{problem}</p>
             <div>
-              <h2 className="font-semibold text-encre">{title}</h2>
-              <p className="text-sm text-slate-700">{text}</p>
+              <h2 className="font-semibold text-carbon">{title}</h2>
+              <p className="text-sm text-ardoise">{text}</p>
             </div>
           </div>
         ))}

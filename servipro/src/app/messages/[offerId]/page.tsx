@@ -32,12 +32,12 @@ export default async function ThreadPage({ params, searchParams }: { params: Pro
   return (
     <div className="container-app flex max-w-3xl flex-col py-6">
       <AutoRefresh seconds={10} />
-      <div className="flex items-center gap-3 border-b border-slate-200 pb-4">
+      <div className="flex items-center gap-3 border-b border-brume pb-4">
         <Link href="/messages" className="btn-ghost px-2" aria-label="Retour"><ChevronLeft className="h-5 w-5" /></Link>
         <Avatar user={other} size={44} />
         <div className="min-w-0 flex-1">
           <p className="font-semibold">{other.firstName} {other.lastName[0]}.</p>
-          <Link href={`/demandes/${offer.jobId}`} className="block truncate text-xs text-brand-700 hover:underline">{offer.job.title}</Link>
+          <Link href={`/demandes/${offer.jobId}`} className="block truncate text-xs text-vert-texte hover:underline">{offer.job.title}</Link>
         </div>
         {offer.booking && offer.booking.status !== "CANCELLED" ? (
           <Link href={`/reservations/${offer.booking.id}`} className="btn-outline text-xs">Réservation</Link>
@@ -49,26 +49,26 @@ export default async function ThreadPage({ params, searchParams }: { params: Pro
           )
         )}
       </div>
-      {erreur && <p className="mt-3 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{erreur}</p>}
+      {erreur && <p className="mt-3 rounded-xl bg-alerte-50 px-4 py-3 text-sm text-alerte-700">{erreur}</p>}
 
-      <p className="mx-auto mt-4 flex max-w-md items-center gap-2 rounded-xl bg-brand-50 px-3 py-2 text-center text-xs text-brand-900">
+      <p className="mx-auto mt-4 flex max-w-md items-center gap-2 rounded-xl bg-voile px-3 py-2 text-center text-xs text-carbon">
         <ShieldCheck className="h-4 w-4 shrink-0" />
         Restez sur {APP_NAME} : vos paiements, vos avis et nos garanties ne s&apos;appliquent qu&apos;aux missions réservées ici.
       </p>
 
       <div className="mt-4 space-y-3">
-        <div className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-3 text-center text-sm">
-          <p className="text-xs text-slate-500">Offre de {offer.provider.firstName}</p>
+        <div className="mx-auto max-w-md rounded-2xl border border-brume bg-white p-3 text-center text-sm">
+          <p className="text-xs text-fumee">Offre de {offer.provider.firstName}</p>
           <p className="font-semibold">{euros(offer.hourlyRate)}/h · {(offer.minutes / 60).toString().replace(".", ",")} h{offer.travelFee ? ` · déplacement ${euros(offer.travelFee)}` : ""}</p>
-          <p className="mt-1 text-slate-600">{offer.message}</p>
+          <p className="mt-1 text-graphite">{offer.message}</p>
         </div>
         {offer.messages.map((m) => {
           const mine = m.senderId === user.id;
           return (
             <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
-              <div className={`max-w-[80%] rounded-2xl px-4 py-2 text-sm ${mine ? "rounded-br-sm bg-brand-600 text-white" : "rounded-bl-sm bg-white shadow-sm"}`}>
+              <div className={`max-w-[80%] rounded-2xl px-4 py-2 text-sm ${Date.now() - m.createdAt.getTime() < 20_000 ? `bulle-nouvelle ${mine ? "origin-bottom-right" : "origin-bottom-left"}` : ""} ${mine ? "rounded-br-sm bg-carbon text-white" : "rounded-bl-sm bg-white shadow-sm"}`}>
                 <p className="whitespace-pre-line">{m.body}</p>
-                <p className={`mt-1 text-[10px] ${mine ? "text-brand-100" : "text-slate-400"}`}>
+                <p className={`mt-1 text-[10px] ${mine ? "text-white/75" : "text-fumee"}`}>
                   {formatDateTime(m.createdAt)}{m.masked ? " · coordonnées masquées" : ""}
                 </p>
               </div>
@@ -76,7 +76,7 @@ export default async function ThreadPage({ params, searchParams }: { params: Pro
           );
         })}
       </div>
-      <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom,0px))] mt-6 bg-fond py-3 md:bottom-0">
+      <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom,0px))] mt-6 bg-papier py-3 md:bottom-0">
         <MessageForm offerId={offer.id} />
       </div>
     </div>

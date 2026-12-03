@@ -81,7 +81,8 @@ Les données de démo comprennent 18 prestataires répartis sur la Guyane (Saint
 
 - **Next.js 16** (App Router, Server Components, Server Actions), **React 19** et **TypeScript**
 - **Prisma 6** : SQLite en local. Passez `provider` à `postgresql` dans `prisma/schema.prisma` pour la production.
-- **Tailwind CSS 4** (palette bleu marine : `marine` #0B1F3A, `brand` #1D4ED8, `ciel` #7DD3FC, fond #F8FAFC), police **Inter**, icônes **Lucide**
+- **Tailwind CSS 4**, design system dans [`DESIGN.md`](DESIGN.md) : neutres carbone et graphite, un seul vert (`#1dbf73`), scènes sombres `carbon` et `foret`, police **Inter** (titres ultra-légers à 280), icônes **Lucide**
+- **Animations** en CSS pur, sans bibliothèque : entrée en cascade et apparitions au défilement sur l'accueil, menu, étapes de l'assistant, volets dépliables, nouveaux messages, retour à l'appui. Courbes `--ease-out` / `--ease-in-out` dans `globals.css`, mode « mouvement réduit » respecté
 - Authentification maison : mots de passe hachés avec bcrypt, session JWT dans un cookie `httpOnly`
 - **Stripe Checkout** et webhook `/api/stripe/webhook`, activés dès que `STRIPE_SECRET_KEY` est défini
 

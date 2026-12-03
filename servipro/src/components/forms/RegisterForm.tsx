@@ -18,8 +18,8 @@ export function RegisterForm({ suite, role = "client" }: { suite?: string; role?
           ["client", "Trouver de l'aide"],
           ["prestataire", "Proposer mes services"],
         ].map(([value, label]) => (
-          <label key={value} className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:font-semibold">
-            <input type="radio" name="role" value={value} defaultChecked={role === value} className="accent-brand-600" />
+          <label key={value} className="flex cursor-pointer items-center gap-2 rounded-xl border border-brouillard bg-white px-3 py-2.5 text-sm has-[:checked]:border-vert has-[:checked]:bg-voile has-[:checked]:font-semibold">
+            <input type="radio" name="role" value={value} defaultChecked={role === value} className="accent-vert" />
             {label}
           </label>
         ))}
@@ -44,11 +44,11 @@ export function RegisterForm({ suite, role = "client" }: { suite?: string; role?
       <label className="block">
         <span className="label">Mot de passe</span>
         <input type="password" name="password" required minLength={8} autoComplete="new-password" className="input" />
-        <span className="mt-1 block text-xs text-slate-500">8 caractères minimum. Votre numéro n&apos;est jamais affiché publiquement.</span>
+        <span className="mt-1 block text-xs text-fumee">8 caractères minimum. Votre numéro n&apos;est jamais affiché publiquement.</span>
       </label>
       <label className="flex items-start gap-2 text-sm">
-        <input type="checkbox" name="cgu" required className="mt-1 accent-brand-600" />
-        <span>J&apos;accepte les <Link href="/cgu" className="text-brand-700 underline" target="_blank">conditions générales</Link> et la politique de confidentialité.</span>
+        <input type="checkbox" name="cgu" required className="mt-1 accent-vert" />
+        <span>J&apos;accepte les <Link href="/cgu" className="text-vert-texte underline" target="_blank">conditions générales</Link> et la politique de confidentialité.</span>
       </label>
       <FormMessage state={state} />
       <SubmitButton className="btn-primary w-full py-3" pendingLabel="Création…">Créer mon compte</SubmitButton>

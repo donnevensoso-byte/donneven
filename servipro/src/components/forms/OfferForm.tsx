@@ -51,7 +51,7 @@ export function OfferForm(props: {
           <input name="materialsFee" inputMode="decimal" className="input" value={materials} onChange={(ev) => setMaterials(ev.target.value)} />
         </label>
       </div>
-      {tooLow && <p className="text-sm text-red-600">Tarif minimum : {euros(props.minHourly)}/h.</p>}
+      {tooLow && <p className="text-sm text-alerte-600">Tarif minimum : {euros(props.minHourly)}/h.</p>}
       <label className="block">
         <span className="label">Message au client</span>
         <textarea
@@ -62,11 +62,11 @@ export function OfferForm(props: {
           required
           minLength={10}
         />
-        <span className="mt-1 block text-xs text-slate-500">Les numéros et e-mails sont masqués automatiquement : échangez via la messagerie {APP_NAME}.</span>
+        <span className="mt-1 block text-xs text-fumee">Les numéros et e-mails sont masqués automatiquement : échangez via la messagerie {APP_NAME}.</span>
       </label>
-      <div className="rounded-xl bg-slate-50 p-3">
+      <div className="rounded-xl bg-voile p-3">
         <PriceBreakdown q={q2} view="provider" />
-        <p className="mt-2 text-xs text-slate-500">Le client verra le prix total (frais de service de 8 % en plus, à sa charge).</p>
+        <p className="mt-2 text-xs text-fumee">Le client verra le prix total (frais de service de 8 % en plus, à sa charge).</p>
       </div>
       <FormMessage state={state} />
       <SubmitButton className="btn-primary w-full py-3" disabled={tooLow} pendingLabel="Envoi…">{e ? "Mettre à jour mon offre" : "Envoyer mon offre"}</SubmitButton>

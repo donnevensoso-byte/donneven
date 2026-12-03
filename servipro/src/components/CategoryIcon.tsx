@@ -11,7 +11,7 @@ export function CategoryIcon({ category, className = "h-5 w-5" }: { category: st
 export function CategoryBadge({ category, size = 44 }: { category: string; size?: number }) {
   const c = getCategory(category);
   return (
-    <span style={{ width: size, height: size }} className={`inline-flex shrink-0 items-center justify-center rounded-2xl ${c?.tone ?? "bg-slate-100"}`}>
+    <span style={{ width: size, height: size }} className={`inline-flex shrink-0 items-center justify-center rounded-2xl ${c?.tone ?? "bg-voile"}`}>
       <CategoryIcon category={category} className="h-1/2 w-1/2" />
     </span>
   );

@@ -42,7 +42,7 @@ export default async function MyRequestsPage() {
       <section>
         <h2 className="heading mb-3 text-xl">Demandes en ligne ({jobs.length})</h2>
         <div className="space-y-2">
-          {jobs.length === 0 && <p className="card p-6 text-center text-sm text-slate-500">Aucune demande en cours.</p>}
+          {jobs.length === 0 && <p className="card p-6 text-center text-sm text-fumee">Aucune demande en cours.</p>}
           {jobs.map((j) => <JobCard key={j.id} job={j} />)}
         </div>
       </section>
@@ -62,11 +62,11 @@ function BookingList({ title, items, highlight }: { title: string; items: B[]; h
       <ul className="space-y-2">
         {items.map((b) => (
           <li key={b.id}>
-            <Link href={`/reservations/${b.id}`} className={`card flex items-center gap-3 p-3 hover:bg-slate-50 ${highlight ? "border-brand-300 bg-brand-50" : ""}`}>
+            <Link href={`/reservations/${b.id}`} className={`card flex items-center gap-3 p-3 hover:bg-voile ${highlight ? "border-vert bg-voile" : ""}`}>
               <Avatar user={b.provider} size={44} />
               <div className="min-w-0 flex-1">
-                <p className="flex items-center gap-1.5 font-semibold"><CategoryIcon category={b.job.category} className="h-4 w-4 text-slate-500" />{b.job.title}</p>
-                <p className="text-sm text-slate-500">{b.provider.firstName} {b.provider.lastName[0]}. · {formatDateTime(b.startAt)}</p>
+                <p className="flex items-center gap-1.5 font-semibold"><CategoryIcon category={b.job.category} className="h-4 w-4 text-fumee" />{b.job.title}</p>
+                <p className="text-sm text-fumee">{b.provider.firstName} {b.provider.lastName[0]}. · {formatDateTime(b.startAt)}</p>
               </div>
               <div className="shrink-0 text-right">
                 <StatusBadge status={b.status} />

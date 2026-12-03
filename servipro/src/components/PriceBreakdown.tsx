@@ -27,13 +27,13 @@ export function PriceBreakdown({ q, view, serenity }: { q: Q; view: "client" | "
         <Row label={serenity ? "Frais de service · Pass Sérénité" : "Frais de service client (8 %)"} value={q.clientFee === 0 ? "Offerts" : euros(q.clientFee)} />
       )}
       {view !== "provider" && (
-        <div className="flex justify-between border-t border-slate-200 pt-2 text-base font-bold">
+        <div className="flex justify-between border-t border-brume pt-2 text-base font-bold">
           <dt>Total payé</dt>
           <dd>{euros(q.total)}</dd>
         </div>
       )}
       {view !== "provider" && q.taxCredit > 0 && (
-        <div className="flex justify-between rounded-lg bg-emerald-50 px-2 py-1.5 text-emerald-800">
+        <div className="flex justify-between rounded-lg bg-voile px-2 py-1.5 text-vert-texte">
           <dt>Après crédit d&apos;impôt de 50 %</dt>
           <dd className="font-bold">{euros(q.total - q.taxCredit)}</dd>
         </div>
@@ -41,7 +41,7 @@ export function PriceBreakdown({ q, view, serenity }: { q: Q; view: "client" | "
       {view !== "client" && (
         <>
           <Row label={`Commission ${APP_NAME} (${Math.round(PROVIDER_COMMISSION_RATE * 100)} % de la main-d'œuvre)`} value={`− ${euros(q.commission)}`} muted />
-          <div className="flex justify-between border-t border-slate-200 pt-2 font-bold text-brand-700">
+          <div className="flex justify-between border-t border-brume pt-2 font-bold text-vert-texte">
             <dt>Versé au prestataire</dt>
             <dd>{euros(q.providerPayout)}</dd>
           </div>
@@ -53,7 +53,7 @@ export function PriceBreakdown({ q, view, serenity }: { q: Q; view: "client" | "
 
 function Row({ label, value, muted }: { label: string; value: string; muted?: boolean }) {
   return (
-    <div className={`flex justify-between gap-4 ${muted ? "text-slate-500" : ""}`}>
+    <div className={`flex justify-between gap-4 ${muted ? "text-fumee" : ""}`}>
       <dt>{label}</dt>
       <dd className="shrink-0 font-medium">{value}</dd>
     </div>

@@ -28,7 +28,7 @@ type P = {
 export function ProviderCard({ p, category }: { p: P; category?: string }) {
   const skill = p.skills.find((s) => s.category === category) ?? p.skills[0];
   return (
-    <Link href={`/prestataires/${p.id}`} className="card flex gap-3 p-4 transition hover:-translate-y-0.5 hover:shadow-md sm:gap-4">
+    <Link href={`/prestataires/${p.id}`} className="card flex gap-3 p-4 transition-colors duration-150 hover:border-carbon sm:gap-4">
       <span className="sm:hidden"><Avatar user={p} size={44} /></span>
       <span className="hidden sm:block"><Avatar user={p} size={56} /></span>
       <div className="min-w-0 flex-1">
@@ -38,14 +38,14 @@ export function ProviderCard({ p, category }: { p: P; category?: string }) {
             <Stars value={p.stats.rating} count={p.stats.reviews} />
           </div>
           {skill && (
-            <p className="shrink-0 whitespace-nowrap text-base font-bold tabular-nums sm:hidden">{euros(skill.hourlyRate)}<span className="text-xs font-medium text-slate-500">/h</span></p>
+            <p className="shrink-0 whitespace-nowrap text-base font-bold tabular-nums sm:hidden">{euros(skill.hourlyRate)}<span className="text-xs font-medium text-fumee">/h</span></p>
           )}
         </div>
-        <p className="line-clamp-2 text-sm text-slate-600 sm:line-clamp-1">{p.headline}</p>
+        <p className="line-clamp-2 text-sm text-graphite sm:line-clamp-1">{p.headline}</p>
         <div className="mt-2 flex flex-wrap gap-1.5 [&>*]:whitespace-nowrap">
           <VerifiedBadge user={p} />
           <ReliabilityChip value={p.stats.reliability} />
-          {p.sapDeclared && getCategory(skill?.category)?.sap && <span className="chip bg-emerald-50 text-emerald-800">−50 % crédit d&apos;impôt</span>}
+          {p.sapDeclared && getCategory(skill?.category)?.sap && <span className="chip border border-vert bg-papier text-vert-texte">−50 % crédit d&apos;impôt</span>}
           <span className="chip"><MapPin className="h-3 w-3" />{p.commune}</span>
           {splitList(p.languages).filter((l) => l !== "fr").slice(0, 2).map((l) => (
             <span key={l} className="chip">{languageLabel(l)}</span>
@@ -54,8 +54,8 @@ export function ProviderCard({ p, category }: { p: P; category?: string }) {
       </div>
       {skill && (
         <div className="hidden shrink-0 text-right sm:block">
-          <p className="whitespace-nowrap text-lg font-bold tabular-nums">{euros(skill.hourlyRate)}<span className="text-xs font-medium text-slate-500">/h</span></p>
-          <p className="mt-1 inline-flex items-center gap-1 whitespace-nowrap text-xs text-slate-500"><CategoryIcon category={skill.category} className="h-3.5 w-3.5" />{plural(p.stats.done, "mission")}</p>
+          <p className="whitespace-nowrap text-lg font-bold tabular-nums">{euros(skill.hourlyRate)}<span className="text-xs font-medium text-fumee">/h</span></p>
+          <p className="mt-1 inline-flex items-center gap-1 whitespace-nowrap text-xs text-fumee"><CategoryIcon category={skill.category} className="h-3.5 w-3.5" />{plural(p.stats.done, "mission")}</p>
         </div>
       )}
     </Link>

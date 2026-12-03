@@ -1,36 +1,35 @@
 @import "tailwindcss";
 
 @theme {
-  /* Bleu de marque (actions principales) */
-  --color-brand-50: #eff6ff;
-  --color-brand-100: #dbeafe;
-  --color-brand-200: #bfdbfe;
-  --color-brand-300: #93c5fd;
-  --color-brand-400: #60a5fa;
-  --color-brand-500: #3b82f6;
-  --color-brand-600: #1d4ed8;
-  --color-brand-700: #1e40af;
-  --color-brand-800: #1e3a8a;
-  --color-brand-900: #172554;
-  /* Bleu ciel (accents sur fond sombre) */
-  --color-ciel-50: #f0f9ff;
-  --color-ciel-100: #e0f2fe;
-  --color-ciel-200: #bae6fd;
-  --color-ciel-300: #7dd3fc;
-  --color-ciel-400: #38bdf8;
-  --color-ciel-500: #0ea5e9;
-  --color-ciel-700: #0369a1;
-  /* Alerte (pastilles, signalements) */
+  /* Système neutre + un seul vert (voir DESIGN.md) */
+  --color-carbon: #222325;      /* texte principal, boutons pleins, scènes sombres */
+  --color-ardoise: #404145;     /* titres adoucis, survol des boutons */
+  --color-graphite: #62646a;    /* texte secondaire, filets */
+  --color-fumee: #74767e;       /* texte d'aide, éléments inactifs */
+  --color-brouillard: #c5c6c9;  /* bordures des champs */
+  --color-brume: #dadbdd;       /* filets les plus légers */
+  --color-papier: #ffffff;      /* fond et cartes */
+  --color-voile: #f5f5f6;       /* panneaux discrets */
+  --color-vert: #1dbf73;        /* signal : point du logo, sélection, bordures de pastilles */
+  --color-vert-texte: #0b7a45;  /* liens et petits textes verts lisibles sur blanc */
+  --color-foret: #003912;       /* scène vert sombre */
+
+  /* Rouge fonctionnel : erreurs, litiges, actions destructrices uniquement */
   --color-alerte-50: #fef2f2;
   --color-alerte-100: #fee2e2;
   --color-alerte-500: #dc2626;
   --color-alerte-600: #b91c1c;
   --color-alerte-700: #991b1b;
 
-  --color-marine: #0b1f3a;
-  --color-marine-soft: #132c4f;
-  --color-fond: #f8fafc;
-  --color-encre: #0b1f3a;
+  --radius-bouton: 8px;
+  --radius-champ: 12px;
+  --radius-carte: 16px;
+  --shadow-scene: rgba(0, 0, 0, 0.13) 0px 3px 10px 0px;
+
+  /* Courbes d'animation (skill animate) : remplacent les courbes trop molles de Tailwind */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -49,8 +48,8 @@ html {
 }
 
 body {
-  background: var(--color-fond);
-  color: var(--color-encre);
+  background: var(--color-papier);
+  color: var(--color-carbon);
   /* un e-mail ou une URL trop longs passent à la ligne au lieu d'élargir la page */
   overflow-wrap: break-word;
 }
@@ -87,37 +86,37 @@ body {
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition duration-150 ease-out active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100;
+  @apply inline-flex items-center justify-center gap-2 rounded-[var(--radius-bouton)] px-5 py-2.5 text-sm font-bold transition duration-150 ease-out active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100;
 }
 @utility btn-primary {
-  @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700;
+  @apply btn bg-carbon text-white hover:bg-ardoise;
 }
 @utility btn-accent {
-  @apply btn bg-marine text-white shadow-sm hover:bg-marine-soft;
+  @apply btn bg-carbon text-white hover:bg-ardoise;
 }
 @utility btn-outline {
-  @apply btn border border-slate-300 bg-white text-encre hover:border-brand-500 hover:text-brand-700;
+  @apply btn border border-carbon bg-papier text-carbon hover:bg-voile;
 }
 @utility btn-ghost {
-  @apply btn text-slate-600 hover:bg-slate-100;
+  @apply btn font-semibold text-graphite hover:bg-voile hover:text-carbon;
 }
 @utility btn-danger {
-  @apply btn border border-red-200 bg-white text-red-600 hover:bg-red-50;
+  @apply btn border border-alerte-100 bg-papier text-alerte-600 hover:bg-alerte-50;
 }
 @utility input {
-  @apply w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-encre outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100;
+  @apply w-full rounded-[var(--radius-champ)] border border-brouillard bg-papier px-4 py-2.5 text-base text-carbon outline-none transition placeholder:text-fumee focus:border-vert focus:ring-2 focus:ring-vert/20;
 }
 @utility label {
-  @apply mb-1.5 block text-sm font-medium text-slate-700;
+  @apply mb-1.5 block text-sm font-semibold text-ardoise;
 }
 @utility card {
-  @apply rounded-xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(11,31,58,0.05)];
+  @apply rounded-[var(--radius-carte)] border border-brume bg-papier;
 }
 @utility chip {
-  @apply inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700;
+  @apply inline-flex items-center gap-1 rounded-full bg-voile px-2.5 py-1 text-xs font-semibold text-ardoise;
 }
 @utility container-app {
-  @apply mx-auto w-full max-w-6xl;
+  @apply mx-auto w-full max-w-[1200px];
   /* marges latérales qui respectent l'encoche en paysage */
   padding-left: max(1rem, env(safe-area-inset-left, 0px));
   padding-right: max(1rem, env(safe-area-inset-right, 0px));
@@ -126,6 +125,168 @@ body {
     padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
   }
 }
+/* Pastille verte détourée : raccourcis de catégories */
+@utility pill-vert {
+  /* sur fond sombre uniquement : sur blanc, le vert vif manque de contraste */
+  @apply inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-vert px-4 py-2 text-sm text-vert transition hover:bg-vert hover:text-carbon;
+}
+/* Grand titre ultra-léger, signature du système */
+@utility display {
+  @apply font-display font-[280] leading-none tracking-[-0.06em];
+}
+/* Carte de scène vert sombre, la seule avec une ombre */
+@utility scene {
+  @apply rounded-[var(--radius-carte)] bg-foret text-white shadow-[var(--shadow-scene)];
+}
+
 @utility heading {
-  @apply font-display font-semibold tracking-tight text-encre;
+  @apply font-display font-normal tracking-[-0.03em] text-carbon;
+}
+
+/* ——— Animations (voir DESIGN.md) : transform et opacity uniquement ——— */
+
+@keyframes entree {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes fondu {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes etape-avant {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+@keyframes etape-arriere {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+@keyframes bulle {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+}
+
+/* Entrée de l'accueil (page vitrine) : en cascade, délais décroissants */
+.entree {
+  animation: entree 360ms var(--ease-out) both;
+  animation-delay: var(--delai, 0ms);
+}
+
+/* Apparition au défilement, une seule fois (composant Reveal).
+   Sans JavaScript, rien n'est masqué : data-js n'est posé que si le script tourne. */
+html[data-js] [data-reveal]:not([data-visible]) > * {
+  opacity: 0;
+}
+[data-reveal][data-visible] > * {
+  animation: entree 420ms var(--ease-out) both;
+}
+[data-reveal][data-visible] > :nth-child(2) { animation-delay: 50ms; }
+[data-reveal][data-visible] > :nth-child(3) { animation-delay: 90ms; }
+[data-reveal][data-visible] > :nth-child(4) { animation-delay: 120ms; }
+[data-reveal][data-visible] > :nth-child(5) { animation-delay: 145ms; }
+[data-reveal][data-visible] > :nth-child(6) { animation-delay: 165ms; }
+[data-reveal][data-visible] > :nth-child(7) { animation-delay: 180ms; }
+[data-reveal][data-visible] > :nth-child(n + 8) { animation-delay: 190ms; }
+
+/* Menu du compte : sort de l'avatar, en haut à droite */
+.menu-deroulant {
+  transform-origin: top right;
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+@starting-style {
+  .menu-deroulant {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+/* Assistant de demande : l'étape arrive du côté où l'on va */
+.etapes > section:not([hidden]) {
+  animation: etape-avant 240ms var(--ease-out) both;
+}
+.etapes[data-dir="arriere"] > section:not([hidden]) {
+  animation-name: etape-arriere;
+}
+
+/* Messagerie : seul un message tout juste envoyé ou reçu entre en scène */
+.bulle-nouvelle {
+  animation: bulle 220ms var(--ease-out) both;
+}
+
+/* Messages de formulaire (succès, erreur) */
+.message-formulaire {
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+@starting-style {
+  .message-formulaire {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* Volets dépliables (détail du prix, FAQ…) : navigateurs récents seulement, sinon ouverture instantanée */
+:root {
+  interpolate-size: allow-keywords;
+}
+.depliant::details-content {
+  block-size: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    block-size 200ms var(--ease-out),
+    opacity 200ms var(--ease-out),
+    content-visibility 200ms allow-discrete;
+}
+.depliant[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+.depliant > summary {
+  list-style: none;
+}
+.depliant > summary::-webkit-details-marker {
+  display: none;
+}
+.depliant .chevron {
+  transition: transform 200ms var(--ease-out);
+}
+.depliant[open] .chevron {
+  transform: rotate(90deg);
+}
+
+/* Mouvement réduit : moins de mouvement, pas zéro. On garde les fondus, on retire les déplacements. */
+@media (prefers-reduced-motion: reduce) {
+  .entree,
+  [data-reveal][data-visible] > *,
+  .etapes > section:not([hidden]),
+  .etapes[data-dir="arriere"] > section:not([hidden]),
+  .bulle-nouvelle {
+    animation-name: fondu;
+  }
+  .menu-deroulant,
+  .message-formulaire {
+    transition-property: opacity;
+  }
+  @starting-style {
+    .menu-deroulant,
+    .message-formulaire {
+      transform: none;
+    }
+  }
+  .depliant::details-content {
+    transition-property: opacity, content-visibility;
+  }
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ChevronRight } from "lucide-react";
 import { SUPPORT_EMAIL } from "@/lib/constants";
 import { APP_NAME } from "@/lib/constants";
 
@@ -20,13 +21,13 @@ export default function HelpPage() {
       <h1 className="heading text-4xl">Aide</h1>
       <div className="mt-6 space-y-2">
         {FAQ.map(([q, a]) => (
-          <details key={q} className="card p-4">
-            <summary className="cursor-pointer font-semibold">{q}</summary>
-            <p className="mt-2 text-sm text-slate-700">{a}</p>
+          <details key={q} className="card depliant p-4">
+            <summary className="flex cursor-pointer items-center justify-between gap-3 font-semibold">{q}<ChevronRight className="chevron h-5 w-5 shrink-0 text-graphite" aria-hidden /></summary>
+            <p className="mt-2 text-sm text-ardoise">{a}</p>
           </details>
         ))}
       </div>
-      <p className="mt-8 text-sm text-slate-600">Une autre question ? Écrivez-nous : <a href={`mailto:${SUPPORT_EMAIL}`} className="text-brand-700 underline">{SUPPORT_EMAIL}</a></p>
+      <p className="mt-8 text-sm text-graphite">Une autre question ? Écrivez-nous : <a href={`mailto:${SUPPORT_EMAIL}`} className="text-vert-texte underline">{SUPPORT_EMAIL}</a></p>
     </div>
   );
 }

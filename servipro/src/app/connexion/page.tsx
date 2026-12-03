@@ -12,15 +12,15 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   return (
     <div className="container-app max-w-md py-12">
       <h1 className="heading text-3xl">Connexion</h1>
-      <p className="mt-1 text-slate-600">Connectez-vous pour publier une demande ou gérer vos missions.</p>
+      <p className="mt-1 text-graphite">Connectez-vous pour publier une demande ou gérer vos missions.</p>
       <div className="card mt-6 p-6">
         <LoginForm suite={suite} />
       </div>
-      <p className="mt-4 text-center text-sm text-slate-600">
+      <p className="mt-4 text-center text-sm text-graphite">
         Pas encore de compte ?{" "}
-        <Link href={`/inscription${suite ? `?suite=${encodeURIComponent(suite)}` : ""}`} className="font-semibold text-brand-700">Inscrivez-vous</Link>
+        <Link href={`/inscription${suite ? `?suite=${encodeURIComponent(suite)}` : ""}`} className="font-semibold text-vert-texte">Inscrivez-vous</Link>
       </p>
-      <p className="mt-6 rounded-xl bg-brand-50 p-4 text-xs text-brand-900">
+      <p className="mt-6 rounded-xl bg-voile p-4 text-xs text-carbon">
         Démo : <strong>client@servipro.test</strong>, <strong>prestataire@servipro.test</strong> ou <strong>admin@servipro.test</strong> — mot de passe <strong>servipro2026</strong>
       </p>
     </div>

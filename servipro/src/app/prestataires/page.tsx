@@ -27,12 +27,12 @@ export default async function ProvidersPage({ searchParams }: { searchParams: Pr
           <option value="">Toutes les langues</option>
           {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.label}</option>)}
         </select>
-        <label className="flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 text-sm">
-          <input type="checkbox" name="sap" value="1" defaultChecked={sp.sap === "1"} className="accent-brand-600" />Crédit d&apos;impôt
+        <label className="flex items-center gap-2 rounded-xl border border-brouillard bg-white px-3 text-sm">
+          <input type="checkbox" name="sap" value="1" defaultChecked={sp.sap === "1"} className="accent-vert" />Crédit d&apos;impôt
         </label>
         <button className="btn-primary">Filtrer</button>
       </form>
-      <p className="mt-4 text-sm text-slate-500">{providers.length} prestataire{providers.length > 1 ? "s" : ""}{commune ? ` intervenant à ${commune}` : ""}</p>
+      <p className="mt-4 text-sm text-fumee">{providers.length} prestataire{providers.length > 1 ? "s" : ""}{commune ? ` intervenant à ${commune}` : ""}</p>
       <div className="mt-3 grid gap-3 md:grid-cols-2">
         {providers.map((p) => <ProviderCard key={p.id} p={p} category={category} />)}
       </div>

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f8fafc", // couleur de l'en-tête, pour que la barre d'état se fonde dedans
+  themeColor: "#ffffff", // couleur de l'en-tête, pour que la barre d'état se fonde dedans
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -27,7 +27,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={inter.variable}>
+    <html lang="fr" className={inter.variable} suppressHydrationWarning>
+      <head>
+        {/* Signale que JavaScript tourne : les apparitions au défilement ne masquent rien sans lui */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.dataset.js=''" }} />
+      </head>
       <body className="min-h-svh pb-[calc(4rem+env(safe-area-inset-bottom,0px))] font-sans antialiased md:pb-0">
         <Header />
         <main className="min-h-[60vh]">{children}</main>

@@ -1,6 +1,6 @@
 import { initials } from "@/lib/format";
 
-const TONES = ["bg-brand-100 text-brand-800", "bg-ciel-100 text-ciel-700", "bg-indigo-100 text-indigo-800", "bg-sky-100 text-sky-800", "bg-violet-100 text-violet-800"];
+const TONES = ["bg-voile text-carbon", "bg-foret text-white", "bg-carbon text-white", "bg-brume text-carbon"];
 
 export function Avatar({ user, size = 40 }: { user: { firstName: string; lastName?: string; avatarUrl?: string | null }; size?: number }) {
   const style = { width: size, height: size, fontSize: size * 0.38 };

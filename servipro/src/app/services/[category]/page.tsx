@@ -23,16 +23,16 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
         <CategoryBadge category={c.id} size={64} />
         <div className="flex-1">
           <h1 className="heading text-3xl">{c.name} en Guyane</h1>
-          <p className="text-slate-600">{c.pitch}</p>
+          <p className="text-graphite">{c.pitch}</p>
         </div>
         <Link href={`/demande/nouvelle?categorie=${c.id}`} className="btn-accent py-3">Publier ma demande</Link>
       </div>
       <div className="mt-6 grid gap-3 sm:grid-cols-3">
-        <div className="card p-4"><p className="text-xs text-slate-500">Tarif conseillé</p><p className="font-display text-2xl font-bold">{euros(c.suggestedHourly)}/h</p></div>
-        <div className="card p-4"><p className="text-xs text-slate-500">Tarif minimum garanti au prestataire</p><p className="font-display text-2xl font-bold">{euros(c.minHourly)}/h</p></div>
-        <div className="card p-4"><p className="text-xs text-slate-500">Crédit d&apos;impôt</p><p className="font-display text-2xl font-bold">{c.sap ? "50 %" : "Non éligible"}</p></div>
+        <div className="card p-4"><p className="text-xs text-fumee">Tarif conseillé</p><p className="font-display text-2xl font-bold">{euros(c.suggestedHourly)}/h</p></div>
+        <div className="card p-4"><p className="text-xs text-fumee">Tarif minimum garanti au prestataire</p><p className="font-display text-2xl font-bold">{euros(c.minHourly)}/h</p></div>
+        <div className="card p-4"><p className="text-xs text-fumee">Crédit d&apos;impôt</p><p className="font-display text-2xl font-bold">{c.sap ? "50 %" : "Non éligible"}</p></div>
       </div>
-      {c.notice && <p className="mt-4 flex gap-2 rounded-xl bg-sky-50 p-3 text-sm text-sky-900"><Info className="mt-0.5 h-4 w-4 shrink-0" />{c.notice}</p>}
+      {c.notice && <p className="mt-4 flex gap-2 rounded-xl bg-voile p-3 text-sm text-ardoise"><Info className="mt-0.5 h-4 w-4 shrink-0" />{c.notice}</p>}
       <div className="mt-6 flex flex-wrap gap-2">
         {c.subcategories.map((s) => <span key={s.id} className="chip">{s.name}</span>)}
       </div>

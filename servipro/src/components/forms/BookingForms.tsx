@@ -11,7 +11,7 @@ export function CancelForm({ bookingId, summary }: { bookingId: string; summary:
   const [open, setOpen] = useState(false);
   if (state?.success) return <FormMessage state={state} />;
   return open ? (
-    <form action={action} className="space-y-3 rounded-xl border border-red-200 bg-red-50/50 p-3">
+    <form action={action} className="space-y-3 rounded-xl border border-alerte-100 bg-alerte-50 p-3">
       <p className="text-sm">{summary}</p>
       <FormMessage state={state} />
       <div className="flex gap-2">
@@ -20,7 +20,7 @@ export function CancelForm({ bookingId, summary }: { bookingId: string; summary:
       </div>
     </form>
   ) : (
-    <button type="button" className="text-sm text-red-600 hover:underline" onClick={() => setOpen(true)}>Annuler la réservation</button>
+    <button type="button" className="text-sm text-alerte-600 hover:underline" onClick={() => setOpen(true)}>Annuler la réservation</button>
   );
 }
 
@@ -76,8 +76,8 @@ function StarInput({ name, label }: { name: string; label: string }) {
       <input type="hidden" name={name} value={value || ""} />
       <div className="flex gap-1">
         {[1, 2, 3, 4, 5].map((i) => (
-          <button type="button" key={i} onClick={() => setValue(i)} aria-label={`${i} étoile${i > 1 ? "s" : ""}`}>
-            <Star className="h-7 w-7" fill={i <= value ? "#f5ad00" : "none"} stroke={i <= value ? "#f5ad00" : "#94a3b8"} />
+          <button type="button" key={i} onClick={() => setValue(i)} aria-label={`${i} étoile${i > 1 ? "s" : ""}`} className="transition-transform duration-150 ease-out active:scale-90">
+            <Star className="h-7 w-7" fill={i <= value ? "#222325" : "none"} stroke={i <= value ? "#222325" : "#c5c6c9"} />
           </button>
         ))}
       </div>
@@ -98,7 +98,7 @@ export function ReviewForm({ bookingId, asClient }: { bookingId: string; asClien
         </div>
       )}
       <textarea name="comment" className="input min-h-20" placeholder={asClient ? "Comment s'est passée la mission ?" : "Comment s'est passé l'accueil ?"} required />
-      <p className="text-xs text-slate-500">Double aveugle : l&apos;autre partie ne verra votre avis qu&apos;après avoir laissé le sien (ou dans 14 jours).</p>
+      <p className="text-xs text-fumee">Double aveugle : l&apos;autre partie ne verra votre avis qu&apos;après avoir laissé le sien (ou dans 14 jours).</p>
       <FormMessage state={state} />
       <SubmitButton className="btn-primary" pendingLabel="Envoi…">Publier mon avis</SubmitButton>
     </form>
