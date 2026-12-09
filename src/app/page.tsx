@@ -33,14 +33,16 @@ const comparison = [
   { label: "La remise", elsewhere: "La location démarre à la réservation", zouti: "Code de remise : la location démarre quand vous avez le matériel" },
 ];
 
-const faq = [
+const getFaq = () => [
   {
     q: "Et si le matériel revient abîmé ?",
     a: "Vous faites l'état des lieux en photos ensemble à la remise et au retour, la caution est convenue à l'avance, et le contrat de location est accepté en ligne par vous deux. Si vous ne vous entendez pas, signalez le problème depuis la réservation : l'équipe Zouti s'appuie sur les photos, le contrat et la conversation. Zouti n'est pas une assurance : vérifiez aussi votre responsabilité civile.",
   },
   {
     q: "Dois-je payer en ligne ?",
-    a: "Non. Par défaut, tout se règle en main propre, sans frais. Quand un propriétaire active le paiement par carte, vous posez une empreinte bancaire avec la demande et vous n'êtes débité que s'il accepte.",
+    a: stripeEnabled()
+      ? "Non. Par défaut, tout se règle en main propre, sans frais. Quand un propriétaire active le paiement par carte, vous posez une empreinte bancaire avec la demande et vous n'êtes débité que s'il accepte."
+      : "Non. Aujourd'hui, tout se règle en main propre avec le propriétaire, sans frais (espèces, virement, Wero…). Le paiement par carte arrivera bientôt, au choix du propriétaire : vous poserez alors une empreinte bancaire avec la demande, débitée seulement s'il accepte.",
   },
   {
     q: "Que se passe-t-il si le propriétaire ne répond pas ?",
@@ -52,7 +54,9 @@ const faq = [
   },
   {
     q: "Comment je reçois l'argent quand je loue ?",
-    a: "En main propre, directement de la main du locataire. En paiement par carte, la location est virée sur votre compte bancaire dès que vous confirmez la remise avec le code du locataire.",
+    a: stripeEnabled()
+      ? "En main propre, directement de la main du locataire. En paiement par carte, la location est virée sur votre compte bancaire dès que vous confirmez la remise avec le code du locataire."
+      : "En main propre, directement de la main du locataire, sans commission. Quand le paiement par carte sera disponible, la location sera virée sur votre compte bancaire dès que vous confirmerez la remise avec le code du locataire.",
   },
 ];
 
@@ -323,7 +327,7 @@ export default async function HomePage() {
       <section className="mx-auto max-w-3xl px-4 pb-6" aria-labelledby="questions">
         <h2 id="questions" data-reveal="left" className="text-3xl font-black tracking-[-0.04em] text-brand-700 sm:text-5xl">Vos questions</h2>
         <div className="mt-6 divide-y divide-line border-y border-line">
-          {faq.map((item) => (
+          {getFaq().map((item) => (
             <details key={item.q} data-reveal="" className="group py-1">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-base font-bold sm:text-lg [&::-webkit-details-marker]:hidden">
                 {item.q}
