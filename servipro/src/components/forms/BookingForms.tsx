@@ -77,7 +77,7 @@ function StarInput({ name, label }: { name: string; label: string }) {
       <div className="flex gap-1">
         {[1, 2, 3, 4, 5].map((i) => (
           <button type="button" key={i} onClick={() => setValue(i)} aria-label={`${i} étoile${i > 1 ? "s" : ""}`} className="transition-transform duration-150 ease-out active:scale-90">
-            <Star className="h-7 w-7" fill={i <= value ? "#222325" : "none"} stroke={i <= value ? "#222325" : "#c5c6c9"} />
+            <Star className="h-7 w-7" fill={i <= value ? "#000000" : "none"} stroke={i <= value ? "#000000" : "#cccccc"} />
           </button>
         ))}
       </div>
@@ -98,7 +98,7 @@ export function ReviewForm({ bookingId, asClient }: { bookingId: string; asClien
         </div>
       )}
       <textarea name="comment" className="input min-h-20" placeholder={asClient ? "Comment s'est passée la mission ?" : "Comment s'est passé l'accueil ?"} required />
-      <p className="text-xs text-fumee">Double aveugle : l&apos;autre partie ne verra votre avis qu&apos;après avoir laissé le sien (ou dans 14 jours).</p>
+      <p className="text-xs text-gris">Double aveugle : l&apos;autre partie ne verra votre avis qu&apos;après avoir laissé le sien (ou dans 14 jours).</p>
       <FormMessage state={state} />
       <SubmitButton className="btn-primary" pendingLabel="Envoi…">Publier mon avis</SubmitButton>
     </form>

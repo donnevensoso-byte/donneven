@@ -15,7 +15,7 @@ export function LanguagePicker({ value }: { value: string }) {
       <legend className="label">Langues parlées</legend>
       <div className="flex flex-wrap gap-2">
         {LANGUAGES.map((l) => (
-          <label key={l.code} className="cursor-pointer rounded-full border border-brouillard bg-white px-3 py-1.5 text-sm has-[:checked]:border-vert has-[:checked]:bg-voile has-[:checked]:font-semibold">
+          <label key={l.code} className="cursor-pointer rounded-full border border-pierre bg-white px-3 py-1.5 text-sm has-[:checked]:border-violet has-[:checked]:bg-toile has-[:checked]:font-semibold">
             <input type="checkbox" name="languages" value={l.code} defaultChecked={selected.includes(l.code)} className="sr-only" />
             {l.label}
           </label>
@@ -66,7 +66,7 @@ export function VerificationForm() {
         <span className="label">IBAN (pour recevoir vos paiements ou remboursements)</span>
         <input name="iban" className="input font-mono" autoCapitalize="characters" autoCorrect="off" spellCheck={false} autoComplete="off" placeholder="FR76 1234 5678 9012 3456 7890 123" />
       </label>
-      <p className="text-xs text-fumee">Documents chiffrés et visibles uniquement par l&apos;équipe de vérification. Supprimés après contrôle.</p>
+      <p className="text-xs text-gris">Documents chiffrés et visibles uniquement par l&apos;équipe de vérification. Supprimés après contrôle.</p>
       <FormMessage state={state} />
       <SubmitButton className="btn-outline" pendingLabel="Envoi…">Envoyer pour vérification</SubmitButton>
     </form>

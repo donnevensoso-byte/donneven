@@ -12,7 +12,7 @@ export default async function ProviderSettingsPage({ searchParams }: { searchPar
   return (
     <div className="container-app max-w-3xl py-8">
       <h1 className="heading text-3xl">{user.isProvider ? "Mes services et tarifs" : "Proposer mes services"}</h1>
-      <p className="mt-1 text-graphite">
+      <p className="mt-1 text-gris">
         {bienvenue ? "Bienvenue. " : ""}Ce profil est visible par les clients. Plus il est complet, plus vous recevez de missions.
       </p>
       <div className="mt-6">

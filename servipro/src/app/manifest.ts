@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Ménage, jardinage, bricolage, garde d'enfants… des prestataires vérifiés près de chez vous en Guyane.",
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#ffffff",
+    background_color: "#f2f4f5",
+    theme_color: "#f2f4f5",
     lang: "fr",
     icons: [
       { src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },

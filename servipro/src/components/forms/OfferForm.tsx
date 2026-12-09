@@ -62,11 +62,11 @@ export function OfferForm(props: {
           required
           minLength={10}
         />
-        <span className="mt-1 block text-xs text-fumee">Les numéros et e-mails sont masqués automatiquement : échangez via la messagerie {APP_NAME}.</span>
+        <span className="mt-1 block text-xs text-gris">Les numéros et e-mails sont masqués automatiquement : échangez via la messagerie {APP_NAME}.</span>
       </label>
-      <div className="rounded-xl bg-voile p-3">
+      <div className="rounded-xl bg-toile p-3">
         <PriceBreakdown q={q2} view="provider" />
-        <p className="mt-2 text-xs text-fumee">Le client verra le prix total (frais de service de 8 % en plus, à sa charge).</p>
+        <p className="mt-2 text-xs text-gris">Le client verra le prix total (frais de service de 8 % en plus, à sa charge).</p>
       </div>
       <FormMessage state={state} />
       <SubmitButton className="btn-primary w-full py-3" disabled={tooLow} pendingLabel="Envoi…">{e ? "Mettre à jour mon offre" : "Envoyer mon offre"}</SubmitButton>

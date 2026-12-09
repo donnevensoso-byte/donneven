@@ -20,12 +20,12 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   return (
     <div className="container-app grid max-w-5xl gap-8 py-8 lg:grid-cols-[1fr_340px]">
       <div className="min-w-0 space-y-6">
-        {bienvenue && <p className="rounded-[var(--radius-carte)] bg-carbon p-4 text-white">Bienvenue {user.firstName}. Complétez votre profil, puis publiez votre première demande.</p>}
+        {bienvenue && <p className="rounded-[var(--radius-carte)] bg-encre p-4 text-white">Bienvenue {user.firstName}. Complétez votre profil, puis publiez votre première demande.</p>}
         <div className="flex items-center gap-4">
           <Avatar user={user} size={64} />
           <div className="min-w-0">
             <h1 className="heading text-3xl">{user.firstName} {user.lastName}</h1>
-            <p className="text-sm text-fumee [overflow-wrap:anywhere]">{user.email} · membre depuis {formatShort(user.createdAt)}</p>
+            <p className="text-sm text-gris [overflow-wrap:anywhere]">{user.email} · membre depuis {formatShort(user.createdAt)}</p>
           </div>
         </div>
         <section className="card p-5">
@@ -43,7 +43,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             </>
           ) : (
             <>
-              <p className="mt-1 text-sm text-graphite">0 € de frais de service et missions récurrentes automatiques.</p>
+              <p className="mt-1 text-sm text-gris">0 € de frais de service et missions récurrentes automatiques.</p>
               <Link href="/pass-serenite" className="btn-accent mt-3 w-full">Découvrir</Link>
             </>
           )}
@@ -51,20 +51,20 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         <div className="card p-5">
           <h2 className="font-semibold">Vérifications</h2>
           <div className="mt-3"><VerificationList user={user} /></div>
-          <ul className="mt-3 space-y-0.5 text-xs text-fumee">
+          <ul className="mt-3 space-y-0.5 text-xs text-gris">
             <li>Identité : {STATUS[user.idStatus]}</li>
             <li>Adresse : {STATUS[user.addressStatus]}</li>
             <li>Compte bancaire : {STATUS[user.bankStatus]}{user.ibanLast4 ? ` (•••• ${user.ibanLast4})` : ""}</li>
           </ul>
-          <div className="mt-4 border-t border-brume pt-4"><VerificationForm /></div>
+          <div className="mt-4 border-t border-filet pt-4"><VerificationForm /></div>
         </div>
         <div className="card p-5 text-sm">
           <h2 className="font-semibold">Raccourcis</h2>
           <ul className="mt-2 space-y-1.5">
-            <li><Link href="/compte/demandes" className="text-vert-texte hover:underline">Mes demandes et réservations</Link></li>
-            <li><Link href="/compte/favoris" className="text-vert-texte hover:underline">Mes prestataires favoris</Link></li>
-            <li><Link href="/compte/notifications" className="text-vert-texte hover:underline">Notifications</Link></li>
-            <li><Link href="/compte/prestataire" className="text-vert-texte hover:underline">{user.isProvider ? "Mes services et tarifs" : "Proposer mes services"}</Link></li>
+            <li><Link href="/compte/demandes" className="text-violet hover:underline">Mes demandes et réservations</Link></li>
+            <li><Link href="/compte/favoris" className="text-violet hover:underline">Mes prestataires favoris</Link></li>
+            <li><Link href="/compte/notifications" className="text-violet hover:underline">Notifications</Link></li>
+            <li><Link href="/compte/prestataire" className="text-violet hover:underline">{user.isProvider ? "Mes services et tarifs" : "Proposer mes services"}</Link></li>
           </ul>
         </div>
       </aside>

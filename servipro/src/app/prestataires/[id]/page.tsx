@@ -51,7 +51,7 @@ export default async function ProviderPage({ params }: { params: Promise<{ id: s
           <Avatar user={p} size={88} />
           <div className="min-w-0 flex-1">
             <h1 className="heading text-3xl">{p.firstName} {p.lastName[0]}.</h1>
-            <p className="text-graphite">{p.headline}</p>
+            <p className="text-gris">{p.headline}</p>
             <div className="mt-2 flex flex-wrap items-center gap-2">
               <Stars value={s.rating} count={s.reviews} size="md" />
               <ReliabilityChip value={s.reliability} />
@@ -61,7 +61,7 @@ export default async function ProviderPage({ params }: { params: Promise<{ id: s
           {viewer && viewer.id !== p.id && (
             <form action={toggleFavorite.bind(null, p.id)}>
               <button className="btn-outline" aria-pressed={Boolean(fav)}>
-                <Heart className="h-4 w-4" fill={fav ? "#1dbf73" : "none"} stroke={fav ? "#1dbf73" : "currentColor"} />
+                <Heart className="h-4 w-4" fill={fav ? "#5433eb" : "none"} stroke={fav ? "#5433eb" : "currentColor"} />
                 {fav ? "Favori" : "Ajouter aux favoris"}
               </button>
             </form>
@@ -83,11 +83,11 @@ export default async function ProviderPage({ params }: { params: Promise<{ id: s
                   <CategoryBadge category={sk.category} size={40} />
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold">{c?.name}</p>
-                    <p className="text-sm text-fumee">{sk.description}{sk.experience ? ` · ${sk.experience} ans d'expérience` : ""}</p>
+                    <p className="text-sm text-gris">{sk.description}{sk.experience ? ` · ${sk.experience} ans d'expérience` : ""}</p>
                   </div>
                   <div className="text-right">
-                    <p className="font-bold">{euros(sk.hourlyRate)}/h</p>
-                    {p.sapDeclared && c?.sap && <p className="text-xs text-vert-texte">soit {euros(sk.hourlyRate / 2)}/h après crédit d&apos;impôt</p>}
+                    <p className="font-semibold">{euros(sk.hourlyRate)}/h</p>
+                    {p.sapDeclared && c?.sap && <p className="text-xs text-violet">soit {euros(sk.hourlyRate / 2)}/h après crédit d&apos;impôt</p>}
                   </div>
                   <Link href={`/demande/nouvelle?categorie=${sk.category}&prestataire=${p.id}`} className="btn-primary hidden sm:inline-flex">Demander</Link>
                 </div>
@@ -99,21 +99,21 @@ export default async function ProviderPage({ params }: { params: Promise<{ id: s
         <section>
           <div className="flex items-end justify-between">
             <h2 className="heading text-xl">Avis certifiés ({s.reviews})</h2>
-            <div className="flex gap-4 text-sm text-graphite">
+            <div className="flex gap-4 text-sm text-gris">
               {sub("punctuality") && <span>Ponctualité {sub("punctuality")!.toFixed(1).replace(".", ",")}</span>}
               {sub("quality") && <span>Qualité {sub("quality")!.toFixed(1).replace(".", ",")}</span>}
             </div>
           </div>
-          <p className="mt-1 text-xs text-fumee">Seuls les clients ayant payé une mission peuvent laisser un avis. Avis en double aveugle.</p>
+          <p className="mt-1 text-xs text-gris">Seuls les clients ayant payé une mission peuvent laisser un avis. Avis en double aveugle.</p>
           <ul className="mt-3 space-y-3">
-            {p.reviewsReceived.length === 0 && <li className="card p-6 text-center text-sm text-fumee">Pas encore d&apos;avis publié.</li>}
+            {p.reviewsReceived.length === 0 && <li className="card p-6 text-center text-sm text-gris">Pas encore d&apos;avis publié.</li>}
             {p.reviewsReceived.map((r) => (
               <li key={r.id} className="card p-4">
                 <div className="flex items-center gap-3">
                   <Avatar user={r.author} size={36} />
                   <div className="flex-1">
                     <p className="text-sm font-semibold">{r.author.firstName} {r.author.lastName[0]}.</p>
-                    <p className="text-xs text-fumee">{r.booking.job.title} · {formatShort(r.publishedAt)}</p>
+                    <p className="text-xs text-gris">{r.booking.job.title} · {formatShort(r.publishedAt)}</p>
                   </div>
                   <StarRow value={r.rating} />
                 </div>
@@ -127,13 +127,13 @@ export default async function ProviderPage({ params }: { params: Promise<{ id: s
       <aside className="space-y-4">
         <div className="card space-y-3 p-5">
           <Link href={`/demande/nouvelle?categorie=${p.skills[0]?.category ?? ""}&prestataire=${p.id}`} className="btn-accent w-full py-3">Envoyer une demande directe</Link>
-          <p className="text-center text-xs text-fumee">Gratuit · paiement seulement à la réservation</p>
+          <p className="text-center text-xs text-gris">Gratuit · paiement seulement à la réservation</p>
         </div>
         <div className="card space-y-3 p-5 text-sm">
-          <p className="flex gap-2"><MapPin className="h-4 w-4 text-vert-texte" />{p.commune}{p.radiusKm ? ` et ${p.radiusKm} km autour` : ""}{extra.length ? `, ${extra.join(", ")}` : ""}</p>
-          <p className="flex gap-2"><Languages className="h-4 w-4 text-vert-texte" />{splitList(p.languages).map(languageLabel).join(", ")}</p>
-          <p className="flex gap-2"><CalendarCheck className="h-4 w-4 text-vert-texte" />Disponible le {splitList(p.availableDays).map((d) => DAYS[Number(d)]).join(", ")}</p>
-          <p className="text-xs text-fumee">Membre depuis {formatShort(p.createdAt)}</p>
+          <p className="flex gap-2"><MapPin className="h-4 w-4 text-violet" />{p.commune}{p.radiusKm ? ` et ${p.radiusKm} km autour` : ""}{extra.length ? `, ${extra.join(", ")}` : ""}</p>
+          <p className="flex gap-2"><Languages className="h-4 w-4 text-violet" />{splitList(p.languages).map(languageLabel).join(", ")}</p>
+          <p className="flex gap-2"><CalendarCheck className="h-4 w-4 text-violet" />Disponible le {splitList(p.availableDays).map((d) => DAYS[Number(d)]).join(", ")}</p>
+          <p className="text-xs text-gris">Membre depuis {formatShort(p.createdAt)}</p>
         </div>
         <div className="card p-5">
           <h2 className="mb-2 font-semibold">Vérifications</h2>

@@ -29,24 +29,24 @@ export default async function PaymentPage({ params }: { params: Promise<{ id: st
           <Avatar user={b.provider} size={48} />
           <div>
             <p className="font-semibold">{b.job.title}</p>
-            <p className="text-sm text-fumee">avec {b.provider.firstName} {b.provider.lastName[0]}. · {formatDateTime(b.startAt)}</p>
+            <p className="text-sm text-gris">avec {b.provider.firstName} {b.provider.lastName[0]}. · {formatDateTime(b.startAt)}</p>
           </div>
         </div>
-        <div className="mt-4 border-t border-brume pt-4">
+        <div className="mt-4 border-t border-filet pt-4">
           <PriceBreakdown q={b} view="client" serenity={b.clientFee === 0} />
         </div>
       </div>
       <ul className="mt-4 space-y-2 text-sm text-ardoise">
-        <li className="flex gap-2"><Lock className="h-4 w-4 shrink-0 text-vert-texte" />Argent bloqué en séquestre, versé seulement après votre validation (ou 72 h sans signalement).</li>
-        <li className="flex gap-2"><Undo2 className="h-4 w-4 shrink-0 text-vert-texte" />Annulation gratuite jusqu&apos;à 24 h avant, frais de service compris. Prestataire absent : remboursement intégral.</li>
-        <li className="flex gap-2"><ShieldCheck className="h-4 w-4 shrink-0 text-vert-texte" />Litige tranché sous 48 h par l&apos;équipe {APP_NAME}.</li>
+        <li className="flex gap-2"><Lock className="h-4 w-4 shrink-0 text-violet" />Argent bloqué en séquestre, versé seulement après votre validation (ou 72 h sans signalement).</li>
+        <li className="flex gap-2"><Undo2 className="h-4 w-4 shrink-0 text-violet" />Annulation gratuite jusqu&apos;à 24 h avant, frais de service compris. Prestataire absent : remboursement intégral.</li>
+        <li className="flex gap-2"><ShieldCheck className="h-4 w-4 shrink-0 text-violet" />Litige tranché sous 48 h par l&apos;équipe {APP_NAME}.</li>
       </ul>
       <form action={payBooking.bind(null, b.id)} className="mt-6">
         <SubmitButton className="btn-accent w-full py-3.5 text-base" pendingLabel="Redirection…">
           <CreditCard className="h-5 w-5" />Payer {euros(b.total)}
         </SubmitButton>
       </form>
-      {!stripeEnabled() && <p className="mt-3 text-center text-xs text-fumee">Mode démo : aucun prélèvement réel, le paiement est simulé.</p>}
+      {!stripeEnabled() && <p className="mt-3 text-center text-xs text-gris">Mode démo : aucun prélèvement réel, le paiement est simulé.</p>}
     </div>
   );
 }

@@ -32,12 +32,12 @@ export default async function ThreadPage({ params, searchParams }: { params: Pro
   return (
     <div className="container-app flex max-w-3xl flex-col py-6">
       <AutoRefresh seconds={10} />
-      <div className="flex items-center gap-3 border-b border-brume pb-4">
+      <div className="flex items-center gap-3 border-b border-filet pb-4">
         <Link href="/messages" className="btn-ghost px-2" aria-label="Retour"><ChevronLeft className="h-5 w-5" /></Link>
         <Avatar user={other} size={44} />
         <div className="min-w-0 flex-1">
           <p className="font-semibold">{other.firstName} {other.lastName[0]}.</p>
-          <Link href={`/demandes/${offer.jobId}`} className="block truncate text-xs text-vert-texte hover:underline">{offer.job.title}</Link>
+          <Link href={`/demandes/${offer.jobId}`} className="block truncate text-xs text-violet hover:underline">{offer.job.title}</Link>
         </div>
         {offer.booking && offer.booking.status !== "CANCELLED" ? (
           <Link href={`/reservations/${offer.booking.id}`} className="btn-outline text-xs">Réservation</Link>
@@ -51,24 +51,24 @@ export default async function ThreadPage({ params, searchParams }: { params: Pro
       </div>
       {erreur && <p className="mt-3 rounded-xl bg-alerte-50 px-4 py-3 text-sm text-alerte-700">{erreur}</p>}
 
-      <p className="mx-auto mt-4 flex max-w-md items-center gap-2 rounded-xl bg-voile px-3 py-2 text-center text-xs text-carbon">
+      <p className="mx-auto mt-4 flex max-w-md items-center gap-2 rounded-xl bg-toile px-3 py-2 text-center text-xs text-encre">
         <ShieldCheck className="h-4 w-4 shrink-0" />
         Restez sur {APP_NAME} : vos paiements, vos avis et nos garanties ne s&apos;appliquent qu&apos;aux missions réservées ici.
       </p>
 
       <div className="mt-4 space-y-3">
-        <div className="mx-auto max-w-md rounded-2xl border border-brume bg-white p-3 text-center text-sm">
-          <p className="text-xs text-fumee">Offre de {offer.provider.firstName}</p>
+        <div className="mx-auto max-w-md rounded-2xl border border-filet bg-white p-3 text-center text-sm">
+          <p className="text-xs text-gris">Offre de {offer.provider.firstName}</p>
           <p className="font-semibold">{euros(offer.hourlyRate)}/h · {(offer.minutes / 60).toString().replace(".", ",")} h{offer.travelFee ? ` · déplacement ${euros(offer.travelFee)}` : ""}</p>
-          <p className="mt-1 text-graphite">{offer.message}</p>
+          <p className="mt-1 text-gris">{offer.message}</p>
         </div>
         {offer.messages.map((m) => {
           const mine = m.senderId === user.id;
           return (
             <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
-              <div className={`max-w-[80%] rounded-2xl px-4 py-2 text-sm ${Date.now() - m.createdAt.getTime() < 20_000 ? `bulle-nouvelle ${mine ? "origin-bottom-right" : "origin-bottom-left"}` : ""} ${mine ? "rounded-br-sm bg-carbon text-white" : "rounded-bl-sm bg-white shadow-sm"}`}>
+              <div className={`max-w-[80%] rounded-2xl px-4 py-2 text-sm ${Date.now() - m.createdAt.getTime() < 20_000 ? `bulle-nouvelle ${mine ? "origin-bottom-right" : "origin-bottom-left"}` : ""} ${mine ? "rounded-br-sm bg-encre text-white" : "rounded-bl-sm bg-white shadow-sm"}`}>
                 <p className="whitespace-pre-line">{m.body}</p>
-                <p className={`mt-1 text-[10px] ${mine ? "text-white/75" : "text-fumee"}`}>
+                <p className={`mt-1 text-[10px] ${mine ? "text-white/75" : "text-gris"}`}>
                   {formatDateTime(m.createdAt)}{m.masked ? " · coordonnées masquées" : ""}
                 </p>
               </div>

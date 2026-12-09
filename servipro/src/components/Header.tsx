@@ -11,7 +11,7 @@ export async function Header() {
   const counts = user ? await unreadCounts(user.id) : null;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-brume bg-papier/95 pt-[env(safe-area-inset-top,0px)] backdrop-blur">
+    <header className="sticky top-0 z-40 bg-toile/85 pt-[env(safe-area-inset-top,0px)] backdrop-blur-md">
       <div className="container-app flex h-16 items-center justify-between gap-4">
         <Logo />
         <nav className="hidden items-center gap-1 text-sm font-medium md:flex">
@@ -26,25 +26,25 @@ export async function Header() {
         </nav>
         {user ? (
           <div className="flex items-center gap-1">
-            <Link href="/messages" className="relative hidden rounded-full p-2 text-graphite hover:bg-voile md:inline-flex" aria-label="Messages">
+            <Link href="/messages" className="relative hidden rounded-full p-2 text-gris hover:bg-toile md:inline-flex" aria-label="Messages">
               <MessageCircle className="h-5 w-5" />
               {counts!.messages > 0 && <Badge n={counts!.messages} />}
             </Link>
-            <Link href="/compte/notifications" className="relative rounded-full p-2 text-graphite hover:bg-voile" aria-label="Notifications">
+            <Link href="/compte/notifications" className="relative rounded-full p-2 text-gris hover:bg-toile" aria-label="Notifications">
               <Bell className="h-5 w-5" />
               {counts!.notifications > 0 && <Badge n={counts!.notifications} />}
             </Link>
             <details className="relative">
-              <summary className="flex cursor-pointer list-none items-center gap-2 rounded-full p-1 hover:bg-voile">
+              <summary className="flex cursor-pointer list-none items-center gap-2 rounded-full p-1 hover:bg-toile">
                 <Avatar user={user} size={34} />
               </summary>
-              <div className="card menu-deroulant absolute right-0 mt-2 w-64 p-2 text-sm shadow-[var(--shadow-scene)]">
+              <div className="card menu-deroulant absolute right-0 mt-2 w-64 p-2 text-sm shadow-[var(--shadow-flottante)]">
                 <p className="px-3 py-2 font-semibold">Bonjour, {user.firstName}</p>
                 <MenuLink href="/compte">Mon compte</MenuLink>
                 <MenuLink href="/compte/demandes">Mes demandes et réservations</MenuLink>
                 <MenuLink href="/compte/favoris">Mes prestataires favoris</MenuLink>
                 <MenuLink href="/messages">Messages</MenuLink>
-                <div className="my-1 border-t border-brume" />
+                <div className="my-1 border-t border-filet" />
                 {user.isProvider ? (
                   <>
                     <MenuLink href="/missions">Espace prestataire</MenuLink>
@@ -73,7 +73,7 @@ export async function Header() {
 
 function MenuLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link href={href} className="block rounded-lg px-3 py-2 hover:bg-voile">
+    <Link href={href} className="block rounded-lg px-3 py-2 hover:bg-toile">
       {children}
     </Link>
   );
@@ -81,7 +81,7 @@ function MenuLink({ href, children }: { href: string; children: React.ReactNode 
 
 function Badge({ n }: { n: number }) {
   return (
-    <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-vert px-1 text-[10px] font-bold text-carbon">
+    <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-violet px-1 text-[10px] font-semibold text-encre">
       {n > 9 ? "9+" : n}
     </span>
   );

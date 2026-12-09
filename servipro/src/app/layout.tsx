@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff", // couleur de l'en-tête, pour que la barre d'état se fonde dedans
+  themeColor: "#f2f4f5", // couleur de l'en-tête, pour que la barre d'état se fonde dedans
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

@@ -1,240 +1,272 @@
 # ServiPro — Design system
 
-Référence de style appliquée à ServiPro : la fiche « Fiverr.com — Style Reference » reproduite plus bas. Ce fichier sert de règle pour toute évolution de l'interface. Les jetons sont dans `src/app/globals.css` (bloc `@theme`).
+Référence de style appliquée à ServiPro : la fiche « Shop — Style Reference » reproduite plus bas. Elle remplace la précédente référence (scènes sombres et accent vert), toujours consultable dans l'historique Git. Les jetons sont dans `src/app/globals.css` (bloc `@theme`).
 
 ## Adaptations propres à ServiPro
 
-- **Police** : Inter, le substitut recommandé de Macan, en version variable (graisses de 280 à 700). Grands titres à 280 avec un interlettrage de −0,06 em, titres de section à 400 avec −0,03 em, navigation et étiquettes à 600, boutons d'action à 700.
-- **Vert lisible** : `#1dbf73` (`vert`) est réservé aux bordures, pastilles, icônes sur fond sombre, états sélectionnés et au point du monogramme. Pour les liens et les petits textes sur fond blanc, on utilise la nuance `#0b7a45` (`vert-texte`), qui atteint le contraste AA (le vert d'origine plafonne à 2,3:1).
-- **Voile** : `#f5f5f6` (`voile`) pour les panneaux discrets (aide, récapitulatifs). C'est un gris neutre, dans l'esprit du système.
-- **Rouge fonctionnel** : conservé uniquement pour les erreurs, les litiges et les actions destructrices (annuler, signaler). Aucune autre couleur hors du système neutre + vert.
-- **Identité propre** : ServiPro garde son monogramme (maison et coche). On ne reprend ni le logo, ni le mot-symbole, ni les visuels de Fiverr. Seule la grammaire visuelle est reprise : scènes sombres, accent vert unique, titres ultra-légers, pastilles et cartes arrondies.
-- **Animations** (skill `animate`) : uniquement `transform` et `opacity`, courbe `--ease-out` = `cubic-bezier(0.23, 1, 0.32, 1)`, 150 à 250 ms pour l'interface. L'entrée en cascade et les apparitions au défilement sont réservées à la page d'accueil. Rien n'anime sur les actions répétées (pastille de notifications, navigation, chiffres de l'estimation). Avec « réduire les animations », les déplacements deviennent de simples fondus.
-- **Images** : pas de photographie pour l'instant. Les scènes sombres (`carbon`, `foret`) portent des icônes au trait à la place des visuels produits.
+- **Police** : Inter, le substitut recommandé de GT Standard. Pas de gras : la hiérarchie vient de la taille, des graisses 400 à 600 et d'un interlettrage serré (−0,05 em sur les grands titres, −0,01 em sur le texte courant).
+- **Accent unique** : le violet `#5433eb` (`violet`). Il sert au monogramme, à l'action principale (recherche, publier, payer, accepter), aux liens et aux états sélectionnés. Sur fond sombre, on utilise sa version claire `#c0b5f3` (`violet-voile`). Aucune autre couleur vive.
+- **Surfaces** : toile `#f2f4f5` pour le fond de page, cartes blanches de 28 px de rayon sans bordure, détachées par l'ombre douce à deux couches. Les zones intérieures (images, illustrations) ont 20 px de rayon. Les contrôles (boutons, champs, puces) sont des pastilles ; les zones de texte gardent 20 px.
+- **Cartes sombres** : `ardoise` `#332f2d`, l'équivalent des « cartes produit sombres » du guide, pour mettre en scène un service ou le Pass Sérénité.
+- **Rouge fonctionnel** : conservé uniquement pour les erreurs, les litiges et les actions destructrices.
+- **Pas de photographies** : à leur place, des fragments d'interface (cartes de prestataires, offres, paiements, avis) composent la « constellation » de l'accueil, et des icônes au trait remplissent les vignettes de services.
+- **Identité propre** : ServiPro garde son monogramme (maison et coche). On ne reprend ni le logo, ni le nom, ni les visuels de Shop : seule la grammaire visuelle est reprise.
+- **Animations** (skill `animate`) : uniquement `transform` et `opacity` (plus `clip-path` pour les révélations), courbe `--ease-out` = `cubic-bezier(0.23, 1, 0.32, 1)`. L'accueil, page vitrine, a droit à davantage de mouvement : constellation flottante, titres révélés, fil d'activité, illustrations animées des engagements, compteurs. Les écrans de travail restent sobres. Avec « réduire les animations », tout mouvement continu s'arrête et les déplacements deviennent des fondus.
 
 ---
 
-# Fiverr.com — Style Reference
-> Digital bazaar spotlight — vivid green pulse on dark theatrical stages. One neon-green period anchors the wordmark; everything else is monochrome staging built to make service offerings glow.
+# Shop — Style Reference
+> Floating shopping constellation on white marble
 
-**Theme:** mixed
+**Theme:** light
 
 Source measurements are normalized; roles and recommendations are interpreted. Font summary lists are independent, not paired by position. HTML examples are reconstructions, not source components.
 
-Fiverr operates as a marketplace stage where bright white product surfaces meet dark theatrical backdrops, bound by one vivid signature green that signals trust and transaction. The custom Macan typeface carries an unusually wide weight range — from ultra-light 280 display headlines to bold 700 callouts — with aggressive negative tracking at large sizes pulling the type tight against itself. Pill-shaped controls, 16px-radius cards, and a single soft shadow create a tactile marketplace UI that feels approachable rather than corporate. The dark green (#003912) service category cards function as a secondary brand surface — categories literally sit on green-tinted stages, reinforcing identity through repetition.
+Shop runs on a white-canvas discovery model where products float as large, heavily-rounded image cards instead of grid-locked thumbnails. The entire interface is pillow-soft: 20–28px radii everywhere, pill-shaped controls, a compact 16px GT Standard body with tight negative tracking that pulls text into crisp shapes. A single vivid violet (#5433eb) is the system's only saturated accent — it appears in the wordmark, the circular search submit, and as a tinted shadow on that same button. The rest of the palette is warm-neutral: white surfaces, a faint cool-gray canvas, hairline borders, and near-black text. Density stays compact with 12px gaps, but the hero and category bands breathe through generous 64–80px vertical rhythm, making commerce feel browsable rather than catalog-like.
 
 ## Tokens — Colors
 
 | Name | Value | Token | Role |
 |------|-------|-------|------|
-| Fiverr Green | `#1dbf73` | `--color-fiverr-green` | Logo dot, link color, category tag pill borders, selected states, brand iconography — the single chromatic pulse that anchors identity; used sparingly so it reads as signal, not decoration |
-| Forest Stage | `#003912` | `--color-forest-stage` | Service category card backgrounds in Popular Services and Pro sections — dark tinted-green surfaces that make category thumbnails glow like products under stage lighting |
-| Carbon | `#222325` | `--color-carbon` | Primary text, filled button background, dark promotional banner backgrounds, body borders — the matte-black backbone of the entire interface |
-| Graphite | `#62646a` | `--color-graphite` | Secondary text, subtle borders, list dividers, navigation borders — the most-used neutral; handles 80% of structural hairlines |
-| Paper | `#ffffff` | `--color-paper` | Page surfaces, card surfaces, input fills, text on dark backgrounds — the canvas |
-| Mist | `#dadbdd` | `--color-mist` | Lightest structural border, footer hairlines, soft dividers |
-| Fog | `#c5c6c9` | `--color-fog` | Input field default borders, subtle form separators |
-| Slate | `#404145` | `--color-slate` | Heading text alternative, icon fills when slightly softer than Carbon is needed |
-| Smoke | `#74767e` | `--color-smoke` | Tertiary helper text, inactive nav items, muted icon fills |
+| Canvas Mist | `#f2f4f5` | `--color-canvas-mist` | Page background and secondary surface wash behind elevated cards |
+| Pure White | `#ffffff` | `--color-pure-white` | Primary surface for cards, input fields, floating brand spotlights, and pill buttons |
+| Ink Black | `#000000` | `--color-ink-black` | Primary text, headings, icons, nav symbols, and dark mode product cards |
+| Faint Border | `#ebebeb` | `--color-faint-border` | Hairline dividers on cards, input outlines, and pill button borders |
+| Muted Gray | `#787574` | `--color-muted-gray` | Secondary text, navigation labels, icon strokes in idle state |
+| Cool Stone | `#cccccc` | `--color-cool-stone` | Placeholder fills, disabled states, and inactive icon backgrounds |
+| Warm Fog | `#acb0aa` | `--color-warm-fog` | Subtle surface tints for secondary product cards and section backgrounds |
+| Shop Violet | `#5433eb` | `--color-shop-violet` | Search submit button, wordmark dot, brand logo — the single accent that makes action and identity pop against the white canvas |
+| Violet Wash | `#c0b5f3` | `--color-violet-wash` | Translucent halo behind the violet submit button, extending its glow without changing hue |
+| Slate Ink | `#332f2d` | `--color-slate-ink` | Dark product card surfaces and deep-tone overlay text |
+| Ash Veil | `#665a54` | `--color-ash-veil` | Warm desaturated gray used in product imagery backdrops, not an active UI token |
 
 ## Tokens — Typography
 
-### Macan — Sole typeface across every surface — custom geometric sans with a humanist warmth. The 280 ultralight weight is the headline signature: whisper-thin display type at 72px with -0.06em tracking creates editorial weightlessness that most marketplace UIs reject in favor of bold confidence. Body sits at 400, navigation and tags at 600, CTAs at 700. · `--font-macan`
-- **Substitute:** Inter or DM Sans
-- **Weights:** 280, 400, 600, 700
-- **Sizes:** 10, 14, 16, 18, 48, 72
-- **Line height:** 1.00, 1.05, 1.20, 1.50, 1.56, 1.57, 2.40
-- **Letter spacing:** -0.06em at 72px display, -0.03em at 48px heading, normal below
-- **Role:** Sole typeface across every surface — custom geometric sans with a humanist warmth. The 280 ultralight weight is the headline signature: whisper-thin display type at 72px with -0.06em tracking creates editorial weightlessness that most marketplace UIs reject in favor of bold confidence. Body sits at 400, navigation and tags at 600, CTAs at 700.
+### GT Standard — Primary typeface at all sizes — body and headings alike. GTStandard-MRegular at 16px/-0.031em is the workhorse for body, buttons, and labels. GTStandard-MSemibold at 20px/-0.05em powers the few display-scale headings; GTStandard-MMedium at 11–12px handles micro-labels. Every weight renders at 400 optical weight — the font family carries its hierarchy through subtle grade shifts and tight negative tracking, not bold contrast. This is the signature: Shop doesn't shout with bold, it shapes text with tracking. · `--font-gt-standard`
+- **Substitute:** Inter, system-ui, -apple-system
+- **Weights:** 400
+- **Sizes:** 9px, 11px, 12px, 14px, 16px, 20px
+- **Line height:** 1.10–1.38
+- **Letter spacing:** -0.05em at 20px, -0.031em at 16px, -0.014em at 14px, -0.017em at 12px, -0.058em at 9px
+- **Role:** Primary typeface at all sizes — body and headings alike. GTStandard-MRegular at 16px/-0.031em is the workhorse for body, buttons, and labels. GTStandard-MSemibold at 20px/-0.05em powers the few display-scale headings; GTStandard-MMedium at 11–12px handles micro-labels. Every weight renders at 400 optical weight — the font family carries its hierarchy through subtle grade shifts and tight negative tracking, not bold contrast. This is the signature: Shop doesn't shout with bold, it shapes text with tracking.
+
+### Shopify Sans — Reserved for system-level messaging like the app download banner and cookie consent copy · `--font-shopify-sans`
+- **Substitute:** Inter
+- **Weights:** 400, 700
+- **Sizes:** 10px, 14px
+- **Line height:** 1.20–1.71
+- **Letter spacing:** -0.0230em
+- **Role:** Reserved for system-level messaging like the app download banner and cookie consent copy
 
 ### Type Scale
 
 | Role | Family | Weight | Size | Line Height | Letter Spacing | Token |
 |------|--------|--------|------|-------------|----------------|-------|
-| caption | — | 400 | 10px | 1.56 | — | `--text-caption` |
-| body-sm | — | 400 | 14px | 1.57 | — | `--text-body-sm` |
-| body | — | 400 | 16px | 1.5 | — | `--text-body` |
-| subheading | — | 600 | 18px | 1.2 | — | `--text-subheading` |
-| heading-lg | — | 400 | 48px | 1.05 | -1.44px | `--text-heading-lg` |
-| display | — | 280 | 72px | 1 | -4.32px | `--text-display` |
+| caption | — | — | 11px | 1.33 | — | `--text-caption` |
+| body-sm | — | — | 12px | 1.33 | — | `--text-body-sm` |
+| body | — | — | 14px | 1.33 | — | `--text-body` |
+| body-lg | — | — | 16px | 1.33 | — | `--text-body-lg` |
 
 ## Tokens — Spacing & Shapes
 
-**Base unit:** 4px
-
-**Density:** comfortable
+**Density:** compact
 
 ### Spacing Scale
 
 | Name | Value | Token |
 |------|-------|-------|
 | 4 | 4px | `--spacing-4` |
+| 6 | 6px | `--spacing-6` |
 | 8 | 8px | `--spacing-8` |
+| 10 | 10px | `--spacing-10` |
+| 11 | 11px | `--spacing-11` |
 | 12 | 12px | `--spacing-12` |
 | 16 | 16px | `--spacing-16` |
 | 20 | 20px | `--spacing-20` |
 | 24 | 24px | `--spacing-24` |
-| 28 | 28px | `--spacing-28` |
 | 32 | 32px | `--spacing-32` |
+| 38 | 38px | `--spacing-38` |
 | 40 | 40px | `--spacing-40` |
-| 56 | 56px | `--spacing-56` |
+| 48 | 48px | `--spacing-48` |
+| 64 | 64px | `--spacing-64` |
 
 ### Border Radius
 
 | Element | Value |
 |---------|-------|
-| nav | 4px |
-| cards | 16px |
-| pills | 9999px |
-| inputs | 12px |
-| buttons | 8px |
+| cards | 28px |
+| chips | 9999px |
+| pills | 20px |
+| inputs | 9999px |
+| search | 9999px |
+| buttons | 9999px |
 
 ### Shadows
 
 | Name | Value | Token |
 |------|-------|-------|
-| md | `rgba(0, 0, 0, 0.13) 0px 3px 10px 0px` | `--shadow-md` |
+| sm | `rgba(0, 0, 0, 0.06) 0px 2px 8px 0px` | `--shadow-sm` |
+| sm-2 | `rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0...` | `--shadow-sm-2` |
+| lg | `rgba(0, 0, 0, 0.12) 0px 4px 24px 0px` | `--shadow-lg` |
+| lg-2 | `rgba(69, 36, 219, 0.34) 0px 4px 24px 0px` | `--shadow-lg-2` |
 
 ### Layout
 
 - **Page max-width:** 1200px
-- **Section gap:** 40px
-- **Card padding:** 16px
+- **Section gap:** 64px
+- **Card padding:** 0px
 - **Element gap:** 12px
 
 ## Components
 
-### Primary Filled Button
-**Role:** Top-level action (Join, Find your AI Director, Join now)
+### Hero Floating Product Card
+**Role:** Hero showcase tile hovering above the wordmark
 
-Carbon #222325 fill, white text, Macan 600 at 16px, 8px corner radius, 16px vertical / 16px horizontal padding, no border. The dark-on-light button is the default action; it sits quietly against the white canvas and loud against the dark stage.
+White surface, 28px radius, 2-layer soft shadow (0 4px 6px -1px rgba(0,0,0,0.1) + 0 2px 4px -2px rgba(0,0,0,0.1)). Contains a 1:1 product image with its own 20px radius, brand name in 14px semibold ink-black beneath, and a 5-star rating row in 9px caption. Zero internal padding on the card; the image bleeds to the rounded edge.
 
-### Green Outlined Pill
-**Role:** Category quick-link tag (Website Development, UGC Videos, etc.)
+### Brand Spotlight Card
+**Role:** Elevated product card promoting a featured merchant
 
-Transparent fill, 1.5px #1dbf73 border, #1dbf73 text and arrow icon, Macan 400 at 16px, 9999px full-pill radius, 8px vertical / 16px horizontal padding. Multiple pills sit in a horizontal row beneath the hero search; the green border is the only chromatic signal on the hero.
+White surface, 28px radius, same dual-layer soft shadow. A 1:1 product image fills the upper area with 20px inner radius. Below: brand name in 14px semibold, star rating and review count in 9px caption. No visible border; the shadow alone separates it from the canvas.
 
-### Ghost Text Link
-**Role:** Sign in, Become a Seller, inline footer links
+### Search Input with Violet Submit
+**Role:** Primary navigation and discovery control
 
-No fill, no border, #222325 or #62646a text at Macan 400 16px, 4px vertical padding. Becomes #1dbf73 on hover for in-content links.
+Pill-shaped container at 9999px radius, white fill, 1px ink-black border at 0.1 opacity, 4px vertical / 20px left horizontal padding. Right side reserves 48px for a circular violet (#5433eb) submit button with a white arrow glyph. The violet button carries a tinted shadow: 0 4px 24px rgba(69,36,219,0.34). Placeholder text in 16px regular at muted gray.
 
-### Hero Search Bar
-**Role:** Primary entry point — service discovery
+### Category Pill
+**Role:** Top-level category quick-access chip
 
-White #ffffff fill, #dadbdd 1px border, 4px radius, 16px vertical / 20px horizontal padding. Dark Carbon square search button docked on the right with white magnifying glass icon, 48×48px touch target. Placeholder text in #74767 Smoke at Macan 400 16px.
+Pill at 9999px radius, white fill, 1px faint (#ebebeb) border, subtle elevation shadow (0 2px 8px rgba(0,0,0,0.06)). Left side: 16px circular category icon in its native brand color. Right: 16px GTStandard-MRegular label in ink-black. Horizontal padding 6px, vertical 6px.
 
-### Service Category Card (Dark Green Stage)
-**Role:** Popular Services grid card — Website Dev, Video Editing, etc.
+### Product Image Tile
+**Role:** Category-grid product type card with overlay label
 
-Forest Stage #003912 background, 16px radius, 25px top padding, single soft shadow rgba(0,0,0,0.13) 0px 3px 10px. White Macan 600 16px category title top-left. Full-bleed category illustration (laptop, camera, book mockup) sits in the lower 60% with slight padding. Six cards per row, horizontal scroll on overflow.
+Tall or wide image fills the entire card with zero internal padding. The card itself has 0px radius in the grid context (image defines the shape). A semi-transparent white label box sits at the bottom-left with the product type in 14px semibold, 12px internal padding, and 12px radius on the label chip.
 
-### Feature Benefit Row Item
-**Role:** Icon + caption in the 'Make it all happen with freelancers' row
+### Category Section Header
+**Role:** Section title with chevron affordance
 
-No card surface. Line-icon at 32×32 in #222325 stroke, Macan 400 14px caption text in #404145, 12px column gap between icon and text. Four items in a single row, evenly spaced across the container width.
+Left-aligned 20px GTStandard-MSemibold at -1.0px tracking in ink-black, followed by a 16px ink-black chevron. No background, no border. Sits above a 2-column or 4-column product grid with 24px bottom margin before the grid.
 
-### Dark Promotional Banner
-**Role:** AI Director / Fiverr Pro full-bleed section
+### Sidebar Nav Rail
+**Role:** Persistent left-edge navigation
 
-Carbon #222325 or Forest Stage #003912 full-width background, generous 64px+ vertical padding. White display headline at Macan 280 / 48px, white subtext at Macan 400 16px. Ghost white-outlined Filled Button docked right or bottom-left. Image carousel or stacked portrait cards float on the right side.
+Narrow vertical column (~64px wide), white background, no border. Each nav item is a 24px ink-black icon centered in a 48px square tappable area. Active state fills the icon container with #f2f4f5 at 20px radius. Profile avatar at the bottom is a 32px circle with a 1px #ebebeb ring.
 
-### Freelancer Portrait Card
-**Role:** AI Director carousel — stacked freelancer photos
+### App Download Banner
+**Role:** Top-of-page cross-platform install prompt
 
-Carbon #222325 rounded background 12px radius, full-bleed square freelancer photo, white Macan 600 14px name overlaid bottom-left, category caption in #62646a below name. Cards are 140–160px wide, overlap each other by ~20px to create a layered carousel effect.
+Full-width dark band (#000000) at 48px height, 1px radius, white centered text. Contains a 24px rounded app icon, a 14px Shopify Sans link label reading 'Download Shop app', subtext 'Available on iOS & Android' at 10px, and a white right-pointing arrow. Sits flush against the top edge with zero internal margins beyond 12px horizontal.
 
-### Category Icon Strip
-**Role:** Bottom-of-hero horizontal category navigation
+### Cookie Consent Button
+**Role:** Cookie banner action button
 
-Eight to ten items in a single row, equal width. Line-icon at 32×32 in #222325 stroke above Macan 400 14px label in #404145. 16px gap between icon and label, 12px between items. No card, no background — icons sit directly on the white canvas.
+Pill at 9999px radius, white fill, 1px #ebebeb border. Black 12px semibold label centered. Padding 6px vertical, 16px horizontal. Shadow: 0 2px 8px rgba(0,0,0,0.06) for subtle lift on the white canvas.
 
-### Top Navigation Bar
-**Role:** Persistent site header
+### Category Carousel Arrow
+**Role:** Carousel navigation control within product grids
 
-White #ffffff background, 64px height, hairline #dadbdd bottom border. Left: Fiverr wordmark with green period. Center: inline search bar (Hero Search Bar, compacted to 400px). Right: Fiverr Pro dropdown, Explore dropdown, language selector, Sign in ghost link, Join dark filled button. Items separated by 12–24px gaps.
+Circular 32px white button with 0 4px 24px rgba(0,0,0,0.12) shadow. Contains a 16px ink-black right-chevron. Sits at the right edge of any horizontal product rail, vertically centered.
 
-### Trending Tag Bar
-**Role:** Secondary category strip below main nav
+### Product Type Hero Image
+**Role:** Full-bleed product image with brand name overlay
 
-White background, Macan 400 14px label 'Trending' in #404145 followed by horizontal comma-separated category links in #62646a. No borders, no cards, no background fills — pure text density.
+Large rounded image (28px radius) filling roughly 60% of a category row. Brand name rendered in large white display type directly on the image at the top-left, followed by a star rating and review count in 14px white. No card chrome — the image IS the card.
 
-### Input Field
-**Role:** Text input — search and form contexts
+### Mini Product Thumbnail Strip
+**Role:** Horizontal swatch row within a product card
 
-White #ffffff fill, #c5c6c9 1px border, 12px radius, 10px vertical / 16px horizontal padding. Focus state shifts border to #1dbf73. Placeholder text at Macan 400 16px in #74767 Smoke.
+Row of 3–4 small product images at ~48px square with 12px radius each, separated by 2px gaps. Sits at the bottom of a brand card as a quick-browse affordance. No labels, no borders — just the cropped product images.
+
+### Cookie Modal Link
+**Role:** Inline text link in cookie consent copy
+
+14px GTStandard-MRegular ink-black, underlined. No background, no border. Sits inline within body copy at standard line height.
 
 ## Do's and Don'ts
 
 ### Do
-- Use #1dbf73 exclusively for links, the logo dot, selected/active states, and category tag borders — never for filled buttons or large surface areas
-- Apply Macan weight 280 at 72px for hero display headlines with -0.06em tracking — the ultralight display is the brand's signature editorial choice
-- Use 9999px radius for all category tag pills and inline link pills; use 16px for service cards; use 8px for action buttons
-- Apply the single soft shadow rgba(0,0,0,0.13) 0px 3px 10px 0px to service category cards only — do not stack or add stronger shadows elsewhere
-- Alternate between Carbon #222325 and Forest Stage #003912 for full-bleed promotional sections; both function as dark stages for white type and image content
-- Use Macan 400 for body, 600 for subheadings and navigation, 700 only for primary CTA button labels
-- Keep element gap at 12px within component groups; use 24–40px between component groups; sections separated by 40–64px vertical space
+- Use 28px radius for all product cards and 9999px for all pills, inputs, and category chips — the generous rounding is the brand signature
+- Set the violet (#5433eb) exclusively on the search submit button and the wordmark dot — it is the only saturated color in the system and must stay singular
+- Type body text at 16px GTStandard-MRegular with -0.5px tracking, never smaller for primary content — 12px is the floor for secondary labels
+- Pair every elevated card with the dual-layer soft shadow (0 4px 6px -1px + 0 2px 4px -2px at 10% black) — never use a single hard shadow
+- Separate layers with shadow alone on white surfaces; skip borders on cards and rely on the canvas-to-card color shift
+- Maintain 64–80px vertical breathing room between major content sections to preserve the airy, browseable feel
+- Tint the search button's shadow with the brand violet (rgba(69,36,219,0.34)) so the accent color is reinforced in the elevation itself
 
 ### Don't
-- Do not use #1dbf73 as a filled CTA background — it appears only as borders, links, and the logo dot
-- Do not use bold (700) weights for body or display copy — the 280 ultralight display and 400 body are what distinguish Fiverr from generic marketplace UIs
-- Do not introduce colors outside the nine-token neutral + green system; no purples, blues, or warm tones
-- Do not add decorative gradients — the system is flat surfaces with one shadow, no gradient language
-- Do not apply corner radii other than the four defined values (4px nav, 8px buttons, 12px inputs, 16px cards, 9999px pills)
-- Do not use #000000 for text or backgrounds — #222325 Carbon is the designated near-black, slightly warmer and softer than pure black
-- Do not place multiple chromatic elements adjacent; the green must read as punctuation, not as a wash
+- Do not add a second saturated accent color — the system is monochrome with one violet, introducing a second will flatten its impact
+- Do not use sharp corners on cards, buttons, or inputs — 0px radius is reserved for image edges only
+- Do not use bold (700+) weights — the GTStandard family carries hierarchy through grade and tracking, not weight contrast
+- Do not add visible borders to elevated cards — the shadow and white surface against the faint canvas do the separation work
+- Do not use colored backgrounds for UI containers — the product photography provides all color in the experience
+- Do not break the 9999px pill convention for any control that sits inline with text (search, category chips, cookie buttons)
+- Do not set body text below 12px — 9px is reserved exclusively for review counts and brand metadata in tight cards
+- Do not add gradients, illustrations, or decorative shapes — the visual language is product photography on white with soft shadows
 
 ## Surfaces
 
 | Level | Name | Value | Purpose |
 |-------|------|-------|---------|
-| 0 | Canvas | `#ffffff` | Default page background |
-| 1 | Card Surface | `#ffffff` | Elevated card and input backgrounds on the white canvas |
-| 2 | Dark Stage | `#222325` | Full-bleed dark promotional sections and filled button surfaces |
-| 3 | Green Stage | `#003912` | Service category cards and Pro-section hero panels |
+| 0 | Canvas | `#f2f4f5` | Page background — only visible at page edges and behind the sidebar rail |
+| 1 | Surface | `#ffffff` | Main content surface for cards, inputs, pills, the sidebar, and the search bar |
+| 2 | Elevated Card | `#ffffff` | Hero floating product cards and brand spotlights — same white but lifted by dual-layer soft shadow |
+| 3 | Accent Product Image | `#000000` | Dark product imagery that reads as a 'dark mode' surface within the light canvas, holding white overlay text |
 
 ## Elevation
 
-- **Service category card:** `rgba(0, 0, 0, 0.13) 0px 3px 10px 0px`
+- **Hero Product Card:** `rgba(0,0,0,0.1) 0px 4px 6px -1px, rgba(0,0,0,0.1) 0px 2px 4px -2px`
+- **Search Submit Button:** `rgba(69,36,219,0.34) 0px 4px 24px 0px`
+- **Category Pill:** `rgba(0,0,0,0.06) 0px 2px 8px 0px`
+- **Carousel Arrow:** `rgba(0,0,0,0.12) 0px 4px 24px 0px`
+- **Cookie Button:** `rgba(0,0,0,0.06) 0px 2px 8px 0px`
 
 ## Imagery
 
-Photography is full-bleed lifestyle imagery used exclusively in the hero — warm interior scenes of people working, with a dark overlay that pushes text legibility and unifies the background into a single Carbon-toned stage. Service category thumbnails are colorful product mockups (laptops, cameras, books, architecture renders) that sit inside the dark green Forest Stage cards, creating high contrast between the saturated product art and the muted dark-green surface. Freelancer portraits are tight head-and-shoulders crops on dark backgrounds for the carousel. Iconography is a single-weight line-icon set in #222325 stroke for category strip and feature rows. No 3D renders, no abstract graphics, no duotone photography — the system relies on real product photography and flat line-icons only.
+Photography is the dominant visual: full-bleed product photography on white, 1:1 crops, and lifestyle imagery with warm earth-tone palettes (tans, terracotta, sage, ivory). Product images carry their own color — the UI stays achromatic so product hues become the visual variety. Brand logos appear as overlay type on dark or light hero images rather than separate badges. The hero composition arranges product cards as a floating, slightly overlapping constellation above the wordmark. Icons are minimal and mono (ink-black outlined strokes), except for category pill icons which use a single brand color each. No illustrations, no 3D, no gradients on product imagery.
 
 ## Layout
 
-Max-width 1200px centered container with generous outer padding. Hero is full-bleed with a dark photographic background and centered/left-aligned headline + search bar stack. Below the hero, a white section introduces the Category Icon Strip (10 items, single row, equal width). Popular Services follows as a horizontal-scrolling card carousel of six visible dark-green category cards. Benefit row is a four-column text grid with no card surfaces. Dark promotional sections (AI Director, Fiverr Pro) alternate full-bleed with the white sections, each using a different dark surface (Carbon, then Forest Stage) to create visual rhythm. Navigation is a persistent 64px top bar with inline search. Section vertical rhythm is 40–64px between bands.
+Max-width 1200px centered on a faint #f2f4f5 canvas, with a persistent 64px-wide left sidebar rail of icon-only navigation. The hero is a full-width band where product cards float above a centered violet 'shop' wordmark, with the pill search bar directly below. Category pills sit in a single centered row beneath the search. Content sections (Women, Men, Beauty, Home, Baby & Toddler) follow as labeled bands, each containing a 4-column card grid of product image tiles or a 2-column hero-and-grid composition. Vertical rhythm is generous: 64–80px between major sections. The footer is a dark band at the page bottom with columnar link groups. Right-side carousel arrows on horizontal product rails indicate scrollable content without pagination dots.
 
 ## Agent Prompt Guide
 
-## Quick Color Reference
-- text (primary): #222325 Carbon
-- text (secondary): #62646a Graphite
-- background (canvas): #ffffff Paper
-- border (default): #62646a Graphite (structural) / #dadbdd Mist (hairline) / #c5c6c9 Fog (inputs)
-- accent: #1dbf73 Fiverr Green (links, tag borders, logo dot, active states)
-- dark stage: #003912 Forest Stage (category cards, Pro sections) / #222325 Carbon (promotional banners, filled buttons)
-- primary action: #222325 (filled action)
+Quick Color Reference:
+- Background: #f2f4f5 (canvas), #ffffff (surface)
+- Text: #000000 (primary), #787574 (secondary)
+- Border: #ebebeb (hairline)
+- Accent: #5433eb (Shop violet — wordmark + search submit)
+- Shadow tint: rgba(69,36,219,0.34) for the violet button only
+- primary action: #5433eb (filled action)
 
-## Example Component Prompts
+Example Component Prompts:
 
-1. **Service Category Card (Dark Green Stage)**: #003912 background, 16px radius, 25px top padding / 16px horizontal padding. White Macan 600 16px category title top-left. Full-bleed category illustration below. Soft shadow rgba(0,0,0,0.13) 0px 3px 10px 0px. Sized 200×260px in a 6-column horizontal carousel.
+1. Create the hero search bar: 9999px radius pill, #ffffff fill, 1px border in rgba(5,41,77,0.1). Placeholder 'What are you shopping for today?' in 16px GTStandard-MRegular at #787574. Right-aligned circular submit button in #5433eb with a white right-arrow glyph, 48px diameter, shadow 0 4px 24px rgba(69,36,219,0.34). The input padding is 4px vertical, 20px left, reserving 48px right for the submit.
 
-2. **Category Tag Pill**: Transparent fill, 1.5px #1dbf73 border, 9999px full-pill radius, 8px vertical / 16px horizontal padding. #1dbf73 text and right-arrow icon at Macan 400 16px. Multiple pills in a row with 12px gap.
+2. Create a floating brand spotlight card: 28px radius, #ffffff fill, dual shadow (rgba(0,0,0,0.1) 0 4px 6px -1px + rgba(0,0,0,0.1) 0 2px 4px -2px). Top half: 1:1 product image at 20px inner radius filling to the card edges. Below: brand name in 14px GTStandard-MSemibold at #000000 with -0.2px tracking, followed by a 9px star-rating row at -0.5px tracking. No card padding, no border.
 
-3. **Hero Search Bar**: White #ffffff fill, #dadbdd 1px border, 4px radius, 16px vertical / 20px horizontal padding, full container width up to 680px. Carbon #222325 48×48px square search button docked right with white magnifier icon. Placeholder 'Search for any service...' in #74767e Macan 400 16px.
+3. Create a category pill chip: 9999px radius, #ffffff fill, 1px #ebebeb border, shadow rgba(0,0,0,0.06) 0 2px 8px. Left: 16px circular category icon in its native color. Right: 16px GTStandard-MRegular label in #000000 with -0.5px tracking. Padding 6px vertical, 6px left, 16px right.
 
-4. **Dark Promotional Banner (AI Director style)**: Carbon #222325 full-bleed background, 64px vertical padding. White display headline Macan 280 48px with -1.44px tracking. White subtext Macan 400 16px. Ghost white Filled Button (transparent fill, 1.5px white border, white text, 8px radius) bottom-left. Freelancer portrait cards stacked on the right, each 140px wide with 12px radius.
+4. Create a category section header: 20px GTStandard-MSemibold at -1.0px tracking in #000000, followed by a 16px #000000 right-chevron, left-aligned. 24px bottom margin before the 4-column product grid beneath.
 
-5. **Top Navigation Bar**: White #ffffff background, 64px height, #dadbdd 1px bottom border. Left: Fiverr wordmark in #222325 with #1dbf73 green period. Center: 400px compacted search bar. Right: Fiverr Pro + Explore dropdowns, language selector, 'Sign in' ghost link, 'Join' Carbon filled button (16px Macan 600 white text, 8px radius, 16px padding). Items spaced 24px apart.
+5. Create the left sidebar nav: 64px-wide vertical rail, #ffffff fill, no border. Each item is a 24px #000000 icon centered in a 48px tap target. Active state fills a 20px-radius background of #f2f4f5 behind the icon. Profile avatar at bottom: 32px circle with 1px #ebebeb ring.
+
+## Typography Hierarchy Rules
+
+The GT Standard family carries its entire hierarchy through three grades (Regular, Medium, Semibold) and negative tracking — never through weight contrast alone. Display and heading sizes use aggressive tracking tightening (-1.0px at 20px, -0.5px at 16px), while micro-labels relax to -0.2px. This creates a visual compression effect: big text pulls tight, small text breathes. Always pair size with the correct family grade: 16px body is Regular, 14px subheadings are Semibold, 12px meta is Medium. Never mix grades within a single text run — a label and its value must use the same family grade for visual coherence.
+
+## Product Card Composition
+
+Product cards are image-first: the image defines the card's visual identity, and type is a supporting label beneath or overlaid on the image. White product cards stack the image on top with type below in a 12–16px gap. Dark product cards reverse this — brand name in large display type overlays the image at the top-left in white. The card radius (28px) is always larger than the inner image radius (20px) by ~8px, creating a subtle white frame effect even on white-background product images. Never crop a product image to the card's exact rounded shape — the inner 20px radius provides a visible white border that separates the product from the card edge.
 
 ## Similar Brands
 
-- **Upwork** — Same marketplace card-grid layout with dark promotional sections and a single brand color accent, though Upwork uses green in filled buttons while Fiverr reserves it for outlined tags and links
-- **Etsy** — Same approach of dark category cards (Etsy's charcoal product cards) below a full-bleed photographic hero with centered search — the marketplace taxonomy grid pattern is shared
-- **99designs** — Same freelancer-portrait-on-dark-stage carousel pattern and dark promotional banners breaking up white product surfaces
-- **Shutterstock** — Same horizontal-scrolling category card grid with dark backgrounds and product mockup thumbnails, though Shutterstock uses red as its signature pulse vs Fiverr's green
-- **Toptal** — Same editorial ultralight display headline treatment on dark hero sections, though Toptal leans monochrome while Fiverr anchors with green
+- **Instagram Shopping** — Same white-canvas product discovery model with image-first cards and minimal chrome around merchandise
+- **Pinterest** — Floating rounded product tiles, soft shadows, and a browseable constellation layout over a centered search affordance
+- **SSENSE** — Large-format product imagery in heavily-rounded cards, compact 16px body type, and a single restrained accent color
+- **Apple Shop** — Generous 20–28px radii across all interactive surfaces and pill-shaped controls on a white canvas
+- **Faire** — Product-first discovery with elevated floating image cards, tight negative tracking on body type, and warm-neutral palette
 
 ## Quick Start
 
@@ -243,82 +275,88 @@ Max-width 1200px centered container with generous outer padding. Hero is full-bl
 ```css
 :root {
   /* Colors */
-  --color-fiverr-green: #1dbf73;
-  --color-forest-stage: #003912;
-  --color-carbon: #222325;
-  --color-graphite: #62646a;
-  --color-paper: #ffffff;
-  --color-mist: #dadbdd;
-  --color-fog: #c5c6c9;
-  --color-slate: #404145;
-  --color-smoke: #74767e;
+  --color-canvas-mist: #f2f4f5;
+  --color-pure-white: #ffffff;
+  --color-ink-black: #000000;
+  --color-faint-border: #ebebeb;
+  --color-muted-gray: #787574;
+  --color-cool-stone: #cccccc;
+  --color-warm-fog: #acb0aa;
+  --color-shop-violet: #5433eb;
+  --color-violet-wash: #c0b5f3;
+  --color-slate-ink: #332f2d;
+  --color-ash-veil: #665a54;
 
   /* Typography — Font Families */
-  --font-macan: 'Macan', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-gt-standard: 'GT Standard', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-shopify-sans: 'Shopify Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   /* Typography — Scale */
-  --text-caption: 10px;
-  --leading-caption: 1.56;
-  --text-body-sm: 14px;
-  --leading-body-sm: 1.57;
-  --text-body: 16px;
-  --leading-body: 1.5;
-  --text-subheading: 18px;
-  --leading-subheading: 1.2;
-  --text-heading-lg: 48px;
-  --leading-heading-lg: 1.05;
-  --tracking-heading-lg: -1.44px;
-  --text-display: 72px;
-  --leading-display: 1;
-  --tracking-display: -4.32px;
+  --text-caption: 11px;
+  --leading-caption: 1.33;
+  --text-body-sm: 12px;
+  --leading-body-sm: 1.33;
+  --text-body: 14px;
+  --leading-body: 1.33;
+  --text-body-lg: 16px;
+  --leading-body-lg: 1.33;
 
   /* Typography — Weights */
-  --font-weight-w280: 280;
   --font-weight-regular: 400;
-  --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
   /* Spacing */
-  --spacing-unit: 4px;
   --spacing-4: 4px;
+  --spacing-6: 6px;
   --spacing-8: 8px;
+  --spacing-10: 10px;
+  --spacing-11: 11px;
   --spacing-12: 12px;
   --spacing-16: 16px;
   --spacing-20: 20px;
   --spacing-24: 24px;
-  --spacing-28: 28px;
   --spacing-32: 32px;
+  --spacing-38: 38px;
   --spacing-40: 40px;
-  --spacing-56: 56px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
 
   /* Layout */
   --page-max-width: 1200px;
-  --section-gap: 40px;
-  --card-padding: 16px;
+  --section-gap: 64px;
+  --card-padding: 0px;
   --element-gap: 12px;
 
   /* Border Radius */
   --radius-md: 4px;
   --radius-lg: 8px;
-  --radius-xl: 12px;
-  --radius-2xl: 16px;
+  --radius-xl: 11.4046px;
+  --radius-2xl: 17.1064px;
+  --radius-2xl-2: 20px;
+  --radius-2xl-3: 22.8092px;
+  --radius-3xl: 28px;
+  --radius-3xl-2: 32px;
   --radius-full: 9999px;
 
   /* Named Radii */
-  --radius-nav: 4px;
-  --radius-cards: 16px;
-  --radius-pills: 9999px;
-  --radius-inputs: 12px;
-  --radius-buttons: 8px;
+  --radius-cards: 28px;
+  --radius-chips: 9999px;
+  --radius-pills: 20px;
+  --radius-inputs: 9999px;
+  --radius-search: 9999px;
+  --radius-buttons: 9999px;
 
   /* Shadows */
-  --shadow-md: rgba(0, 0, 0, 0.13) 0px 3px 10px 0px;
+  --shadow-sm: rgba(0, 0, 0, 0.06) 0px 2px 8px 0px;
+  --shadow-sm-2: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px;
+  --shadow-lg: rgba(0, 0, 0, 0.12) 0px 4px 24px 0px;
+  --shadow-lg-2: rgba(69, 36, 219, 0.34) 0px 4px 24px 0px;
 
   /* Surfaces */
-  --surface-canvas: #ffffff;
-  --surface-card-surface: #ffffff;
-  --surface-dark-stage: #222325;
-  --surface-green-stage: #003912;
+  --surface-canvas: #f2f4f5;
+  --surface-surface: #ffffff;
+  --surface-elevated-card: #ffffff;
+  --surface-accent-product-image: #000000;
 }
 ```
 
@@ -327,55 +365,63 @@ Max-width 1200px centered container with generous outer padding. Hero is full-bl
 ```css
 @theme {
   /* Colors */
-  --color-fiverr-green: #1dbf73;
-  --color-forest-stage: #003912;
-  --color-carbon: #222325;
-  --color-graphite: #62646a;
-  --color-paper: #ffffff;
-  --color-mist: #dadbdd;
-  --color-fog: #c5c6c9;
-  --color-slate: #404145;
-  --color-smoke: #74767e;
+  --color-canvas-mist: #f2f4f5;
+  --color-pure-white: #ffffff;
+  --color-ink-black: #000000;
+  --color-faint-border: #ebebeb;
+  --color-muted-gray: #787574;
+  --color-cool-stone: #cccccc;
+  --color-warm-fog: #acb0aa;
+  --color-shop-violet: #5433eb;
+  --color-violet-wash: #c0b5f3;
+  --color-slate-ink: #332f2d;
+  --color-ash-veil: #665a54;
 
   /* Typography */
-  --font-macan: 'Macan', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-gt-standard: 'GT Standard', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-shopify-sans: 'Shopify Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   /* Typography — Scale */
-  --text-caption: 10px;
-  --leading-caption: 1.56;
-  --text-body-sm: 14px;
-  --leading-body-sm: 1.57;
-  --text-body: 16px;
-  --leading-body: 1.5;
-  --text-subheading: 18px;
-  --leading-subheading: 1.2;
-  --text-heading-lg: 48px;
-  --leading-heading-lg: 1.05;
-  --tracking-heading-lg: -1.44px;
-  --text-display: 72px;
-  --leading-display: 1;
-  --tracking-display: -4.32px;
+  --text-caption: 11px;
+  --leading-caption: 1.33;
+  --text-body-sm: 12px;
+  --leading-body-sm: 1.33;
+  --text-body: 14px;
+  --leading-body: 1.33;
+  --text-body-lg: 16px;
+  --leading-body-lg: 1.33;
 
   /* Spacing */
   --spacing-4: 4px;
+  --spacing-6: 6px;
   --spacing-8: 8px;
+  --spacing-10: 10px;
+  --spacing-11: 11px;
   --spacing-12: 12px;
   --spacing-16: 16px;
   --spacing-20: 20px;
   --spacing-24: 24px;
-  --spacing-28: 28px;
   --spacing-32: 32px;
+  --spacing-38: 38px;
   --spacing-40: 40px;
-  --spacing-56: 56px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
 
   /* Border Radius */
   --radius-md: 4px;
   --radius-lg: 8px;
-  --radius-xl: 12px;
-  --radius-2xl: 16px;
+  --radius-xl: 11.4046px;
+  --radius-2xl: 17.1064px;
+  --radius-2xl-2: 20px;
+  --radius-2xl-3: 22.8092px;
+  --radius-3xl: 28px;
+  --radius-3xl-2: 32px;
   --radius-full: 9999px;
 
   /* Shadows */
-  --shadow-md: rgba(0, 0, 0, 0.13) 0px 3px 10px 0px;
+  --shadow-sm: rgba(0, 0, 0, 0.06) 0px 2px 8px 0px;
+  --shadow-sm-2: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px;
+  --shadow-lg: rgba(0, 0, 0, 0.12) 0px 4px 24px 0px;
+  --shadow-lg-2: rgba(69, 36, 219, 0.34) 0px 4px 24px 0px;
 }
 ```

@@ -1,251 +1,267 @@
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, EyeOff, HandCoins, Lock, MessageCircleOff, Scale, Search, Sparkles, Undo2 } from "lucide-react";
+import { ArrowRight, BadgeCheck, ChevronRight, Star } from "lucide-react";
 import { CATEGORIES, getCategory } from "@/lib/categories";
-import { BASSINS, COMMUNE_NAMES } from "@/lib/guyane";
-import { euros } from "@/lib/format";
+import { BASSINS, COMMUNE_NAMES, canServe } from "@/lib/guyane";
+import { euros, splitList } from "@/lib/format";
 import { searchProviders } from "@/lib/queries";
 import { getCurrentUser } from "@/lib/auth";
-import { CategoryIcon } from "@/components/CategoryIcon";
-import { ProviderCard } from "@/components/ProviderCard";
-import { Avatar } from "@/components/Avatar";
+import { prisma } from "@/lib/db";
+import { timeAgo } from "@/lib/dates";
 import { SERENITY_MONTHLY_PRICE } from "@/lib/pricing";
-import { APP_NAME } from "@/lib/constants";
+import { CategoryIcon } from "@/components/CategoryIcon";
+import { Avatar } from "@/components/Avatar";
 import { Reveal } from "@/components/Reveal";
+import { Constellation, ConstellationCompacte } from "@/components/accueil/Constellation";
+import { Activite, type Evenement } from "@/components/accueil/Activite";
+import { Estimateur } from "@/components/accueil/Estimateur";
+import { Engagements } from "@/components/accueil/Engagements";
+import { Rail } from "@/components/accueil/Rail";
 
-const PROMISES = [
-  { Icon: Lock, title: "Payé seulement quand vous validez", text: "Votre argent reste en séquestre. Le prestataire est payé quand vous confirmez que le travail est fait, ou 72 h après sans signalement." },
-  { Icon: Undo2, title: "Frais remboursés, vraiment", text: "Prestataire absent ou annulation de sa part : 100 % remboursé, frais de service compris. Votre demande repart en ligne avec les autres offres." },
-  { Icon: EyeOff, title: "Votre numéro reste privé", text: "Messagerie intégrée, coordonnées masquées, adresse transmise seulement après paiement." },
-  { Icon: MessageCircleOff, title: "Avis sans représailles", text: "Double aveugle : chacun note sans voir la note de l'autre. Publication quand les deux ont noté, ou au bout de 14 jours." },
-  { Icon: Scale, title: "Litige tranché sous 48 h", text: "Un signalement gèle le paiement. Notre équipe décide sous 48 h : remboursement total, partiel ou versement." },
-  { Icon: HandCoins, title: "Juste prix, des deux côtés", text: "8 % de frais client, 12 % de commission sur la seule main-d'œuvre, affichés à tous. Un tarif plancher par service." },
-];
+type Style = React.CSSProperties & Record<`--${string}`, string>;
+const delai = (ms: number) => ({ "--delai": `${ms}ms` }) as Style;
 
-const QUICK = ["menage", "jardinage", "climatisation", "bricolage", "garde-enfants"];
-const POPULAR = ["menage", "jardinage", "climatisation", "bricolage", "haute-pression", "demenagement", "garde-enfants", "cours"];
+const RACCOURCIS = ["menage", "jardinage", "climatisation", "bricolage", "garde-enfants", "informatique"];
+const VEDETTES = ["jardinage", "climatisation", "bricolage", "haute-pression"];
 
 export default async function Home() {
-  const [user, providers] = await Promise.all([getCurrentUser(), searchProviders({})]);
-  const featured = providers.filter((p) => p.stats.reviews > 0).slice(0, 4);
-  const portraits = providers.slice(0, 4);
+  const [user, providers, recentes, missions] = await Promise.all([
+    getCurrentUser(),
+    searchProviders({}),
+    prisma.booking.findMany({ where: { status: "COMPLETED" }, orderBy: { completedAt: "desc" }, take: 12, include: { provider: true, job: true } }),
+    prisma.booking.count({ where: { status: "COMPLETED" } }),
+  ]);
+
+  const zone = (p: (typeof providers)[number]) => ({ commune: p.commune, serviceCommunes: splitList(p.serviceCommunes), radiusKm: p.radiusKm });
+  // nombre de prestataires disponibles par service et par commune, pour l'estimateur
+  const disponibles: Record<string, Record<string, number>> = {};
+  for (const c of CATEGORIES) {
+    disponibles[c.id] = {};
+    for (const commune of COMMUNE_NAMES) {
+      disponibles[c.id][commune] = providers.filter((p) => p.skills.some((s) => s.category === c.id) && canServe(zone(p), commune)).length;
+    }
+  }
+  const avis = providers.reduce((t, p) => t + p.stats.reviews, 0);
+  const chiffres = {
+    prestataires: providers.filter((p) => p.idStatus === "VERIFIED").length,
+    communes: COMMUNE_NAMES.filter((c) => providers.some((p) => canServe(zone(p), c))).length,
+    note: avis ? Math.round((providers.reduce((t, p) => t + p.stats.rating * p.stats.reviews, 0) / avis) * 10) / 10 : 0,
+    missions,
+  };
+  const evenements: Evenement[] = recentes.map((b) => ({
+    id: b.id,
+    prenom: b.provider.firstName,
+    nom: b.provider.lastName,
+    titre: b.job.title,
+    categorie: b.job.category,
+    commune: b.job.commune,
+    quand: timeAgo(b.completedAt ?? b.createdAt),
+  }));
+  const vedettes = providers.filter((p) => p.stats.reviews > 0).slice(0, 10);
+  const menage = getCategory("menage")!;
 
   return (
     <>
-      {/* Scène d'accueil */}
-      <section className="bg-carbon text-white">
-        <div className="container-app grid gap-10 py-14 md:grid-cols-[1.25fr_1fr] md:items-center md:py-20">
-          <div>
-            <p className="entree text-sm font-semibold text-white/70">Services à domicile, de Saint-Laurent-du-Maroni à Saint-Georges</p>
-            <h1 style={{ "--delai": "50ms" } as React.CSSProperties} className="entree display mt-4 text-[44px] text-white sm:text-6xl lg:text-[72px]">
-              Le bon prestataire, partout en Guyane<span className="text-vert">.</span>
-            </h1>
-            <p style={{ "--delai": "90ms" } as React.CSSProperties} className="entree mt-5 max-w-xl text-base text-white/75 sm:text-lg">
-              Décrivez votre besoin, comparez les offres de prestataires vérifiés près de chez vous, et ne payez qu&apos;une fois le travail validé.
+      {/* ——— Héros : le titre au centre, l'interface flotte autour ——— */}
+      <section className="relative overflow-hidden">
+        <div className="container-app relative xl:min-h-[780px]">
+          <Constellation />
+          <div className="relative mx-auto max-w-[720px] pb-16 pt-14 text-center sm:pt-20 xl:pb-28 xl:pt-28">
+            <p className="entree inline-flex items-center gap-2 rounded-full bg-papier py-1.5 pl-2 pr-4 text-sm shadow-[var(--shadow-pastille)]" style={delai(0)}>
+              <span className="h-2 w-2 rounded-full bg-violet" /> Services à domicile, partout en Guyane
             </p>
-            <form action="/demande/nouvelle" style={{ "--delai": "120ms" } as React.CSSProperties} className="entree mt-7 flex max-w-2xl flex-col gap-2 rounded bg-papier p-2 text-carbon sm:flex-row sm:items-center sm:gap-0 sm:p-1">
-              <select name="categorie" aria-label="Service" className="min-w-0 flex-1 rounded border-0 bg-transparent px-4 py-3 text-base outline-none sm:border-r sm:border-brume">
+            <h1 className="display mt-6 text-[42px] sm:text-6xl lg:text-[68px]">
+              <span className="ligne"><span style={delai(80)}>Votre maison,</span></span>
+              <span className="ligne"><span style={delai(170)}>entre de bonnes mains.</span></span>
+            </h1>
+            <p className="entree mx-auto mt-6 max-w-lg text-lg leading-relaxed text-gris" style={delai(280)}>
+              Des prestataires vérifiés près de chez vous, un prix connu d&apos;avance, et un paiement versé seulement quand le travail est validé.
+            </p>
+            <form action="/demande/nouvelle" className="entree mx-auto mt-8 flex max-w-xl items-center gap-1 rounded-full border border-black/10 bg-papier p-1.5 pl-2 shadow-[var(--shadow-flottante)]" style={delai(360)}>
+              <select name="categorie" aria-label="Service" className="min-w-0 flex-1 rounded-full bg-transparent px-3 py-2.5 text-base outline-none">
                 {CATEGORIES.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
-              <select name="commune" aria-label="Commune" className="min-w-0 flex-1 rounded border-0 bg-transparent px-4 py-3 text-base outline-none" defaultValue={user?.commune ?? "Cayenne"}>
+              <span className="h-6 w-px shrink-0 bg-filet" aria-hidden />
+              <select name="commune" aria-label="Commune" className="min-w-0 flex-1 rounded-full bg-transparent px-3 py-2.5 text-base outline-none" defaultValue={user?.commune ?? "Cayenne"}>
                 {COMMUNE_NAMES.map((c) => <option key={c}>{c}</option>)}
               </select>
-              <button className="flex h-12 shrink-0 items-center justify-center gap-2 rounded bg-carbon px-4 font-bold text-white transition hover:bg-ardoise active:scale-[0.97] sm:w-12 sm:px-0" aria-label="Publier ma demande">
-                <Search className="h-5 w-5" /><span className="sm:hidden">Publier ma demande</span>
+              <button className="group flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-violet text-white shadow-[var(--shadow-violet)] transition-transform duration-150 ease-out active:scale-90" aria-label="Publier ma demande">
+                <ArrowRight className="h-5 w-5 transition-transform duration-200 ease-out group-hover:translate-x-0.5" />
               </button>
             </form>
-            <div style={{ "--delai": "145ms" } as React.CSSProperties} className="entree mt-5 flex flex-wrap gap-3">
-              {QUICK.map((id) => (
-                <Link key={id} href={`/demande/nouvelle?categorie=${id}`} className="pill-vert">
-                  {getCategory(id)!.name}<ArrowRight className="h-4 w-4" />
-                </Link>
+            <ul className="mt-6 flex flex-wrap justify-center gap-2">
+              {RACCOURCIS.map((id, i) => (
+                <li key={id} className="entree" style={delai(440 + i * 40)}>
+                  <Link href={`/services/${id}`} className="pill transition-[transform,box-shadow] duration-200 ease-out hover:shadow-[var(--shadow-flottante)] pointer-fine:hover:-translate-y-0.5">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-toile"><CategoryIcon category={id} className="h-4 w-4" /></span>
+                    {getCategory(id)!.name}
+                  </Link>
+                </li>
               ))}
-            </div>
-          </div>
-
-          {/* Démonstration du produit : estimation et offres comparées */}
-          <div className="hidden md:block">
-            <div style={{ "--delai": "165ms" } as React.CSSProperties} className="entree rounded-[var(--radius-carte)] bg-papier p-6 text-carbon">
-              <p className="text-sm font-semibold text-graphite">Estimation instantanée</p>
-              <p className="mt-1 text-xl font-semibold tracking-[-0.02em]">Débroussaillage · 500 m² de friche</p>
-              <dl className="mt-5 grid grid-cols-3 gap-3 border-y border-brume py-4 text-center">
-                <Stat label="Durée estimée" value="4 h 30" />
-                <Stat label="Tarif conseillé" value="23 €/h" />
-                <Stat label="Offres reçues" value="3" />
-              </dl>
-              <ul className="mt-4 space-y-2">
-                {[["Jordan L.", "Cayenne", 10350], ["Alexis E.", "Macouria", 10200], ["Chong Y.", "Roura", 10600]].map(([n, c, p], i) => (
-                  <li key={String(n)} className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-sm ${i === 0 ? "border border-vert" : "border border-brume"}`}>
-                    <span><span className="font-semibold">{n}</span> <span className="text-graphite">· {c}</span></span>
-                    <span className="font-bold tabular-nums">{euros(Number(p))}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-3 text-xs text-fumee">Prix total affiché d&apos;emblée, déplacement et frais compris.</p>
-            </div>
+            </ul>
+            <ConstellationCompacte />
           </div>
         </div>
       </section>
 
-      {/* Bandeau d'icônes de catégories */}
-      <section className="border-b border-brume">
-        <div className="container-app">
-          <ul className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 py-8 sm:mx-0 sm:grid sm:grid-cols-6 sm:px-0 lg:grid-cols-11">
-            {CATEGORIES.map((c) => (
-              <li key={c.id} className="w-24 shrink-0 snap-start sm:w-auto">
-                <Link href={`/services/${c.id}`} className="group flex flex-col items-center gap-3 rounded-lg px-1 py-2 text-center">
-                  <CategoryIcon category={c.id} className="h-8 w-8 stroke-[1.4] text-carbon transition group-hover:text-vert-texte" />
-                  <span className="text-sm leading-tight text-ardoise group-hover:text-carbon">{c.name}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {/* ——— Chiffres réels et fil des dernières missions (remplace « Comment ça marche ») ——— */}
+      <div className="bg-papier">
+        <Activite evenements={evenements} chiffres={chiffres} />
+      </div>
 
-      {/* Services populaires : cartes sur scène vert sombre */}
-      <section className="container-app py-14">
-        <div className="flex items-end justify-between gap-4">
+      {/* ——— Services ——— */}
+      <section className="container-app py-16 sm:py-20">
+        <Link href="/prestataires" className="group inline-flex items-center gap-1">
           <h2 className="heading text-3xl sm:text-[40px]">Services populaires</h2>
-          <Link href="/prestataires" className="hidden text-sm font-semibold text-vert-texte sm:inline">Tous les prestataires</Link>
-        </div>
-        <Reveal as="ul" className="-mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-4 pb-4 sm:mx-0 sm:px-0">
-          {POPULAR.map((id) => {
+          <ChevronRight className="h-7 w-7 transition-transform duration-200 ease-out group-hover:translate-x-1" />
+        </Link>
+        <Reveal className="mt-7 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:grid-rows-2">
+          <Link href="/services/menage" className="scene group relative col-span-2 flex min-h-[260px] flex-col justify-between overflow-hidden p-7 lg:row-span-2">
+            <div>
+              <p className="text-sm text-violet-voile">Le plus demandé</p>
+              <p className="display mt-2 text-4xl sm:text-5xl">Ménage</p>
+              <p className="mt-2 max-w-xs text-white/70">{menage.pitch}</p>
+            </div>
+            <div className="flex items-end justify-between">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm text-encre">dès {euros(menage.minHourly)}/h <ArrowRight className="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5" /></span>
+              <CategoryIcon category="menage" className="h-28 w-28 stroke-[0.9] text-violet-voile transition-transform duration-500 ease-out pointer-fine:group-hover:-rotate-6 pointer-fine:group-hover:scale-105 sm:h-36 sm:w-36" />
+            </div>
+          </Link>
+          {VEDETTES.map((id) => {
             const c = getCategory(id)!;
             return (
-              <li key={id} className="w-[200px] shrink-0 snap-start">
-                <Link href={`/services/${id}`} className="scene group relative flex h-[250px] flex-col overflow-hidden px-4 pt-6">
-                  <span className="text-base font-semibold leading-snug">{c.name}</span>
-                  <span className="mt-1 text-sm text-white/70">dès {euros(c.minHourly)}/h</span>
-                  <CategoryIcon category={id} className="absolute -bottom-3 -right-3 h-32 w-32 stroke-[1] text-vert transition-transform duration-300 ease-out pointer-fine:group-hover:-translate-x-1.5 pointer-fine:group-hover:-translate-y-1.5" />
-                </Link>
-              </li>
+              <Link key={id} href={`/services/${id}`} className="card group flex flex-col p-2 transition-[transform,box-shadow] duration-200 ease-out hover:shadow-[var(--shadow-flottante)] pointer-fine:hover:-translate-y-1">
+                <span className="flex aspect-[4/3] items-center justify-center rounded-[var(--radius-interieur)] bg-toile">
+                  <CategoryIcon category={id} className="h-12 w-12 stroke-[1.2] transition-transform duration-300 ease-out pointer-fine:group-hover:scale-110" />
+                </span>
+                <span className="px-2 pb-2 pt-3">
+                  <span className="block text-[15px] font-medium leading-tight tracking-[-0.02em]">{c.name}</span>
+                  <span className="mt-0.5 block text-xs text-gris">dès {euros(c.minHourly)}/h</span>
+                </span>
+              </Link>
             );
           })}
         </Reveal>
-      </section>
-
-      {/* Ce qui change : rangée d'avantages sans cartes */}
-      <section className="container-app pb-14">
-        <h2 className="heading text-3xl sm:text-[40px]">Ce qui change avec {APP_NAME}</h2>
-        <p className="mt-2 max-w-2xl text-graphite">Nous avons écouté les clients et les prestataires des plateformes existantes. Voici ce que nous faisons autrement.</p>
-        <Reveal className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-          {PROMISES.map(({ Icon, title, text }) => (
-            <div key={title} className="flex gap-3">
-              <Icon className="h-8 w-8 shrink-0 stroke-[1.4] text-carbon" />
-              <div>
-                <h3 className="text-lg font-semibold tracking-[-0.01em]">{title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-ardoise">{text}</p>
-              </div>
-            </div>
+        <div className="mt-5 flex flex-wrap gap-2">
+          {CATEGORIES.filter((c) => c.id !== "menage" && !VEDETTES.includes(c.id)).map((c) => (
+            <Link key={c.id} href={`/services/${c.id}`} className="pill py-1 pl-1 text-sm transition-[box-shadow] duration-200 hover:shadow-[var(--shadow-flottante)]">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-toile"><CategoryIcon category={c.id} className="h-3.5 w-3.5" /></span>
+              {c.name}
+            </Link>
           ))}
-        </Reveal>
-        <Link href="/garanties" className="mt-8 inline-flex items-center gap-1 text-sm font-semibold text-vert-texte">Toutes nos garanties <ArrowRight className="h-4 w-4" /></Link>
-      </section>
-
-      {/* Comment ça marche */}
-      <section className="border-y border-brume py-14">
-        <div className="container-app">
-          <h2 className="heading text-3xl sm:text-[40px]">Comment ça marche</h2>
-          <Reveal as="ol" className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              ["Décrivez", "Quelques questions simples : on estime la durée et le budget pour vous."],
-              ["Comparez", "Des offres au prix total, avec avis certifiés, fiabilité et langues parlées."],
-              ["Réservez", "Payez en ligne : l'argent est bloqué en séquestre, l'adresse est transmise au prestataire."],
-              ["Validez", "Travail fait ? Vous validez et le prestataire est payé. Un souci ? Le paiement est gelé."],
-            ].map(([t, d], i) => (
-              <li key={t}>
-                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-carbon text-sm font-bold">{i + 1}</span>
-                <h3 className="mt-4 text-lg font-semibold">{t}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-ardoise">{d}</p>
-              </li>
-            ))}
-          </Reveal>
         </div>
       </section>
 
-      {/* Prestataires mis en avant */}
-      {featured.length > 0 && (
-        <section className="container-app py-14">
-          <div className="flex items-end justify-between gap-4">
+      {/* ——— Estimateur interactif ——— */}
+      <section id="estimer" className="container-app pb-16 sm:pb-20">
+        <Estimateur disponibles={disponibles} communeParDefaut={user?.commune ?? "Cayenne"} />
+      </section>
+
+      {/* ——— Engagements (remplace « Ce qui change ») ——— */}
+      <section className="container-app pb-16 sm:pb-20">
+        <div className="max-w-2xl">
+          <h2 className="heading text-3xl sm:text-[40px] sm:leading-[1.05]">Six engagements, écrits noir sur blanc.</h2>
+          <p className="mt-3 text-lg text-gris">Ce que les clients et les prestataires reprochent aux plateformes de services, et ce que nous faisons à la place.</p>
+        </div>
+        <div className="mt-8">
+          <Engagements />
+        </div>
+      </section>
+
+      {/* ——— Prestataires mis en avant ——— */}
+      {vedettes.length > 0 && (
+        <section className="container-app pb-16 sm:pb-20">
+          <Link href="/prestataires" className="group inline-flex items-center gap-1">
             <h2 className="heading text-3xl sm:text-[40px]">Ils ont la cote</h2>
-            <Link href="/prestataires" className="text-sm font-semibold text-vert-texte">Voir tous les prestataires</Link>
+            <ChevronRight className="h-7 w-7 transition-transform duration-200 ease-out group-hover:translate-x-1" />
+          </Link>
+          <div className="mt-7">
+            <Rail label="Prestataires les mieux notés">
+              {vedettes.map((p) => (
+                <li key={p.id} className="w-[220px] shrink-0 snap-start">
+                  <Link href={`/prestataires/${p.id}`} className="card group block p-2 transition-[transform,box-shadow] duration-200 ease-out hover:shadow-[var(--shadow-flottante)] pointer-fine:hover:-translate-y-1">
+                    <span className="relative flex aspect-square items-center justify-center rounded-[var(--radius-interieur)] bg-toile">
+                      <span className="transition-transform duration-300 ease-out pointer-fine:group-hover:scale-105"><Avatar user={p} size={88} /></span>
+                      {p.idStatus === "VERIFIED" && <BadgeCheck className="absolute right-3 top-3 h-5 w-5 text-violet" aria-label="Vérifié" />}
+                    </span>
+                    <span className="block px-2 pb-2 pt-3">
+                      <span className="block text-[15px] font-medium tracking-[-0.02em]">{p.firstName} {p.lastName[0]}.</span>
+                      <span className="mt-0.5 flex items-center gap-1 text-xs text-gris">
+                        <Star className="h-3 w-3" fill="#000" stroke="#000" /> {p.stats.rating.toFixed(1).replace(".", ",")} ({p.stats.reviews}) · {p.commune}
+                      </span>
+                      <span className="mt-3 flex gap-0.5">
+                        {p.skills.slice(0, 4).map((s) => (
+                          <span key={s.category} className="flex h-9 w-9 items-center justify-center rounded-xl bg-toile" title={getCategory(s.category)?.name}>
+                            <CategoryIcon category={s.category} className="h-4 w-4" />
+                          </span>
+                        ))}
+                        <span className="ml-auto self-center text-sm font-medium tabular-nums">{euros(Math.min(...p.skills.map((s) => s.hourlyRate)))}<span className="text-xs text-gris">/h</span></span>
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </Rail>
           </div>
-          <Reveal className="mt-6 grid gap-3 md:grid-cols-2">
-            {featured.map((p) => <ProviderCard key={p.id} p={p} />)}
-          </Reveal>
         </section>
       )}
 
-      {/* Bandeau Pass Sérénité, scène vert sombre */}
-      <section className="bg-foret text-white">
-        <div className="container-app grid gap-8 py-16 md:grid-cols-[1.4fr_1fr] md:items-center">
-          <div>
-            <p className="text-sm font-semibold text-vert">Pass Sérénité</p>
-            <h2 className="display mt-3 text-4xl text-white sm:text-5xl">0 € de frais de service, toute l&apos;année.</h2>
-            <p className="mt-4 max-w-xl text-white/75">Missions récurrentes planifiées (ménage chaque semaine, jardin chaque mois), paiement automatique et support prioritaire, pour {euros(SERENITY_MONTHLY_PRICE)} par mois, sans engagement.</p>
+      {/* ——— Deux cartes : Pass Sérénité et prestataires ——— */}
+      <section className="container-app pb-16 sm:pb-20">
+        <Reveal className="grid gap-4 lg:grid-cols-2">
+          <div className="relative overflow-hidden rounded-[var(--radius-carte)] bg-encre p-8 text-white shadow-[var(--shadow-douce)] sm:p-10">
+            <p className="text-sm text-violet-voile">Pass Sérénité</p>
+            <h2 className="display mt-3 text-4xl text-white sm:text-5xl">0 € de frais, toute l&apos;année.</h2>
+            <p className="mt-4 max-w-md text-white/70">Missions récurrentes planifiées, paiement automatique, support prioritaire. Sans engagement.</p>
+            <p className="mt-6 text-3xl font-medium tracking-[-0.05em]">{euros(SERENITY_MONTHLY_PRICE)}<span className="text-base text-white/60"> / mois</span></p>
+            <Link href="/pass-serenite" className="btn mt-6 bg-papier px-6 py-3 text-encre hover:bg-toile">Découvrir le Pass</Link>
+            <div aria-hidden className="astre absolute right-6 top-8 hidden rounded-full bg-white/10 px-4 py-2 text-sm backdrop-blur sm:block" style={{ "--delai": "200ms", "--duree-flotte": "6s", "--amplitude": "-8px" } as Style}>
+              Frais de service : <span className="font-medium">0 €</span>
+            </div>
           </div>
-          <div className="md:justify-self-end">
-            <Link href="/pass-serenite" className="btn border-[1.5px] border-white bg-transparent px-6 py-3 text-white hover:bg-white hover:text-carbon">Découvrir le Pass</Link>
+          <div className="card flex flex-col justify-between p-8 sm:p-10">
+            <div>
+              <p className="text-sm text-violet">Prestataires</p>
+              <h2 className="display mt-3 text-4xl sm:text-5xl">Gagnez plus en rendant service.</h2>
+              <p className="mt-4 max-w-md text-gris">12 % de commission sur la main-d&apos;œuvre seulement, rien sur vos déplacements ni vos fournitures. Paiement garanti dès la validation.</p>
+            </div>
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+              <Link href="/devenir-prestataire" className="btn-primary group px-6 py-3">
+                Proposer mes services <ArrowRight className="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5" />
+              </Link>
+              <div className="flex">
+                {providers.slice(0, 5).map((p, i) => (
+                  <span key={p.id} className="-ml-3 rounded-full ring-4 ring-papier first:ml-0" style={{ zIndex: 5 - i }}>
+                    <Avatar user={p} size={44} />
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
-      {/* Bandeau prestataires, scène carbone avec portraits superposés */}
-      <section className="bg-carbon text-white">
-        <div className="container-app grid gap-10 py-16 md:grid-cols-[1.4fr_1fr] md:items-center">
-          <div>
-            <p className="text-sm font-semibold text-vert">Prestataires</p>
-            <h2 className="display mt-3 text-4xl text-white sm:text-5xl">Gagnez plus en rendant service.</h2>
-            <p className="mt-4 max-w-xl text-white/75">Commission de 12 % sur la main-d&apos;œuvre seulement, rien sur vos déplacements ni vos fournitures. Paiement garanti dès la validation, ou automatiquement après 72 h.</p>
-            <Link href="/devenir-prestataire" className="btn mt-7 border-[1.5px] border-white bg-transparent px-6 py-3 text-white hover:bg-white hover:text-carbon">Proposer mes services</Link>
-          </div>
-          <Reveal as="ul" className="flex overflow-hidden pb-1 md:justify-self-end">
-            {portraits.map((p, i) => (
-              <li key={p.id} className="-ml-4 w-[96px] shrink-0 first:ml-0 sm:w-[120px] lg:w-[140px]" style={{ zIndex: i + 1 }}>
-                <div className="rounded-xl border border-carbon bg-ardoise p-3 shadow-[var(--shadow-scene)]">
-                  <div className="flex aspect-square items-center justify-center rounded-lg bg-carbon">
-                    <Avatar user={p} size={56} />
-                  </div>
-                  <p className="mt-2 truncate text-sm font-semibold">{p.firstName}</p>
-                  <p className="truncate text-xs text-white/60">{getCategory(p.skills[0]?.category)?.name}</p>
-                </div>
-              </li>
+      {/* ——— Couverture ——— */}
+      <section className="container-app pb-20">
+        <div className="card p-8 sm:p-10">
+          <h2 className="heading text-3xl sm:text-[40px] sm:leading-[1.05]">De Saint-Laurent-du-Maroni à Saint-Georges.</h2>
+          <p className="mt-3 max-w-2xl text-gris">Y compris le fleuve : dans les communes sans accès routier, seuls les prestataires présents sur place reçoivent les demandes.</p>
+          <Reveal className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+            {BASSINS.map((b) => (
+              <div key={b.name}>
+                <h3 className="text-sm font-medium">{b.name}</h3>
+                <ul className="mt-3 flex flex-wrap gap-1.5">
+                  {b.communes.map((c) => (
+                    <li key={c} className="rounded-full bg-toile px-3 py-1 text-xs">{c}</li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </Reveal>
+          <p className="mt-8 text-xs text-gris">
+            Crédit d&apos;impôt de 50 % pour les services à la personne réalisés par un prestataire déclaré (ménage, jardinage, petit bricolage, garde d&apos;enfants, soutien scolaire, aide aux seniors, assistance informatique).
+          </p>
         </div>
       </section>
-
-      {/* Couverture */}
-      <section className="container-app py-14">
-        <h2 className="heading text-3xl sm:text-[40px]">Toute la Guyane, y compris le fleuve</h2>
-        <Reveal className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-5">
-          {BASSINS.map((b) => (
-            <div key={b.name} className="border-t border-carbon pt-3">
-              <h3 className="font-semibold">{b.name}</h3>
-              <p className="mt-1 text-sm text-graphite">{b.communes.join(", ")}</p>
-            </div>
-          ))}
-        </Reveal>
-        <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ardoise">
-          <li className="inline-flex items-center gap-1.5"><BadgeCheck className="h-4 w-4 text-vert-texte" />Prestataires vérifiés</li>
-          <li className="inline-flex items-center gap-1.5"><Lock className="h-4 w-4 text-vert-texte" />Paiement en séquestre</li>
-          <li className="inline-flex items-center gap-1.5"><Sparkles className="h-4 w-4 text-vert-texte" />Crédit d&apos;impôt de 50 %*</li>
-        </ul>
-        <p className="mt-3 text-xs text-fumee">
-          Communes sans accès routier : seuls les prestataires qui y habitent ou s&apos;y rendent régulièrement reçoivent les demandes.
-          *Pour les services à la personne réalisés par un prestataire déclaré (ménage, jardinage, petit bricolage, garde d&apos;enfants, soutien scolaire, aide aux seniors, assistance informatique).
-        </p>
-      </section>
     </>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <dt className="sr-only">{label}</dt>
-      <dd className="text-2xl font-semibold tracking-[-0.03em]">{value}</dd>
-      <p className="text-[11px] text-fumee">{label}</p>
-    </div>
   );
 }

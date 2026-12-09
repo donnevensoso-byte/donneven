@@ -81,8 +81,8 @@ Les données de démo comprennent 18 prestataires répartis sur la Guyane (Saint
 
 - **Next.js 16** (App Router, Server Components, Server Actions), **React 19** et **TypeScript**
 - **Prisma 6** : SQLite en local. Passez `provider` à `postgresql` dans `prisma/schema.prisma` pour la production.
-- **Tailwind CSS 4**, design system dans [`DESIGN.md`](DESIGN.md) : neutres carbone et graphite, un seul vert (`#1dbf73`), scènes sombres `carbon` et `foret`, police **Inter** (titres ultra-légers à 280), icônes **Lucide**
-- **Animations** en CSS pur, sans bibliothèque : entrée en cascade et apparitions au défilement sur l'accueil, menu, étapes de l'assistant, volets dépliables, nouveaux messages, retour à l'appui. Courbes `--ease-out` / `--ease-in-out` dans `globals.css`, mode « mouvement réduit » respecté
+- **Tailwind CSS 4**, design system dans [`DESIGN.md`](DESIGN.md) : fond toile `#f2f4f5`, cartes blanches de 28 px détachées par une ombre douce, pastilles, un seul accent violet `#5433eb`, police **Inter** à l'interlettrage serré, icônes **Lucide**
+- **Animations** en CSS, sans bibliothèque : sur l'accueil, constellation de cartes flottantes, titre révélé ligne par ligne, compteurs, fil d'activité défilant, estimateur dont les valeurs roulent, six engagements démontrés par des illustrations animées (rotation automatique) ; ailleurs, menu, étapes de l'assistant, volets, nouveaux messages, retour à l'appui. Mode « mouvement réduit » respecté (mouvements continus arrêtés, fondus à la place)
 - Authentification maison : mots de passe hachés avec bcrypt, session JWT dans un cookie `httpOnly`
 - **Stripe Checkout** et webhook `/api/stripe/webhook`, activés dès que `STRIPE_SECRET_KEY` est défini
 

@@ -1,8 +1,8 @@
-// Statuts dans le système neutre + vert : vert détouré = en ordre, carbone = action attendue,
-// voile = terminé ou inactif, rouge = litige.
-const OK = "border border-vert bg-papier text-vert-texte";
-const ACTION = "bg-carbon text-white";
-const NEUTRE = "bg-voile text-graphite";
+// Statuts dans le système neutre + violet : violet détouré = en ordre, noir = action attendue,
+// toile = terminé ou inactif, rouge = litige.
+const OK = "border border-violet bg-papier text-violet";
+const ACTION = "bg-encre text-white";
+const NEUTRE = "bg-toile text-gris";
 const LITIGE = "border border-alerte-500 bg-papier text-alerte-600";
 
 const BOOKING: Record<string, [string, string]> = {
@@ -29,6 +29,6 @@ const OFFER: Record<string, [string, string]> = {
 
 export function StatusBadge({ status, kind = "booking" }: { status: string; kind?: "booking" | "job" | "offer" }) {
   const map = kind === "job" ? JOB : kind === "offer" ? OFFER : BOOKING;
-  const [label, tone] = map[status] ?? [status, "bg-voile"];
+  const [label, tone] = map[status] ?? [status, "bg-toile"];
   return <span className={`chip shrink-0 whitespace-nowrap ${tone}`}>{label}</span>;
 }

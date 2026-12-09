@@ -22,12 +22,12 @@ export default function HelpPage() {
       <div className="mt-6 space-y-2">
         {FAQ.map(([q, a]) => (
           <details key={q} className="card depliant p-4">
-            <summary className="flex cursor-pointer items-center justify-between gap-3 font-semibold">{q}<ChevronRight className="chevron h-5 w-5 shrink-0 text-graphite" aria-hidden /></summary>
+            <summary className="flex cursor-pointer items-center justify-between gap-3 font-semibold">{q}<ChevronRight className="chevron h-5 w-5 shrink-0 text-gris" aria-hidden /></summary>
             <p className="mt-2 text-sm text-ardoise">{a}</p>
           </details>
         ))}
       </div>
-      <p className="mt-8 text-sm text-graphite">Une autre question ? Écrivez-nous : <a href={`mailto:${SUPPORT_EMAIL}`} className="text-vert-texte underline">{SUPPORT_EMAIL}</a></p>
+      <p className="mt-8 text-sm text-gris">Une autre question ? Écrivez-nous : <a href={`mailto:${SUPPORT_EMAIL}`} className="text-violet underline">{SUPPORT_EMAIL}</a></p>
     </div>
   );
 }

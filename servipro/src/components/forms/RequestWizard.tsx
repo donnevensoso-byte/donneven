@@ -71,14 +71,14 @@ export function RequestWizard(props: {
       <ol className="flex gap-1.5" aria-label="Étapes">
         {STEPS.map((s, i) => (
           <li key={s} className="flex-1">
-            <div className={`h-1.5 rounded-full transition-colors duration-300 ${i <= step ? "bg-vert" : "bg-brume"}`} />
-            <span className={`mt-1 hidden text-[11px] sm:block ${i === step ? "font-semibold text-vert-texte" : "text-fumee"}`}>{s}</span>
+            <div className={`h-1.5 rounded-full transition-colors duration-300 ${i <= step ? "bg-violet" : "bg-filet"}`} />
+            <span className={`mt-1 hidden text-[11px] sm:block ${i === step ? "font-semibold text-violet" : "text-gris"}`}>{s}</span>
           </li>
         ))}
       </ol>
 
       {props.invited && (
-        <p className="rounded-xl bg-voile px-4 py-3 text-sm text-carbon">
+        <p className="rounded-xl bg-toile px-4 py-3 text-sm text-encre">
           Demande envoyée en priorité à <strong>{props.invited.name}</strong>. D&apos;autres prestataires pourront aussi vous faire une offre.
         </p>
       )}
@@ -92,7 +92,7 @@ export function RequestWizard(props: {
               type="button"
               key={c.id}
               onClick={() => pickCategory(c.id)}
-              className={`card flex items-center gap-3 p-3 text-left text-sm font-semibold transition hover:border-vert ${c.id === categoryId ? "border-vert ring-2 ring-vert/20" : ""}`}
+              className={`card flex items-center gap-3 border-2 p-3 text-left text-sm font-medium transition-[border-color,box-shadow] duration-150 hover:shadow-[var(--shadow-flottante)] ${c.id === categoryId ? "border-violet" : "border-transparent"}`}
             >
               <CategoryBadge category={c.id} size={36} />
               {c.name}
@@ -107,7 +107,7 @@ export function RequestWizard(props: {
           <CategoryBadge category={categoryId} />
           <div>
             <h2 className="heading text-2xl">{category.name}</h2>
-            <button type="button" onClick={() => setStep(0)} className="text-sm text-vert-texte underline">Changer de service</button>
+            <button type="button" onClick={() => setStep(0)} className="text-sm text-violet underline">Changer de service</button>
           </div>
         </div>
         <fieldset>
@@ -118,7 +118,7 @@ export function RequestWizard(props: {
                 type="button"
                 key={s.id}
                 onClick={() => setSub(s.id)}
-                className={`rounded-full border px-3.5 py-1.5 text-sm ${s.id === sub ? "border-vert bg-carbon text-white" : "border-brouillard bg-white"}`}
+                className={`rounded-full border px-3.5 py-1.5 text-sm ${s.id === sub ? "border-violet bg-encre text-white" : "border-pierre bg-white"}`}
               >
                 {s.name}
               </button>
@@ -129,8 +129,8 @@ export function RequestWizard(props: {
           {category.questions.map((q) => (
             <div key={q.id}>
               {q.type === "checkbox" ? (
-                <label className="flex h-full items-center gap-2 rounded-xl border border-brouillard bg-white px-3.5 py-2.5 text-sm">
-                  <input type="checkbox" className="accent-vert" checked={answers[q.id] === true} onChange={(e) => setAnswers({ ...answers, [q.id]: e.target.checked })} />
+                <label className="flex h-full items-center gap-2 rounded-xl border border-pierre bg-white px-3.5 py-2.5 text-sm">
+                  <input type="checkbox" className="accent-violet" checked={answers[q.id] === true} onChange={(e) => setAnswers({ ...answers, [q.id]: e.target.checked })} />
                   {q.label}
                 </label>
               ) : q.type === "select" ? (
@@ -158,7 +158,7 @@ export function RequestWizard(props: {
           ))}
         </div>
         {category.notice && (
-          <p className="flex gap-2 rounded-xl bg-voile p-3 text-sm text-ardoise"><Info className="mt-0.5 h-4 w-4 shrink-0" />{category.notice}</p>
+          <p className="flex gap-2 rounded-xl bg-toile p-3 text-sm text-ardoise"><Info className="mt-0.5 h-4 w-4 shrink-0" />{category.notice}</p>
         )}
         <EstimateBox minutes={est.minutes} helpers={est.helpers} low={low} high={high} note={est.note} sap={category.sap} />
       </section>
@@ -183,7 +183,7 @@ export function RequestWizard(props: {
               {RECURRENCES.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
             </select>
             {recurrence !== "NONE" && !props.serenity && (
-              <span className="mt-1 block text-xs text-vert-texte">Avec le Pass Sérénité, les prochaines missions sont planifiées et payées automatiquement, sans frais.</span>
+              <span className="mt-1 block text-xs text-violet">Avec le Pass Sérénité, les prochaines missions sont planifiées et payées automatiquement, sans frais.</span>
             )}
           </label>
           <label>
@@ -194,14 +194,14 @@ export function RequestWizard(props: {
           </label>
         </div>
         {roadless && (
-          <p className="rounded-xl bg-voile p-3 text-sm text-ardoise">
+          <p className="rounded-xl bg-toile p-3 text-sm text-ardoise">
             {commune} n&apos;est pas reliée par la route : seuls les prestataires présents sur place recevront votre demande.
           </p>
         )}
         <label className="block">
           <span className="label">Adresse précise</span>
           <input name="address" className="input" value={address} onChange={(e) => setAddress(e.target.value)} placeholder="N°, rue, lotissement, repère…" required minLength={5} />
-          <span className="mt-1 flex items-center gap-1 text-xs text-fumee"><Lock className="h-3 w-3" />Visible uniquement par le prestataire choisi, après paiement.</span>
+          <span className="mt-1 flex items-center gap-1 text-xs text-gris"><Lock className="h-3 w-3" />Visible uniquement par le prestataire choisi, après paiement.</span>
         </label>
       </section>
 
@@ -233,7 +233,7 @@ export function RequestWizard(props: {
       {/* 5. Récapitulatif */}
       <section hidden={step !== 4} className="space-y-4">
         <h2 className="heading text-2xl">Tout est bon ?</h2>
-        <div className="card divide-y divide-brume text-sm">
+        <div className="card divide-y divide-filet text-sm">
           <Recap label="Service" value={`${category.name} · ${subName}`} />
           <Recap label="Détails" value={describeAnswers(category, answers).join(" · ") || "—"} />
           <Recap label="Quand" value={`${new Date(`${date}T12:00:00`).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })} · ${TIME_SLOTS.find((s) => s.id === slot)?.label}`} />
@@ -241,9 +241,9 @@ export function RequestWizard(props: {
           <Recap label="Titre" value={title || subName} />
         </div>
         <EstimateBox minutes={est.minutes} helpers={est.helpers} low={low} high={high} sap={category.sap} serenity={props.serenity} />
-        <ul className="space-y-1.5 text-sm text-graphite">
+        <ul className="space-y-1.5 text-sm text-gris">
           {["Publier est gratuit et sans engagement.", "Vous ne payez qu'en acceptant une offre, et le prestataire n'est payé qu'après votre validation.", "Votre numéro et votre adresse restent privés."].map((t) => (
-            <li key={t} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-vert-texte" />{t}</li>
+            <li key={t} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-violet" />{t}</li>
           ))}
         </ul>
         <FormMessage state={state} />
@@ -274,15 +274,15 @@ function EstimateBox(p: { minutes: number; helpers: number; low: number; high: n
       <p className="text-xs font-semibold uppercase tracking-wide text-white/70">Estimation {APP_NAME}</p>
       <div className="mt-2 flex flex-wrap items-end gap-x-6 gap-y-2">
         <div>
-          <p className="font-display text-3xl font-bold">{formatDuration(p.minutes)}</p>
+          <p className="font-display text-3xl font-semibold">{formatDuration(p.minutes)}</p>
           <p className="text-xs text-white/70">{p.helpers > 1 ? `${p.helpers} personnes conseillées` : "durée estimée"}</p>
         </div>
         <div>
-          <p className="font-display text-3xl font-bold text-vert">{euros(p.low)} – {euros(p.high)}</p>
+          <p className="font-display text-3xl font-semibold text-violet-voile">{euros(p.low)} – {euros(p.high)}</p>
           <p className="text-xs text-white/70">main-d&apos;œuvre, hors déplacement · frais de service {p.serenity ? "offerts (Pass)" : `max. ${euros(feeHigh)}`}</p>
         </div>
       </div>
-      {p.sap && <p className="mt-2 text-xs text-vert">Éligible au crédit d&apos;impôt de 50 % avec un prestataire déclaré.</p>}
+      {p.sap && <p className="mt-2 text-xs text-violet-voile">Éligible au crédit d&apos;impôt de 50 % avec un prestataire déclaré.</p>}
       {p.note && <p className="mt-2 text-xs text-white/75">{p.note}</p>}
     </div>
   );
@@ -291,7 +291,7 @@ function EstimateBox(p: { minutes: number; helpers: number; low: number; high: n
 function Recap({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex gap-4 px-4 py-2.5">
-      <span className="w-20 shrink-0 text-fumee">{label}</span>
+      <span className="w-20 shrink-0 text-gris">{label}</span>
       <span className="font-medium">{value}</span>
     </div>
   );

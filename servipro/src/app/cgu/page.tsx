@@ -7,7 +7,7 @@ export default function TermsPage() {
   return (
     <div className="container-app prose max-w-3xl space-y-4 py-10 text-sm text-ardoise">
       <h1 className="heading text-3xl">Conditions générales d&apos;utilisation</h1>
-      <p className="rounded-xl bg-voile p-3 text-ardoise">Modèle à faire relire par un avocat avant la mise en ligne.</p>
+      <p className="rounded-xl bg-toile p-3 text-ardoise">Modèle à faire relire par un avocat avant la mise en ligne.</p>
       <h2 className="heading text-lg">1. Objet</h2>
       <p>{APP_NAME} est une plateforme de mise en relation entre des particuliers (« clients ») et des prestataires indépendants (« prestataires ») pour des services à domicile en Guyane. {APP_NAME} n&apos;est pas l&apos;employeur des prestataires et n&apos;exécute pas les prestations.</p>
       <h2 className="heading text-lg">2. Prix et paiement</h2>

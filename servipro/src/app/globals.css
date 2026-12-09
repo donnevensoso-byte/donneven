@@ -1,18 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  /* Système neutre + un seul vert (voir DESIGN.md) */
-  --color-carbon: #222325;      /* texte principal, boutons pleins, scènes sombres */
-  --color-ardoise: #404145;     /* titres adoucis, survol des boutons */
-  --color-graphite: #62646a;    /* texte secondaire, filets */
-  --color-fumee: #74767e;       /* texte d'aide, éléments inactifs */
-  --color-brouillard: #c5c6c9;  /* bordures des champs */
-  --color-brume: #dadbdd;       /* filets les plus légers */
-  --color-papier: #ffffff;      /* fond et cartes */
-  --color-voile: #f5f5f6;       /* panneaux discrets */
-  --color-vert: #1dbf73;        /* signal : point du logo, sélection, bordures de pastilles */
-  --color-vert-texte: #0b7a45;  /* liens et petits textes verts lisibles sur blanc */
-  --color-foret: #003912;       /* scène vert sombre */
+  /* Toile neutre + un seul accent violet (voir DESIGN.md) */
+  --color-encre: #000000;        /* texte principal, icônes */
+  --color-ardoise: #332f2d;      /* cartes sombres, survol des boutons noirs */
+  --color-gris: #787574;         /* texte secondaire, libellés */
+  --color-pierre: #cccccc;       /* bordures des champs, états inactifs */
+  --color-filet: #ebebeb;        /* filets les plus légers */
+  --color-toile: #f2f4f5;        /* fond de page, panneaux discrets */
+  --color-papier: #ffffff;       /* cartes, champs, pastilles */
+  --color-violet: #5433eb;       /* accent unique : action principale, liens, sélection */
+  --color-violet-voile: #c0b5f3; /* halo du violet, accent sur fond sombre */
 
   /* Rouge fonctionnel : erreurs, litiges, actions destructrices uniquement */
   --color-alerte-50: #fef2f2;
@@ -21,10 +19,12 @@
   --color-alerte-600: #b91c1c;
   --color-alerte-700: #991b1b;
 
-  --radius-bouton: 8px;
-  --radius-champ: 12px;
-  --radius-carte: 16px;
-  --shadow-scene: rgba(0, 0, 0, 0.13) 0px 3px 10px 0px;
+  --radius-carte: 28px;
+  --radius-interieur: 20px;
+  --shadow-douce: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px;
+  --shadow-pastille: rgba(0, 0, 0, 0.06) 0px 2px 8px 0px;
+  --shadow-flottante: rgba(0, 0, 0, 0.12) 0px 4px 24px 0px;
+  --shadow-violet: rgba(69, 36, 219, 0.34) 0px 4px 24px 0px;
 
   /* Courbes d'animation (skill animate) : remplacent les courbes trop molles de Tailwind */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -48,8 +48,10 @@ html {
 }
 
 body {
-  background: var(--color-papier);
-  color: var(--color-carbon);
+  background: var(--color-toile);
+  color: var(--color-encre);
+  /* interlettrage légèrement serré, signature du système */
+  letter-spacing: -0.011em;
   /* un e-mail ou une URL trop longs passent à la ligne au lieu d'élargir la page */
   overflow-wrap: break-word;
 }
@@ -57,6 +59,10 @@ body {
 @layer base {
   /* un élément de grille ne doit jamais élargir sa colonne à cause d'un texte tronqué */
   .grid > * {
+    min-width: 0;
+  }
+  /* un fieldset s'élargit par défaut à la taille de son contenu (rangée défilante, etc.) */
+  fieldset {
     min-width: 0;
   }
   /* réponse immédiate au toucher (pas d'attente du double tap) */
@@ -74,6 +80,10 @@ body {
     -webkit-user-select: none;
     user-select: none;
   }
+  /* les zones de texte gardent un rayon de 20 px : une pastille de plusieurs lignes ne se lit pas */
+  textarea.input {
+    border-radius: var(--radius-interieur);
+  }
 }
 
 /* iOS zoome sur un champ dont le texte fait moins de 16 px, et ne dézoome pas */
@@ -86,34 +96,36 @@ body {
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-[var(--radius-bouton)] px-5 py-2.5 text-sm font-bold transition duration-150 ease-out active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100;
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-150 ease-out active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100;
 }
+/* Action principale : le violet, avec son ombre teintée */
 @utility btn-primary {
-  @apply btn bg-carbon text-white hover:bg-ardoise;
+  @apply btn bg-violet text-white shadow-[var(--shadow-violet)] hover:bg-[#4527d6];
 }
 @utility btn-accent {
-  @apply btn bg-carbon text-white hover:bg-ardoise;
+  @apply btn bg-violet text-white shadow-[var(--shadow-violet)] hover:bg-[#4527d6];
 }
 @utility btn-outline {
-  @apply btn border border-carbon bg-papier text-carbon hover:bg-voile;
+  @apply btn border border-filet bg-papier text-encre shadow-[var(--shadow-pastille)] hover:border-pierre;
 }
 @utility btn-ghost {
-  @apply btn font-semibold text-graphite hover:bg-voile hover:text-carbon;
+  @apply btn text-gris hover:bg-toile hover:text-encre;
 }
 @utility btn-danger {
   @apply btn border border-alerte-100 bg-papier text-alerte-600 hover:bg-alerte-50;
 }
 @utility input {
-  @apply w-full rounded-[var(--radius-champ)] border border-brouillard bg-papier px-4 py-2.5 text-base text-carbon outline-none transition placeholder:text-fumee focus:border-vert focus:ring-2 focus:ring-vert/20;
+  @apply w-full rounded-full border border-pierre bg-papier px-5 py-2.5 text-base text-encre outline-none transition placeholder:text-gris focus:border-violet focus:ring-4 focus:ring-violet/15;
 }
 @utility label {
-  @apply mb-1.5 block text-sm font-semibold text-ardoise;
+  @apply mb-1.5 block text-sm font-medium text-ardoise;
 }
+/* Carte flottante : blanche, sans bordure, détachée par l'ombre douce */
 @utility card {
-  @apply rounded-[var(--radius-carte)] border border-brume bg-papier;
+  @apply rounded-[var(--radius-carte)] bg-papier shadow-[var(--shadow-douce)];
 }
 @utility chip {
-  @apply inline-flex items-center gap-1 rounded-full bg-voile px-2.5 py-1 text-xs font-semibold text-ardoise;
+  @apply inline-flex items-center gap-1 rounded-full bg-toile px-2.5 py-1 text-xs font-medium text-ardoise;
 }
 @utility container-app {
   @apply mx-auto w-full max-w-[1200px];
@@ -125,22 +137,21 @@ body {
     padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
   }
 }
-/* Pastille verte détourée : raccourcis de catégories */
-@utility pill-vert {
-  /* sur fond sombre uniquement : sur blanc, le vert vif manque de contraste */
-  @apply inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-vert px-4 py-2 text-sm text-vert transition hover:bg-vert hover:text-carbon;
+/* Pastille de catégorie : blanche, filet fin, ombre légère */
+@utility pill {
+  @apply inline-flex items-center gap-2 rounded-full border border-filet bg-papier py-1.5 pr-4 pl-1.5 text-[15px] text-encre shadow-[var(--shadow-pastille)];
 }
-/* Grand titre ultra-léger, signature du système */
+/* Grand titre : graisse moyenne, interlettrage très serré */
 @utility display {
-  @apply font-display font-[280] leading-none tracking-[-0.06em];
+  @apply font-display font-medium leading-[1.02] tracking-[-0.05em];
 }
-/* Carte de scène vert sombre, la seule avec une ombre */
+/* Carte sombre (ardoise), pour mettre un service ou une offre en scène */
 @utility scene {
-  @apply rounded-[var(--radius-carte)] bg-foret text-white shadow-[var(--shadow-scene)];
+  @apply rounded-[var(--radius-carte)] bg-ardoise text-white shadow-[var(--shadow-douce)];
 }
 
 @utility heading {
-  @apply font-display font-normal tracking-[-0.03em] text-carbon;
+  @apply font-display font-semibold tracking-[-0.04em] text-encre;
 }
 
 /* ——— Animations (voir DESIGN.md) : transform et opacity uniquement ——— */
@@ -288,5 +299,201 @@ html[data-js] [data-reveal]:not([data-visible]) > * {
   }
   .depliant::details-content {
     transition-property: opacity, content-visibility;
+  }
+}
+
+/* ——— Accueil (page vitrine) : le budget « plaisir » des animations vit ici ——— */
+
+/* Titre révélé ligne par ligne, derrière un masque */
+.ligne {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.ligne > span {
+  display: block;
+  animation: ligne-monte 700ms var(--ease-out) both;
+  animation-delay: var(--delai, 0ms);
+}
+@keyframes ligne-monte {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+/* Constellation : chaque carte entre, puis flotte doucement sur son propre rythme */
+.astre {
+  animation:
+    astre-entre 800ms var(--ease-out) both,
+    flotte var(--duree-flotte, 7s) ease-in-out calc(var(--delai, 0ms) + 800ms) infinite alternate;
+  animation-delay: var(--delai, 0ms), calc(var(--delai, 0ms) + 800ms);
+}
+@keyframes astre-entre {
+  from {
+    opacity: 0;
+    transform: translate(var(--depart-x, 0px), var(--depart-y, 24px)) scale(0.94);
+  }
+}
+@keyframes flotte {
+  to {
+    transform: translateY(var(--amplitude, -10px));
+  }
+}
+
+/* Fil d'activité : défilement continu, mis en pause au survol */
+.defile {
+  animation: defile 45s linear infinite;
+}
+.defile-zone:hover .defile,
+.defile-zone:focus-within .defile {
+  animation-play-state: paused;
+}
+@keyframes defile {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Valeur qui change dans l'estimateur : elle roule en place */
+.roule {
+  display: inline-block;
+  animation: roule 260ms var(--ease-out) both;
+}
+@keyframes roule {
+  from {
+    opacity: 0;
+    transform: translateY(40%);
+  }
+}
+
+/* Engagements : barre de progression de l'onglet actif */
+.progression {
+  transform-origin: left;
+  animation: progression var(--duree, 7s) linear both;
+}
+.engagements-pause .progression {
+  animation-play-state: paused;
+}
+@keyframes progression {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Illustrations des engagements : une séquence par panneau, rejouée à chaque affichage */
+.seq {
+  animation: entree 420ms var(--ease-out) both;
+  animation-delay: var(--t, 0ms);
+}
+.allume {
+  animation: allume 360ms var(--ease-out) both;
+  animation-delay: var(--t, 0ms);
+}
+@keyframes allume {
+  from {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+}
+.remplit {
+  transform-origin: left;
+  animation: remplit 600ms var(--ease-in-out) both;
+  animation-delay: var(--t, 0ms);
+}
+@keyframes remplit {
+  from {
+    transform: scaleX(0);
+  }
+}
+.tampon {
+  animation: tampon 420ms var(--ease-out) both;
+  animation-delay: var(--t, 0ms);
+}
+@keyframes tampon {
+  from {
+    opacity: 0;
+    transform: rotate(-8deg) scale(1.35);
+  }
+  to {
+    transform: rotate(-8deg) scale(1);
+  }
+}
+.efface {
+  animation: efface 300ms var(--ease-out) both;
+  animation-delay: var(--t, 0ms);
+}
+@keyframes efface {
+  to {
+    opacity: 0;
+    transform: translateY(-30%);
+  }
+}
+.retourne {
+  transform-style: preserve-3d;
+  animation: retourne 700ms var(--ease-in-out) both;
+  animation-delay: var(--t, 0ms);
+}
+@keyframes retourne {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(180deg);
+  }
+}
+.face,
+.dos {
+  backface-visibility: hidden;
+}
+.dos {
+  transform: rotateY(180deg);
+}
+.anneau {
+  animation: anneau 1600ms var(--ease-out) both;
+  animation-delay: var(--t, 0ms);
+}
+@keyframes anneau {
+  from {
+    stroke-dashoffset: var(--longueur);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ligne > span {
+    animation-name: fondu;
+  }
+  .astre {
+    animation: fondu 400ms var(--ease-out) both;
+    animation-delay: var(--delai, 0ms);
+  }
+  /* pas de défilement continu : la bande devient défilable à la main */
+  .defile {
+    animation: none;
+  }
+  .defile-zone {
+    overflow-x: auto;
+  }
+  .progression {
+    animation: none;
+  }
+  .roule,
+  .seq,
+  .allume,
+  .tampon,
+  .efface {
+    animation-name: fondu;
+  }
+  .efface {
+    animation-name: none;
+    opacity: 0;
+  }
+  .remplit,
+  .anneau {
+    animation: none;
+  }
+  .retourne {
+    animation: none;
+    transform: rotateY(180deg);
   }
 }

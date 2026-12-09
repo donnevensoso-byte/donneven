@@ -63,7 +63,7 @@ export default async function BookingPage({ params, searchParams }: { params: Pr
     <div className="container-app grid gap-8 py-8 lg:grid-cols-[1fr_380px]">
       <div className="min-w-0 space-y-6">
         {paiement === "ok" && (
-          <div className="rounded-[var(--radius-carte)] bg-carbon p-4 text-white">
+          <div className="rounded-[var(--radius-carte)] bg-encre p-4 text-white">
             <p className="font-semibold">Paiement reçu</p>
             <p className="text-sm text-white/75">Votre argent est en séquestre : {b.provider.firstName} ne sera payé qu&apos;après votre validation.</p>
           </div>
@@ -71,7 +71,7 @@ export default async function BookingPage({ params, searchParams }: { params: Pr
         <div className="flex items-start gap-4">
           <CategoryBadge category={b.job.category} size={56} />
           <div>
-            <p className="text-sm text-fumee">{category?.name} · réservation n° {b.id.slice(-6).toUpperCase()}</p>
+            <p className="text-sm text-gris">{category?.name} · réservation n° {b.id.slice(-6).toUpperCase()}</p>
             <h1 className="heading text-2xl sm:text-3xl">{b.job.title}</h1>
             <div className="mt-2"><StatusBadge status={b.status} /></div>
           </div>
@@ -81,21 +81,21 @@ export default async function BookingPage({ params, searchParams }: { params: Pr
           <ol className="grid grid-cols-4 gap-2">
             {steps.map((s) => (
               <li key={s.label} className="text-center">
-                <span className={`mx-auto flex h-8 w-8 items-center justify-center rounded-full ${s.done ? "bg-carbon text-white" : "bg-brume text-fumee"}`}>
+                <span className={`mx-auto flex h-8 w-8 items-center justify-center rounded-full ${s.done ? "bg-encre text-white" : "bg-filet text-gris"}`}>
                   <Check className="h-4 w-4" />
                 </span>
-                <span className="mt-1 block text-[11px] leading-tight text-graphite">{s.label}</span>
+                <span className="mt-1 block text-[11px] leading-tight text-gris">{s.label}</span>
               </li>
             ))}
           </ol>
         )}
 
         <div className="card grid gap-3 p-4 text-sm sm:grid-cols-2">
-          <p className="flex gap-2"><CalendarDays className="h-4 w-4 text-vert-texte" />{formatDateTime(b.startAt)}</p>
-          <p className="flex gap-2"><Clock className="h-4 w-4 text-vert-texte" />{formatDuration(b.minutes)}</p>
+          <p className="flex gap-2"><CalendarDays className="h-4 w-4 text-violet" />{formatDateTime(b.startAt)}</p>
+          <p className="flex gap-2"><Clock className="h-4 w-4 text-violet" />{formatDuration(b.minutes)}</p>
           <p className="flex gap-2 sm:col-span-2">
-            <MapPin className="h-4 w-4 shrink-0 text-vert-texte" />
-            {isClient || paid ? b.job.address : <span className="inline-flex items-center gap-1 text-fumee"><Lock className="h-3.5 w-3.5" />{b.job.commune} · adresse visible après paiement</span>}
+            <MapPin className="h-4 w-4 shrink-0 text-violet" />
+            {isClient || paid ? b.job.address : <span className="inline-flex items-center gap-1 text-gris"><Lock className="h-3.5 w-3.5" />{b.job.commune} · adresse visible après paiement</span>}
           </p>
         </div>
 
@@ -103,18 +103,18 @@ export default async function BookingPage({ params, searchParams }: { params: Pr
         {b.status === "PENDING_PAYMENT" && isClient && (
           <div className="card space-y-3 p-4">
             <h2 className="font-semibold">Dernière étape : le paiement</h2>
-            <p className="text-sm text-graphite">Le créneau n&apos;est bloqué qu&apos;après paiement. L&apos;argent reste en séquestre jusqu&apos;à votre validation.</p>
+            <p className="text-sm text-gris">Le créneau n&apos;est bloqué qu&apos;après paiement. L&apos;argent reste en séquestre jusqu&apos;à votre validation.</p>
             <Link href={`/reservations/${b.id}/paiement`} className="btn-accent w-full py-3">Payer {euros(b.total)}</Link>
           </div>
         )}
         {b.status === "PENDING_PAYMENT" && isProvider && (
-          <p className="card p-4 text-sm text-graphite">Votre offre est acceptée, le client doit encore payer. Vous serez prévenu dès que la mission est confirmée.</p>
+          <p className="card p-4 text-sm text-gris">Votre offre est acceptée, le client doit encore payer. Vous serez prévenu dès que la mission est confirmée.</p>
         )}
 
         {b.status === "CONFIRMED" && isProvider && (
           <div className="card space-y-3 p-4">
             <h2 className="font-semibold">Le jour J</h2>
-            <p className="text-sm text-graphite">Une fois le travail terminé, déclarez-le : le client aura 72 h pour valider. Sans réponse de sa part, vous êtes payé automatiquement.</p>
+            <p className="text-sm text-gris">Une fois le travail terminé, déclarez-le : le client aura 72 h pour valider. Sans réponse de sa part, vous êtes payé automatiquement.</p>
             <form action={providerDone.bind(null, b.id)}>
               <SubmitButton className="btn-primary w-full" disabled={!started} pendingLabel="…">{started ? "J'ai terminé la mission" : "Disponible dès le début de la mission"}</SubmitButton>
             </form>
@@ -125,12 +125,12 @@ export default async function BookingPage({ params, searchParams }: { params: Pr
           <div className="card space-y-3 p-4">
             <h2 className="font-semibold">{b.status === "DONE_BY_PROVIDER" ? `${b.provider.firstName} indique que la mission est terminée` : "La mission a commencé"}</h2>
             {b.autoReleaseAt && (
-              <p className="text-sm text-graphite">Sans action de votre part, le paiement sera versé le <strong>{formatDateTime(b.autoReleaseAt)}</strong>.</p>
+              <p className="text-sm text-gris">Sans action de votre part, le paiement sera versé le <strong>{formatDateTime(b.autoReleaseAt)}</strong>.</p>
             )}
             <form action={validateBooking.bind(null, b.id)}>
               <SubmitButton className="btn-primary w-full py-3" pendingLabel="…">Tout est bon, je valide</SubmitButton>
             </form>
-            <details className="depliant rounded-xl border border-brume p-3">
+            <details className="depliant rounded-xl border border-filet p-3">
               <summary className="flex cursor-pointer items-center gap-1 text-sm font-semibold text-alerte-600"><ChevronRight className="chevron h-4 w-4 shrink-0" aria-hidden />Signaler un problème</summary>
               <div className="mt-3"><DisputeForm bookingId={b.id} /></div>
             </details>
@@ -138,18 +138,18 @@ export default async function BookingPage({ params, searchParams }: { params: Pr
         )}
 
         {b.status === "DISPUTED" && b.dispute && (
-          <div className="card space-y-3 border-alerte-100 p-4">
+          <div className="card space-y-3 p-4 ring-1 ring-alerte-100">
             <h2 className="flex items-center gap-2 font-semibold text-alerte-700"><Scale className="h-5 w-5" />Litige en cours : {REASONS[b.dispute.reason]}</h2>
-            <p className="text-sm text-graphite">Paiement gelé. Décision de l&apos;équipe {APP_NAME} au plus tard le <strong>{formatDateTime(b.dispute.deadlineAt)}</strong> ({DISPUTE_SLA_HOURS} h).</p>
-            <blockquote className="rounded-xl bg-voile p-3 text-sm"><span className="font-semibold">Client :</span> {b.dispute.description}</blockquote>
-            {b.dispute.providerResponse && <blockquote className="rounded-xl bg-voile p-3 text-sm"><span className="font-semibold">Prestataire :</span> {b.dispute.providerResponse}</blockquote>}
+            <p className="text-sm text-gris">Paiement gelé. Décision de l&apos;équipe {APP_NAME} au plus tard le <strong>{formatDateTime(b.dispute.deadlineAt)}</strong> ({DISPUTE_SLA_HOURS} h).</p>
+            <blockquote className="rounded-xl bg-toile p-3 text-sm"><span className="font-semibold">Client :</span> {b.dispute.description}</blockquote>
+            {b.dispute.providerResponse && <blockquote className="rounded-xl bg-toile p-3 text-sm"><span className="font-semibold">Prestataire :</span> {b.dispute.providerResponse}</blockquote>}
             {isProvider && !b.dispute.providerResponse && <DisputeResponseForm bookingId={b.id} />}
           </div>
         )}
         {b.dispute?.status === "RESOLVED" && (
           <div className="card p-4 text-sm">
             <h2 className="font-semibold">Litige résolu le {formatShort(b.dispute.resolvedAt!)}</h2>
-            <p className="mt-1 text-graphite">
+            <p className="mt-1 text-gris">
               {b.dispute.resolution === "RELEASE" ? "Paiement versé au prestataire." : `Remboursement de ${euros(b.dispute.refundAmount)} au client.`}
               {b.dispute.adminNote && ` ${b.dispute.adminNote}`}
             </p>
@@ -159,8 +159,8 @@ export default async function BookingPage({ params, searchParams }: { params: Pr
         {b.status === "CANCELLED" && (
           <div className="card p-4 text-sm">
             <h2 className="font-semibold">Réservation annulée {b.cancelledBy === "PROVIDER" ? "par le prestataire" : b.cancelledBy === "CLIENT" ? "par le client" : ""}</h2>
-            {b.refundAmount > 0 && <p className="mt-1 text-graphite">Remboursement : {euros(b.refundAmount)} (frais de service compris).</p>}
-            {b.compensation > 0 && <p className="text-graphite">Dédommagement du prestataire : {euros(b.compensation)}.</p>}
+            {b.refundAmount > 0 && <p className="mt-1 text-gris">Remboursement : {euros(b.refundAmount)} (frais de service compris).</p>}
+            {b.compensation > 0 && <p className="text-gris">Dédommagement du prestataire : {euros(b.compensation)}.</p>}
             {b.cancelledBy === "PROVIDER" && isClient && <Link href={`/demandes/${b.jobId}`} className="btn-primary mt-3">Voir les autres offres</Link>}
           </div>
         )}
@@ -170,7 +170,7 @@ export default async function BookingPage({ params, searchParams }: { params: Pr
             <h2 className="font-semibold">Avis</h2>
             {myReview ? (
               <div className="text-sm">
-                <p className="text-fumee">Votre avis {myReview.publishedAt > now ? `(publié au plus tard le ${formatShort(myReview.publishedAt)})` : "(publié)"}</p>
+                <p className="text-gris">Votre avis {myReview.publishedAt > now ? `(publié au plus tard le ${formatShort(myReview.publishedAt)})` : "(publié)"}</p>
                 <StarRow value={myReview.rating} />
                 <p className="mt-1">{myReview.comment}</p>
               </div>
@@ -178,13 +178,13 @@ export default async function BookingPage({ params, searchParams }: { params: Pr
               <ReviewForm bookingId={b.id} asClient={isClient} />
             )}
             {theirReview ? (
-              <div className="border-t border-brume pt-3 text-sm">
-                <p className="text-fumee">Avis de {other.firstName}</p>
+              <div className="border-t border-filet pt-3 text-sm">
+                <p className="text-gris">Avis de {other.firstName}</p>
                 <StarRow value={theirReview.rating} />
                 <p className="mt-1">{theirReview.comment}</p>
               </div>
             ) : (
-              <p className="border-t border-brume pt-3 text-xs text-fumee">L&apos;avis de {other.firstName} s&apos;affichera quand vous aurez tous les deux noté.</p>
+              <p className="border-t border-filet pt-3 text-xs text-gris">L&apos;avis de {other.firstName} s&apos;affichera quand vous aurez tous les deux noté.</p>
             )}
           </div>
         )}
@@ -209,12 +209,12 @@ export default async function BookingPage({ params, searchParams }: { params: Pr
 
       <aside className="space-y-4">
         <div className="card p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-fumee">{isClient ? "Votre prestataire" : "Votre client"}</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-gris">{isClient ? "Votre prestataire" : "Votre client"}</p>
           <div className="mt-2 flex items-center gap-3">
             <Avatar user={other} size={48} />
             <div>
               <Link href={isClient ? `/prestataires/${other.id}` : "#"} className="font-semibold hover:underline">{other.firstName} {other.lastName}</Link>
-              <p className="text-xs text-fumee">{other.commune}</p>
+              <p className="text-xs text-gris">{other.commune}</p>
             </div>
           </div>
           <div className="mt-3 space-y-2 text-sm">
@@ -225,11 +225,11 @@ export default async function BookingPage({ params, searchParams }: { params: Pr
             {isProvider && paid && (b.phoneShared && b.client.phone ? (
               <a href={`tel:${b.client.phone.replace(/\s/g, "")}`} className="btn-outline w-full"><Phone className="h-4 w-4" />{b.client.phone}</a>
             ) : (
-              <p className="flex items-center gap-2 text-xs text-fumee"><PhoneOff className="h-4 w-4" />Le client n&apos;a pas partagé son numéro : utilisez la messagerie.</p>
+              <p className="flex items-center gap-2 text-xs text-gris"><PhoneOff className="h-4 w-4" />Le client n&apos;a pas partagé son numéro : utilisez la messagerie.</p>
             ))}
             {isClient && paid && ["CONFIRMED", "DONE_BY_PROVIDER"].includes(b.status) && (
               <form action={sharePhone.bind(null, b.id)}>
-                <button className="w-full text-left text-xs text-vert-texte underline">
+                <button className="w-full text-left text-xs text-violet underline">
                   {b.phoneShared ? "Ne plus partager mon numéro" : "Partager mon numéro avec le prestataire pour cette mission"}
                 </button>
               </form>
@@ -239,7 +239,7 @@ export default async function BookingPage({ params, searchParams }: { params: Pr
         <div className="card p-4">
           <h2 className="mb-3 font-semibold">Détail du prix</h2>
           <PriceBreakdown q={b} view={isClient ? "client" : "provider"} serenity={isClient && b.clientFee === 0} />
-          {isProvider && b.payoutAt && <p className="mt-3 rounded-lg bg-voile p-2 text-sm text-carbon">Versé le {formatShort(b.payoutAt)} sur votre compte bancaire.</p>}
+          {isProvider && b.payoutAt && <p className="mt-3 rounded-lg bg-toile p-2 text-sm text-encre">Versé le {formatShort(b.payoutAt)} sur votre compte bancaire.</p>}
         </div>
       </aside>
     </div>

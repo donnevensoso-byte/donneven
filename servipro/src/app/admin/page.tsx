@@ -44,7 +44,7 @@ export default async function AdminPage() {
       <section>
         <h2 className="heading mb-3 text-xl">Litiges à trancher ({disputes.length})</h2>
         <div className="space-y-3">
-          {disputes.length === 0 && <p className="card p-6 text-center text-sm text-fumee">Aucun litige ouvert.</p>}
+          {disputes.length === 0 && <p className="card p-6 text-center text-sm text-gris">Aucun litige ouvert.</p>}
           {disputes.map((d) => {
             const late = d.deadlineAt < new Date();
             return (
@@ -52,17 +52,17 @@ export default async function AdminPage() {
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <Link href={`/reservations/${d.bookingId}`} className="font-semibold hover:underline">{d.booking.job.title}</Link>
-                    <p className="text-xs text-fumee">
+                    <p className="text-xs text-gris">
                       {d.booking.client.firstName} {d.booking.client.lastName} → {d.booking.provider.firstName} {d.booking.provider.lastName} · {euros(d.booking.total)} payés · ouvert {timeAgo(d.createdAt)}
                     </p>
                   </div>
                   <div className="flex gap-2">
                     <span className="chip bg-alerte-50 text-alerte-700">{REASONS[d.reason]}</span>
-                    <span className={`chip ${late ? "bg-alerte-600 text-white" : "bg-carbon text-white"}`}>Échéance {formatDateTime(d.deadlineAt)}</span>
+                    <span className={`chip ${late ? "bg-alerte-600 text-white" : "bg-encre text-white"}`}>Échéance {formatDateTime(d.deadlineAt)}</span>
                   </div>
                 </div>
-                <p className="rounded-xl bg-voile p-3 text-sm"><strong>Client :</strong> {d.description}</p>
-                <p className="rounded-xl bg-voile p-3 text-sm"><strong>Prestataire :</strong> {d.providerResponse ?? <em className="text-fumee">pas encore de réponse</em>}</p>
+                <p className="rounded-xl bg-toile p-3 text-sm"><strong>Client :</strong> {d.description}</p>
+                <p className="rounded-xl bg-toile p-3 text-sm"><strong>Prestataire :</strong> {d.providerResponse ?? <em className="text-gris">pas encore de réponse</em>}</p>
                 <ResolveDisputeForm disputeId={d.id} reason={d.reason} />
               </article>
             );
@@ -73,22 +73,22 @@ export default async function AdminPage() {
       <section>
         <h2 className="heading mb-3 text-xl">Vérifications en attente ({pendingUsers.length})</h2>
         <div className="space-y-2">
-          {pendingUsers.length === 0 && <p className="card p-6 text-center text-sm text-fumee">Rien à vérifier.</p>}
+          {pendingUsers.length === 0 && <p className="card p-6 text-center text-sm text-gris">Rien à vérifier.</p>}
           {pendingUsers.map((u) => (
             <div key={u.id} className="card flex flex-wrap items-center gap-3 p-3">
               <Avatar user={u} size={40} />
               <div className="min-w-0 flex-1">
                 <p className="font-semibold">{u.firstName} {u.lastName} {u.isProvider && <span className="chip ml-1">Prestataire</span>}</p>
-                <p className="text-xs text-fumee [overflow-wrap:anywhere]">{u.email} · {u.commune}</p>
+                <p className="text-xs text-gris [overflow-wrap:anywhere]">{u.email} · {u.commune}</p>
               </div>
               {(["id", "address", "bank"] as const).map((f) => {
                 const status = u[{ id: "idStatus", address: "addressStatus", bank: "bankStatus" }[f] as "idStatus"];
                 if (status !== "PENDING") return null;
                 const label = { id: "Identité", address: "Adresse", bank: `IBAN ••${u.ibanLast4 ?? ""}` }[f];
                 return (
-                  <div key={f} className="flex items-center gap-1 rounded-full bg-voile py-1 pl-3 pr-1 text-sm">
+                  <div key={f} className="flex items-center gap-1 rounded-full bg-toile py-1 pl-3 pr-1 text-sm">
                     {f === "id" && u.idFileUrl ? <a href={u.idFileUrl} target="_blank" className="underline">{label}</a> : label}
-                    <form action={setVerification.bind(null, u.id, f, "VERIFIED")}><button className="rounded-full bg-carbon px-2 py-0.5 text-xs text-white">Valider</button></form>
+                    <form action={setVerification.bind(null, u.id, f, "VERIFIED")}><button className="rounded-full bg-encre px-2 py-0.5 text-xs text-white">Valider</button></form>
                     <form action={setVerification.bind(null, u.id, f, "REJECTED")}><button className="rounded-full bg-white px-2 py-0.5 text-xs text-alerte-600">Refuser</button></form>
                   </div>
                 );
@@ -100,22 +100,22 @@ export default async function AdminPage() {
 
       <section>
         <h2 className="heading mb-3 text-xl">Derniers inscrits</h2>
-        <div className="overflow-x-auto rounded-2xl border border-brume bg-white">
+        <div className="overflow-x-auto rounded-2xl border border-filet bg-white">
           <table className="w-full text-sm">
-            <thead className="bg-voile text-left text-xs text-fumee">
+            <thead className="bg-toile text-left text-xs text-gris">
               <tr><th className="p-3">Membre</th><th className="p-3">Commune</th><th className="p-3">Rôle</th><th className="p-3">Inscrit</th><th className="p-3"></th></tr>
             </thead>
-            <tbody className="divide-y divide-brume">
+            <tbody className="divide-y divide-filet">
               {latestUsers.map((u) => (
                 <tr key={u.id}>
-                  <td className="p-3">{u.firstName} {u.lastName}<br /><span className="text-xs text-fumee [overflow-wrap:anywhere]">{u.email}</span></td>
+                  <td className="p-3">{u.firstName} {u.lastName}<br /><span className="text-xs text-gris [overflow-wrap:anywhere]">{u.email}</span></td>
                   <td className="p-3">{u.commune}</td>
                   <td className="p-3">{u.role === "ADMIN" ? "Admin" : u.isProvider ? "Prestataire" : "Client"}</td>
-                  <td className="p-3 text-fumee">{timeAgo(u.createdAt)}</td>
+                  <td className="p-3 text-gris">{timeAgo(u.createdAt)}</td>
                   <td className="p-3 text-right">
                     {u.role !== "ADMIN" && (
                       <form action={setSuspended.bind(null, u.id, !u.suspended)}>
-                        <button className={`text-xs ${u.suspended ? "text-vert-texte" : "text-alerte-600"} hover:underline`}>{u.suspended ? "Réactiver" : "Suspendre"}</button>
+                        <button className={`text-xs ${u.suspended ? "text-violet" : "text-alerte-600"} hover:underline`}>{u.suspended ? "Réactiver" : "Suspendre"}</button>
                       </form>
                     )}
                   </td>
@@ -132,9 +132,9 @@ export default async function AdminPage() {
 function Kpi({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
     <div className="card p-4">
-      <p className="text-xs text-fumee">{label}</p>
-      <p className="mt-1 font-display text-xl font-bold">{value}</p>
-      {sub && <p className="text-xs text-fumee">{sub}</p>}
+      <p className="text-xs text-gris">{label}</p>
+      <p className="mt-1 font-display text-xl font-semibold">{value}</p>
+      {sub && <p className="text-xs text-gris">{sub}</p>}
     </div>
   );
 }
