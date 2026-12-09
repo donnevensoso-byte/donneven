@@ -6,30 +6,61 @@ import { useEffect, useRef, useState } from "react";
  * Fait apparaître au défilement tout élément marqué `data-reveal`.
  * Sans JavaScript (ou avec « réduire les animations »), le contenu reste simplement visible :
  * le masquage initial n'est appliqué que sous `html.js` (voir globals.css).
+ *
+ * Monté une seule fois dans le layout : il surveille aussi les éléments ajoutés plus tard
+ * (navigation entre pages sans rechargement, retour arrière), sinon ils resteraient invisibles.
  */
 export function RevealObserver() {
   useEffect(() => {
     const root = document.documentElement;
     root.classList.add("js");
-    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-reveal='in'])"));
-    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      els.forEach((el) => (el.dataset.reveal = "in"));
-      return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const show = (el: HTMLElement) => {
+      el.dataset.reveal = "in";
+    };
+
+    if (!("IntersectionObserver" in window) || reduced) {
+      const showAll = () => document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-reveal='in'])").forEach(show);
+      showAll();
+      const mo = new MutationObserver(showAll);
+      mo.observe(document.body, { childList: true, subtree: true });
+      return () => mo.disconnect();
     }
+
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
           if (e.isIntersecting) {
-            (e.target as HTMLElement).dataset.reveal = "in";
+            show(e.target as HTMLElement);
             io.unobserve(e.target);
           }
         }
       },
       { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
     );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  });
+    const watched = new WeakSet<Element>();
+    const scan = () => {
+      document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-reveal='in'])").forEach((el) => {
+        if (watched.has(el)) return;
+        watched.add(el);
+        io.observe(el);
+      });
+    };
+    scan();
+    const mo = new MutationObserver(scan);
+    mo.observe(document.body, { childList: true, subtree: true });
+
+    // Filet de sécurité : rien ne doit rester caché si un élément n'a jamais croisé l'écran
+    // (page restaurée depuis le cache, onglet en arrière-plan…).
+    const onShow = () => scan();
+    window.addEventListener("pageshow", onShow);
+
+    return () => {
+      mo.disconnect();
+      io.disconnect();
+      window.removeEventListener("pageshow", onShow);
+    };
+  }, []);
   return null;
 }
 
@@ -57,6 +88,7 @@ export function CountUp({ value, duration = 1200 }: { value: number; duration?: 
     return () => {
       io.disconnect();
       cancelAnimationFrame(raf);
+      setShown(value);
     };
   }, [value, duration]);
   return (
