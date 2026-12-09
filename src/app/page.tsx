@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarCheck, CalendarDays, Camera, Check, CircleCheck, Clock, FileText, Handshake, KeyRound, MessageCircle, Plus, Toolbox } from "lucide-react";
+import { CalendarDays, Camera, Check, CircleCheck, FileText, Handshake, MessageCircle, Plus, Toolbox, X } from "lucide-react";
 import { CommuneOptions } from "@/components/commune-select";
 import { ListingCard } from "@/components/listing-card";
 import { EmptyState, imageUrl } from "@/components/ui";
@@ -10,22 +10,12 @@ import { serviceFeePercent, stripeEnabled } from "@/lib/config";
 import { CATEGORIES } from "@/lib/guyane";
 import { countActiveListings, searchListings } from "@/lib/services/listings";
 import { CategoryIcon } from "@/components/category-icon";
+import { CountUp } from "@/components/reveal";
 
 export const dynamic = "force-dynamic";
 
 // Page construite sur l'angle retenu (replica/launch/landing.md) : question gratuite,
 // aucune commission en main propre. Pas de faux chiffres ni de faux témoignages.
-
-const problems = [
-  {
-    title: "Payer avant même de pouvoir poser une question",
-    text: "Sur beaucoup de plateformes, il faut sortir sa carte pour demander si la débroussailleuse a son harnais. Et sur une location à 10 €, les frais peuvent dépasser 4 €.",
-  },
-  {
-    title: "Annuler sans savoir ce qu'on récupère",
-    text: "Des règles d'annulation enfouies dans l'aide, des remboursements qui traînent : on finit par ne plus oser réserver.",
-  },
-];
 
 const steps = [
   { icon: <MessageCircle />, title: "Posez votre question", text: "Écrivez au propriétaire gratuitement, sans carte bancaire : état, accessoires, lieu de retrait." },
@@ -33,13 +23,14 @@ const steps = [
   { icon: <Handshake />, title: "Récupérez, photographiez, rendez", text: "Le jour J, vous donnez votre code de remise, vous prenez l'état des lieux en photos, puis vous rendez le matériel." },
 ];
 
-const features = [
-  { icon: <MessageCircle />, title: "Question gratuite", text: "La messagerie est ouverte avant toute demande. Personne ne paie pour parler." },
-  { icon: "0 %", title: "Aucune commission en main propre", text: "Vous réglez le propriétaire sur place, en espèces, par virement ou Wero. Zouti ne prend rien." },
-  { icon: <Camera />, title: "État des lieux en photos", text: "Photos datées des deux côtés, à la remise et au retour, reprises dans le contrat. En cas de désaccord, elles font foi." },
-  { icon: <Clock />, title: "Un propriétaire qui répond", text: "Rappel au propriétaire avant l'expiration, délai de réponse affiché, et un plan B si c'est non." },
-  { icon: <CalendarCheck />, title: "Annulation claire", text: "Gratuite jusqu'à la veille, avec la date exacte affichée avant que vous envoyiez la demande." },
-  { icon: <KeyRound />, title: "Code de remise", text: "Le propriétaire saisit votre code quand il vous confie le matériel : la location démarre à ce moment-là, pas avant." },
+// Comparatif tiré des engagements du site (pas de chiffres inventés sur les concurrents).
+const comparison = [
+  { label: "Poser une question", elsewhere: "Il faut souvent payer ou réserver avant de pouvoir écrire", zouti: "Gratuit, sans carte bancaire, avant toute demande" },
+  { label: "Les frais", elsewhere: "Sur une location à 10 €, les frais peuvent dépasser 4 €", zouti: "0 % de commission en main propre" },
+  { label: "L'annulation", elsewhere: "Des règles enfouies dans l'aide, des remboursements qui traînent", zouti: "Gratuite jusqu'à la veille, date exacte affichée avant l'envoi" },
+  { label: "L'état du matériel", elsewhere: "Rien de prévu en cas de désaccord", zouti: "Photos datées à la remise et au retour, reprises dans le contrat" },
+  { label: "La réponse", elsewhere: "On attend sans savoir", zouti: "48 h pour répondre, rappel au propriétaire, d'autres annonces si c'est non" },
+  { label: "La remise", elsewhere: "La location démarre à la réservation", zouti: "Code de remise : la location démarre quand vous avez le matériel" },
 ];
 
 const faq = [
@@ -76,17 +67,18 @@ export default async function HomePage() {
       <section className="bg-white">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 sm:py-16 lg:grid-cols-[1.25fr_1fr] lg:gap-14 lg:py-20">
           <div>
-            <p className="inline-flex rounded-full bg-brand-50 px-4 py-1.5 text-xs font-bold text-brand-700 sm:text-sm">
+            <p className="z-rise inline-flex rounded-full bg-brand-50 px-4 py-1.5 text-xs font-bold text-brand-700 sm:text-sm">
               Location entre voisins · partout en Guyane
             </p>
-            <h1 className="mt-5 max-w-2xl text-[44px] leading-[0.92] sm:text-7xl lg:text-[84px]">Louez le matériel de vos voisins.</h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-xl">
+            <h1 className="z-rise mt-5 max-w-2xl text-[44px] leading-[0.92] sm:text-7xl lg:text-[84px]" style={{ "--d": "120ms" } as React.CSSProperties}>Louez le matériel de vos voisins.</h1>
+            <p className="z-rise mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-xl" style={{ "--d": "240ms" } as React.CSSProperties}>
               Débroussailleuse, karcher, groupe électrogène, kayak… Écrivez gratuitement au propriétaire, réglez en main propre :
               zéro commission.
             </p>
             <form
               action="/recherche"
-              className="mt-7 grid max-w-2xl gap-2 rounded-3xl border border-line bg-white p-2 sm:grid-cols-[1fr_190px_auto] sm:rounded-full"
+              className="z-rise mt-7 grid max-w-2xl gap-2 rounded-3xl border border-line bg-white p-2 shadow-[0_10px_30px_-18px_rgb(6_63_45/.35)] sm:grid-cols-[1fr_190px_auto] sm:rounded-full"
+              style={{ "--d": "360ms" } as React.CSSProperties}
               role="search"
             >
               <label className="sr-only" htmlFor="hero-q">Quel outil cherchez-vous ?</label>
@@ -98,20 +90,20 @@ export default async function HomePage() {
               </select>
               <button type="submit" className="btn-primary px-7 py-3 text-base">Trouver</button>
             </form>
-            <ul className="mt-6 flex flex-wrap gap-x-7 gap-y-2 text-sm text-muted">
+            <ul className="z-rise mt-6 flex flex-wrap gap-x-7 gap-y-2 text-sm text-muted" style={{ "--d": "480ms" } as React.CSSProperties}>
               <li>
-                <strong className="mr-1 text-xl font-black text-brand-700">{total}</strong>
+                <strong className="mr-1 text-xl font-black text-brand-700"><CountUp value={total} /></strong>
                 {total > 1 ? "annonces en ligne" : "annonce en ligne"}
               </li>
-              <li><strong className="mr-1 text-xl font-black text-brand-700">22</strong>communes</li>
+              <li><strong className="mr-1 text-xl font-black text-brand-700"><CountUp value={22} /></strong>communes</li>
               <li><strong className="mr-1 text-xl font-black text-brand-700">0 %</strong>de commission en main propre</li>
             </ul>
           </div>
           {hero ? (
-            <Link href={`/annonces/${hero.id}`} className="group relative hidden overflow-hidden rounded-[28px] lg:block">
+            <Link href={`/annonces/${hero.id}`} className="z-rise group relative hidden overflow-hidden rounded-[28px] lg:block" style={{ "--d": "200ms" } as React.CSSProperties}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={imageUrl(hero.coverImageId!)} alt={hero.title} className="h-[480px] w-full object-cover" />
-              <span className="absolute inset-x-5 bottom-5 flex items-center justify-between gap-3 rounded-2xl bg-white px-5 py-4">
+              <img src={imageUrl(hero.coverImageId!)} alt={hero.title} className="z-zoom h-[480px] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <span className="z-float absolute inset-x-5 bottom-5 flex items-center justify-between gap-3 rounded-2xl bg-white px-5 py-4 shadow-lg">
                 <span className="min-w-0">
                   <span className="block truncate font-extrabold">{hero.title}</span>
                   <span className="block truncate text-sm text-muted">{communeName(hero.commune)}</span>
@@ -136,17 +128,21 @@ export default async function HomePage() {
       <section className="bg-[#eef6f1]" aria-labelledby="annonces">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
           <div className="mb-6 flex items-end justify-between gap-4">
-            <h2 id="annonces" className="text-3xl font-black tracking-[-0.04em] text-brand-700 sm:text-5xl">Dernières annonces</h2>
+            <h2 id="annonces" data-reveal="left" className="text-3xl font-black tracking-[-0.04em] text-brand-700 sm:text-5xl">Dernières annonces</h2>
             <Link href="/recherche" className="text-sm font-bold text-brand-700 underline underline-offset-4 hover:no-underline sm:text-base">Tout voir</Link>
           </div>
           {latest.length > 0 ? (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
               {latest.map((l, i) => (
-                <ListingCard key={l.id} listing={l} priority={i < 4} />
+                <div key={l.id} data-reveal="" style={{ "--d": `${(i % 4) * 90}ms` } as React.CSSProperties} className="flex">
+                  <ListingCard listing={l} priority={i < 4} />
+                </div>
               ))}
               <Link
                 href="/annonces/nouvelle"
-                className="flex min-h-56 flex-col justify-center gap-3 rounded-card border-2 border-dashed border-brand-200 p-5 text-brand-700 hover:bg-white/60 sm:p-7"
+                data-reveal="pop"
+                style={{ "--d": "300ms" } as React.CSSProperties}
+                className="z-lift flex min-h-56 flex-col justify-center gap-3 rounded-card border-2 border-dashed border-brand-200 p-5 text-brand-700 hover:bg-white/60 sm:p-7"
               >
                 <span className="inline-flex size-12 items-center justify-center rounded-full bg-brand-700 text-white"><Plus className="size-6" aria-hidden /></span>
                 <span className="text-xl leading-tight font-black tracking-[-0.02em] sm:text-2xl">Votre annonce ici</span>
@@ -160,11 +156,11 @@ export default async function HomePage() {
           )}
           <h2 className="sr-only">Parcourir par catégorie</h2>
           <ul className="mt-8 flex flex-wrap gap-2">
-            {CATEGORIES.filter((c) => c.slug !== "autre").map((c) => (
-              <li key={c.slug}>
+            {CATEGORIES.filter((c) => c.slug !== "autre").map((c, i) => (
+              <li key={c.slug} data-reveal="pop" style={{ "--d": `${i * 40}ms` } as React.CSSProperties}>
                 <Link
                   href={`/location-outils/${c.slug}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2.5 text-sm font-semibold hover:border-brand-200 hover:bg-brand-50"
+                  className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2.5 text-sm font-semibold transition-all hover:-translate-y-0.5 hover:border-brand-200 hover:bg-brand-50"
                 >
                   <CategoryIcon slug={c.slug} className="size-4 text-brand-700" />
                   {c.name}
@@ -175,55 +171,98 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="bg-brand-700 text-white" aria-labelledby="comment">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:py-20">
-          <h2 id="comment" className="max-w-3xl text-4xl leading-[0.95] font-black tracking-[-0.045em] sm:text-6xl">
-            Louer, c&apos;est simple comme <span className="text-sun-400">un message.</span>
-          </h2>
-          <ol className="mt-10 grid gap-4 sm:grid-cols-3 sm:gap-5">
-            {steps.map((s, i) => (
-              <li key={s.title} className="rounded-[28px] bg-[#0b5a40] p-6 sm:p-8">
-                <span className="text-5xl leading-none font-black tracking-[-0.05em] text-brand-200" aria-hidden>{i + 1}</span>
-                <h3 className="mt-4 text-xl font-extrabold">{s.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-white/85">{s.text}</p>
-              </li>
-            ))}
-          </ol>
+      <section className="relative overflow-hidden bg-brand-700 text-white" aria-labelledby="comment">
+        <span aria-hidden className="z-drift pointer-events-none absolute -top-24 -left-24 size-80 rounded-full bg-brand-500/25 blur-3xl" />
+        <span aria-hidden className="z-drift pointer-events-none absolute -right-20 -bottom-28 size-96 rounded-full bg-sun-400/15 blur-3xl [animation-delay:-6s]" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:py-20 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+          <div>
+            <h2 id="comment" data-reveal="left" className="text-4xl leading-[0.95] font-black tracking-[-0.045em] sm:text-6xl">
+              Louer, c&apos;est simple comme <span className="text-sun-400">un message.</span>
+            </h2>
+            <ol className="mt-8 space-y-5">
+              {steps.map((st, i) => (
+                <li key={st.title} data-reveal="left" style={{ "--d": `${150 + i * 150}ms` } as React.CSSProperties} className="flex gap-4">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white/10 text-lg font-black text-brand-200" aria-hidden>{i + 1}</span>
+                  <span>
+                    <span className="block text-lg font-extrabold">{st.title}</span>
+                    <span className="mt-1 block text-[15px] leading-relaxed text-white/80">{st.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div data-reveal="right" className="mx-auto w-full max-w-md rounded-[32px] bg-white p-4 text-ink shadow-2xl sm:p-5" aria-label="Exemple de conversation sur Zouti">
+            <div className="flex items-center gap-3 border-b border-line px-1 pb-3">
+              <span className="flex size-10 items-center justify-center rounded-full bg-brand-50 font-black text-brand-700" aria-hidden>ML</span>
+              <span className="min-w-0">
+                <span className="block font-extrabold">Marie-Laure · propriétaire</span>
+                <span className="block truncate text-xs text-muted">Débroussailleuse thermique · 25 € / jour</span>
+              </span>
+            </div>
+            <div className="space-y-3 px-1 pt-4 text-[15px]">
+              <p data-reveal="pop" style={{ "--d": "200ms" } as React.CSSProperties} className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-brand-600 px-4 py-2.5 text-white">
+                Bonjour ! Elle est dispo samedi ? Le harnais est fourni ?
+              </p>
+              <p data-reveal="pop" style={{ "--d": "650ms" } as React.CSSProperties} className="w-fit max-w-[85%] rounded-2xl rounded-bl-md bg-sand px-4 py-2.5">
+                Oui, avec le harnais et un bidon de mélange. Faites la demande pour samedi.
+              </p>
+              <div data-reveal="pop" style={{ "--d": "1100ms" } as React.CSSProperties} className="rounded-2xl border border-line px-4 py-3">
+                <p className="flex items-center gap-2 text-sm font-bold"><CalendarDays className="size-4 text-brand-600" aria-hidden /> Demande envoyée · samedi</p>
+                <p className="mt-0.5 text-xs text-muted">Total 25 € · réponse sous 48 h · annulation gratuite jusqu&apos;à la veille</p>
+              </div>
+              <div data-reveal="pop" style={{ "--d": "1550ms" } as React.CSSProperties} className="rounded-2xl bg-brand-50 px-4 py-3">
+                <p className="flex items-center gap-2 text-sm font-bold text-brand-700"><Check className="size-4" aria-hidden /> Acceptée ! Votre code de remise</p>
+                <p className="mt-1 text-3xl font-black tracking-[0.3em] text-brand-700">7415</p>
+              </div>
+              <p data-reveal="pop" style={{ "--d": "2000ms" } as React.CSSProperties} className="flex items-center gap-2 rounded-2xl border border-line px-4 py-2.5 text-sm">
+                <Camera className="size-4 text-brand-600" aria-hidden /> Remise : 4 photos datées · location démarrée
+              </p>
+              <p data-reveal="pop" style={{ "--d": "2400ms" } as React.CSSProperties} className="z-dots w-fit rounded-2xl rounded-bl-md bg-sand px-4 py-3 text-lg leading-none text-muted" aria-hidden>
+                <span>●</span> <span>●</span> <span>●</span>
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pt-14 sm:pt-20" aria-labelledby="probleme">
-        <h2 id="probleme" className="text-3xl font-black tracking-[-0.04em] text-brand-700 sm:text-5xl">Louer du matériel, ça devrait être simple</h2>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          {problems.map((p) => (
-            <div key={p.title} className="rounded-card border border-line bg-white p-6">
-              <h3 className="text-lg font-extrabold">{p.title}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted">{p.text}</p>
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:py-20" aria-labelledby="comparatif">
+        <h2 id="comparatif" data-reveal="left" className="text-3xl font-black tracking-[-0.04em] text-brand-700 sm:text-5xl">Louer du matériel, ça devrait être simple</h2>
+        <p data-reveal="" style={{ "--d": "100ms" } as React.CSSProperties} className="mt-3 max-w-2xl text-base text-muted sm:text-lg">
+          Sur beaucoup de plateformes, il faut sortir sa carte avant même de poser une question. Sur Zouti, non.
+        </p>
+        <div className="mt-8 overflow-hidden rounded-[28px] border border-line bg-white">
+          <div className="hidden grid-cols-[1fr_1.2fr_1.3fr] border-b border-line text-sm font-bold sm:grid">
+            <span className="px-6 py-4 text-muted"> </span>
+            <span className="px-6 py-4 text-muted">Souvent ailleurs</span>
+            <span className="flex items-center gap-2 bg-brand-700 px-6 py-4 text-white">Sur Zouti</span>
+          </div>
+          {comparison.map((row, i) => (
+            <div
+              key={row.label}
+              data-reveal=""
+              style={{ "--d": `${i * 90}ms` } as React.CSSProperties}
+              className="grid gap-2 border-b border-line px-5 py-5 last:border-b-0 sm:grid-cols-[1fr_1.2fr_1.3fr] sm:gap-0 sm:p-0"
+            >
+              <span className="font-extrabold sm:px-6 sm:py-5">{row.label}</span>
+              <span className="flex gap-2 text-[15px] text-muted sm:px-6 sm:py-5">
+                <X className="mt-0.5 size-4 shrink-0 text-sun-600" aria-hidden />
+                <span><span className="sr-only">Souvent ailleurs : </span>{row.elsewhere}</span>
+              </span>
+              <span className="flex gap-2 text-[15px] font-semibold text-brand-700 sm:bg-brand-50 sm:px-6 sm:py-5">
+                <CircleCheck className="mt-0.5 size-4 shrink-0" aria-hidden />
+                <span><span className="sr-only">Sur Zouti : </span>{row.zouti}</span>
+              </span>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:py-20" aria-labelledby="atouts">
-        <h2 id="atouts" className="text-3xl font-black tracking-[-0.04em] text-brand-700 sm:text-5xl">Ce que Zouti fait autrement</h2>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((f) => (
-            <li key={f.title} className="rounded-card border border-line bg-white p-6">
-              <span className="inline-flex h-11 min-w-11 items-center justify-center rounded-full bg-brand-50 px-2 text-lg font-black text-brand-700 [&>svg]:size-5" aria-hidden>
-                {f.icon}
-              </span>
-              <h3 className="mt-4 text-lg font-extrabold">{f.title}</h3>
-              <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{f.text}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       <section className="bg-[#eef6f1]" aria-labelledby="tarifs-titre" id="tarifs">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:py-20">
-          <h2 id="tarifs-titre" className="text-3xl font-black tracking-[-0.04em] text-brand-700 sm:text-5xl">Combien ça coûte</h2>
+          <h2 id="tarifs-titre" data-reveal="left" className="text-3xl font-black tracking-[-0.04em] text-brand-700 sm:text-5xl">Combien ça coûte</h2>
           <div className="mt-8 grid gap-4 md:grid-cols-2 md:gap-5">
-            <div className="rounded-[28px] bg-white p-7 sm:p-9">
+            <div data-reveal="" className="z-lift rounded-[28px] bg-white p-7 sm:p-9">
               <h3 className="text-sm font-bold text-muted">Pour louer ou proposer</h3>
               <p className="mt-3 text-6xl leading-none font-black tracking-[-0.05em] text-brand-700 sm:text-7xl">0 €</p>
               <ul className="mt-5 space-y-2 text-[15px]">
@@ -233,7 +272,7 @@ export default async function HomePage() {
                 <li className="flex gap-2"><Check className="mt-0.5 size-5 text-brand-600" aria-hidden /> Contrat et état des lieux en photos inclus</li>
               </ul>
             </div>
-            <div className="rounded-[28px] bg-white p-7 sm:p-9">
+            <div data-reveal="" style={{ "--d": "150ms" } as React.CSSProperties} className="z-lift rounded-[28px] bg-white p-7 sm:p-9">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-sm font-bold text-muted">Paiement par carte (au choix du propriétaire)</h3>
                 {!stripeEnabled() && <span className="rounded-full bg-sun-100 px-3 py-1 text-xs font-bold text-sun-600">Bientôt</span>}
@@ -264,7 +303,7 @@ export default async function HomePage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-14 sm:py-20">
-        <div className="flex flex-col items-start justify-between gap-8 rounded-[28px] bg-brand-700 p-7 text-white sm:p-12 lg:flex-row lg:items-center lg:p-16">
+        <div data-reveal="pop" className="flex flex-col items-start justify-between gap-8 rounded-[28px] bg-brand-700 p-7 text-white sm:p-12 lg:flex-row lg:items-center lg:p-16">
           <div className="max-w-2xl">
             <h2 className="text-3xl leading-[0.95] font-black tracking-[-0.045em] sm:text-5xl">Votre matériel dort au fond du carbet&nbsp;?</h2>
             <p className="mt-4 text-base leading-relaxed text-white/85 sm:text-lg">
@@ -277,15 +316,15 @@ export default async function HomePage() {
               <li className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5"><FileText className="size-4" aria-hidden /> Contrat en ligne</li>
             </ul>
           </div>
-          <Link href="/annonces/nouvelle" className="btn-sun shrink-0 px-7 py-4 text-base font-extrabold">Proposer un outil gratuitement</Link>
+          <Link href="/annonces/nouvelle" className="btn-sun z-pulse shrink-0 px-7 py-4 text-base font-extrabold">Proposer un outil gratuitement</Link>
         </div>
       </section>
 
       <section className="mx-auto max-w-3xl px-4 pb-6" aria-labelledby="questions">
-        <h2 id="questions" className="text-3xl font-black tracking-[-0.04em] text-brand-700 sm:text-5xl">Vos questions</h2>
+        <h2 id="questions" data-reveal="left" className="text-3xl font-black tracking-[-0.04em] text-brand-700 sm:text-5xl">Vos questions</h2>
         <div className="mt-6 divide-y divide-line border-y border-line">
           {faq.map((item) => (
-            <details key={item.q} className="group py-1">
+            <details key={item.q} data-reveal="" className="group py-1">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-base font-bold sm:text-lg [&::-webkit-details-marker]:hidden">
                 {item.q}
                 <Plus className="size-5 shrink-0 text-brand-600 transition-transform group-open:rotate-45" aria-hidden />

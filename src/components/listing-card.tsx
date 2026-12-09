@@ -9,7 +9,7 @@ import { CategoryArt } from "./category-art";
 export function ListingCard({ listing, priority = false }: { listing: Card; priority?: boolean }) {
   const category = getCategory(listing.category);
   return (
-    <Link href={`/annonces/${listing.id}`} className="group flex flex-col overflow-hidden rounded-card border border-line bg-white transition-colors hover:border-brand-200" data-testid="listing-card">
+    <Link href={`/annonces/${listing.id}`} className="group z-lift flex flex-col overflow-hidden rounded-card border border-line bg-white hover:border-brand-200" data-testid="listing-card">
       <div className="relative aspect-[4/3] overflow-hidden bg-line">
         {listing.coverImageId ? (
           // eslint-disable-next-line @next/next/no-img-element

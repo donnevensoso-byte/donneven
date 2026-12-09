@@ -2,6 +2,7 @@ import "@fontsource-variable/inter";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { Footer } from "@/components/footer";
+import { RevealObserver } from "@/components/reveal";
 import { Header } from "@/components/header";
 import { APP_DESCRIPTION, APP_NAME, APP_TAGLINE, appUrl } from "@/lib/config";
 
@@ -24,8 +25,13 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr">
+    <html lang="fr" suppressHydrationWarning>
+      <head>
+        {/* Active les animations d'apparition seulement quand JavaScript tourne (sinon tout reste visible). */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="flex min-h-dvh flex-col">
+        <RevealObserver />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
