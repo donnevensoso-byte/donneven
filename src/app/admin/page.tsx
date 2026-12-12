@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BanUser, HideListing, ResolveReport, TestEmail } from "@/components/admin-controls";
+import { BanUser, ConfirmEmail, HideListing, ResolveReport, TestEmail } from "@/components/admin-controls";
 import { Badge, PageHeader } from "@/components/ui";
 import { requireAdmin } from "@/lib/auth";
 import { emailEnabled, stripeEnabled } from "@/lib/config";
@@ -99,10 +99,18 @@ export default async function AdminPage() {
                     <Link href={`/profil/${u.id}`} className="font-medium hover:underline">{u.name}</Link>
                     {u.role === "admin" && <Badge tone="green">admin</Badge>}
                   </td>
-                  <td className="p-3">{u.email}</td>
+                  <td className="p-3">
+                    {u.email}
+                    {!u.emailVerifiedAt && <span className="ml-2 inline-block rounded-full bg-sun-100 px-2 py-0.5 text-xs font-semibold text-sun-600">non confirmée</span>}
+                  </td>
                   <td className="p-3">{communeName(u.commune)}</td>
                   <td className="p-3 whitespace-nowrap">{formatDateTime(u.createdAt)}</td>
-                  <td className="p-3">{u.role !== "admin" && <BanUser id={u.id} banned={Boolean(u.bannedAt)} />}</td>
+                  <td className="p-3">
+                    <div className="flex flex-wrap justify-end gap-2">
+                      {!u.emailVerifiedAt && <ConfirmEmail id={u.id} />}
+                      {u.role !== "admin" && <BanUser id={u.id} banned={Boolean(u.bannedAt)} />}
+                    </div>
+                  </td>
                 </tr>
               ))}
             </tbody>

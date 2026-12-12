@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { banUserAction, hideListingAction, resolveReportAction, sendTestEmailAction } from "@/app/actions/admin";
+import { banUserAction, confirmEmailAction, hideListingAction, resolveReportAction, sendTestEmailAction } from "@/app/actions/admin";
 import type { ActionState } from "@/lib/errors";
 
 function AdminButton({ label, action, danger, confirmText }: { label: string; action: () => Promise<ActionState>; danger?: boolean; confirmText?: string }) {
@@ -46,6 +46,16 @@ export function BanUser({ id, banned }: { id: string; banned: boolean }) {
     <AdminButton label="Lever la suspension" action={() => banUserAction(id, false)} />
   ) : (
     <AdminButton label="Suspendre" danger confirmText="Suspendre ce membre ? Ses annonces seront masquées." action={() => banUserAction(id, true)} />
+  );
+}
+
+export function ConfirmEmail({ id }: { id: string }) {
+  return (
+    <AdminButton
+      label="Confirmer l'adresse"
+      confirmText="Confirmer l'adresse e-mail de ce membre ? Faites-le seulement si vous êtes sûr que l'adresse est bien la sienne (par exemple, il vous a écrit depuis cette adresse)."
+      action={() => confirmEmailAction(id)}
+    />
   );
 }
 

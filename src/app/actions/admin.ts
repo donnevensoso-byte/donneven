@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 import { sendTestEmail } from "@/lib/email";
 import { toActionError, type ActionState } from "@/lib/errors";
-import { resolveReport, setListingHidden, setUserBanned } from "@/lib/services/moderation";
+import { confirmUserEmail, resolveReport, setListingHidden, setUserBanned } from "@/lib/services/moderation";
 
 async function adminRun(fn: () => Promise<void>, message: string): Promise<ActionState> {
   await requireAdmin();
@@ -27,6 +27,10 @@ export async function hideListingAction(listingId: string, hidden: boolean) {
 
 export async function banUserAction(userId: string, banned: boolean) {
   return adminRun(() => setUserBanned(userId, banned), banned ? "Membre suspendu." : "Membre rétabli.");
+}
+
+export async function confirmEmailAction(userId: string) {
+  return adminRun(() => confirmUserEmail(userId), "Adresse confirmée. Le membre peut publier et réserver.");
 }
 
 export async function sendTestEmailAction(): Promise<ActionState> {

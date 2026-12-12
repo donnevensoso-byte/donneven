@@ -115,10 +115,40 @@ export async function listReports() {
 
 export async function recentUsers() {
   return db
-    .select({ id: users.id, name: users.name, email: users.email, commune: users.commune, createdAt: users.createdAt, bannedAt: users.bannedAt, role: users.role })
+    .select({
+      id: users.id,
+      name: users.name,
+      email: users.email,
+      commune: users.commune,
+      createdAt: users.createdAt,
+      bannedAt: users.bannedAt,
+      role: users.role,
+      emailVerifiedAt: users.emailVerifiedAt,
+    })
     .from(users)
     .orderBy(desc(users.createdAt))
     .limit(100);
+}
+
+/**
+ * Confirme l'adresse e-mail d'un membre à la main, quand l'e-mail de confirmation n'arrive pas
+ * (boîtes très filtrantes comme laposte.net). Le membre est prévenu par une notification sur le site.
+ */
+export async function confirmUserEmail(userId: string) {
+  const [updated] = await db
+    .update(users)
+    .set({ emailVerifiedAt: new Date() })
+    .where(and(eq(users.id, userId), sql`${users.emailVerifiedAt} is null`))
+    .returning({ id: users.id });
+  if (!updated) {
+    const [exists] = await db.select({ id: users.id }).from(users).where(eq(users.id, userId)).limit(1);
+    throw new UserError(exists ? "Cette adresse est déjà confirmée." : "Utilisateur introuvable.");
+  }
+  await notify(userId, {
+    title: "Votre adresse e-mail est confirmée",
+    body: "L'équipe Zouti a confirmé votre adresse : vous pouvez maintenant publier des annonces et réserver.",
+    link: "/compte",
+  });
 }
 
 export async function resolveReport(reportId: string) {
