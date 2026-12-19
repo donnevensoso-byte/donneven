@@ -60,6 +60,15 @@ export async function updateProfile(userId: string, input: z.output<typeof profi
   }
 }
 
+/** Remplace la photo de profil seule (depuis la page compte ou le profil public). */
+export async function updateAvatar(userId: string, avatar: Buffer): Promise<string> {
+  const avatarImageId = await saveImage(userId, avatar);
+  const [previous] = await db.select({ avatarImageId: users.avatarImageId }).from(users).where(eq(users.id, userId)).limit(1);
+  await db.update(users).set({ avatarImageId }).where(eq(users.id, userId));
+  if (previous?.avatarImageId) await db.delete(images).where(eq(images.id, previous.avatarImageId));
+  return avatarImageId;
+}
+
 export async function getPublicProfile(userId: string) {
   const [user] = await db
     .select({

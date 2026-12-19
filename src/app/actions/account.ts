@@ -6,7 +6,7 @@ import { destroySession, requireUser } from "@/lib/auth";
 import { toActionError, type ActionState } from "@/lib/errors";
 import { readImageFiles } from "@/lib/services/images";
 import { markAllNotificationsRead } from "@/lib/services/notifications";
-import { deleteAccount, profileSchema, updateProfile } from "@/lib/services/users";
+import { deleteAccount, profileSchema, updateAvatar, updateProfile } from "@/lib/services/users";
 
 export async function updateProfileAction(_prev: ActionState | undefined, formData: FormData): Promise<ActionState> {
   const user = await requireUser("/compte/profil");
@@ -32,6 +32,19 @@ export async function updateProfileAction(_prev: ActionState | undefined, formDa
   }
   revalidatePath("/", "layout");
   return { ok: true, message: "Profil enregistré." };
+}
+
+export async function updateAvatarAction(formData: FormData): Promise<ActionState> {
+  const user = await requireUser("/compte");
+  try {
+    const [avatar] = await readImageFiles(formData.getAll("avatar"), 1);
+    if (!avatar) return { error: "Choisissez une photo." };
+    await updateAvatar(user.id, avatar);
+  } catch (err) {
+    return toActionError(err);
+  }
+  revalidatePath("/", "layout");
+  return { ok: true, message: "Photo de profil enregistrée." };
 }
 
 export async function markNotificationsReadAction(): Promise<void> {

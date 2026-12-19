@@ -1,5 +1,6 @@
 // Compte : confirmation d'adresse, mot de passe oublié, changement de mot de passe.
 import { eq } from "drizzle-orm";
+import sharp from "sharp";
 import { db } from "../../src/lib/db";
 import { emailTokens, users } from "../../src/lib/db/schema";
 import { newToken, sha256 } from "../../src/lib/ids";
@@ -83,4 +84,31 @@ test("changer son mot de passe depuis le compte", async ({ page, context }) => {
   await page.getByRole("button", { name: "Changer le mot de passe" }).click();
   await expect(page.getByText("Mot de passe modifié.")).toBeVisible();
   await expectAccessible(page);
+});
+
+test("photo de profil : un appui sur l'avatar l'envoie, elle apparaît partout", async ({ page, context }) => {
+  const user = await createUser("Membre Sans Photo");
+  await signIn(context, user);
+  await page.goto("/compte");
+  await expect(page.getByRole("button", { name: "Ajouter une photo" })).toBeVisible();
+  await expectAccessible(page);
+  await page.screenshot({ path: "test-results/avatar-avant.png" });
+
+  const photo = await sharp({ create: { width: 600, height: 400, channels: 3, background: "#ff8f5a" } }).jpeg().toBuffer();
+  const chooser = page.waitForEvent("filechooser");
+  await page.getByRole("button", { name: "Ajouter une photo" }).click();
+  await (await chooser).setFiles({ name: "moi.jpg", mimeType: "image/jpeg", buffer: photo });
+  await expect(page.getByText("Photo enregistrée")).toBeVisible();
+  await expectAccessible(page);
+
+  const [row] = await db.select({ avatar: users.avatarImageId }).from(users).where(eq(users.id, user.id));
+  expect(row.avatar).not.toBeNull();
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Changer la photo" })).toBeVisible();
+  await page.screenshot({ path: "test-results/avatar-apres.png" });
+
+  // Sur son profil public aussi, on peut la changer ; les autres membres ne voient que la photo.
+  await page.goto(`/profil/${user.id}`);
+  await expect(page.getByRole("button", { name: "Changer la photo" })).toBeVisible();
+  await page.screenshot({ path: "test-results/avatar-profil.png" });
 });

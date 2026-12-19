@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Check, MapPin } from "lucide-react";
+import { AvatarUploader } from "@/components/avatar-uploader";
 import { ListingGrid } from "@/components/listing-card";
 import { ReportButton } from "@/components/listing-actions";
 import { Avatar, Badge, ProBadge, RatingStars, Stars } from "@/components/ui";
@@ -31,7 +32,11 @@ export default async function PublicProfilePage({ params }: Props) {
   return (
     <div className="mx-auto max-w-5xl px-4 py-8">
       <div className="card flex flex-col gap-5 p-6 sm:flex-row sm:items-center">
-        <Avatar name={profile.name} imageId={profile.avatarImageId} size={96} />
+        {viewer?.id === profile.id ? (
+          <AvatarUploader name={profile.name} imageId={profile.avatarImageId} size={96} />
+        ) : (
+          <Avatar name={profile.name} imageId={profile.avatarImageId} size={96} />
+        )}
         <div className="flex-1">
           <h1 className="flex flex-wrap items-center gap-2 text-2xl font-bold">
             {profile.isPro && profile.companyName ? profile.companyName : publicName(profile.name)}

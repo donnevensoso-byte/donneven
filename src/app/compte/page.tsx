@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Bell, CalendarDays, CreditCard, Heart, Inbox, LogOut, MessageCircle, ShieldCheck, Star, Toolbox, UserRound } from "lucide-react";
 import { logoutAction } from "@/app/actions/auth";
 import { DeleteAccountForm, PasswordForm, ResendVerificationButton } from "@/components/account-forms";
-import { Alert, Avatar, Badge, EmptyState, imageUrl, PageHeader } from "@/components/ui";
+import { AvatarUploader } from "@/components/avatar-uploader";
+import { Alert, Badge, EmptyState, imageUrl, PageHeader } from "@/components/ui";
 import { isVerified, requireUser } from "@/lib/auth";
 import { stripeEnabled } from "@/lib/config";
 import { communeName } from "@/lib/guyane";
@@ -54,7 +55,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
       )}
 
       <div className="card mb-6 flex flex-wrap items-center gap-4 p-5">
-        <Avatar name={user.name} imageId={user.avatarImageId} size={64} />
+        <AvatarUploader name={user.name} imageId={user.avatarImageId} size={72} />
         <div className="flex-1">
           <h1 className="text-xl font-bold">Bonjour {user.name.split(" ")[0]}</h1>
           <p className="text-sm text-muted">
